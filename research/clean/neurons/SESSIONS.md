@@ -116,3 +116,57 @@ Questions for session 3 (Shonu picks):
 1. Does the trained network re-cut X's distinction (soft against hard), and does X's soft half map one to one onto Y? Read X's positive crops split by Y's firing.
 2. Where does Z's +0.5 shift come from? Read its votes on the calculated stream against X's votes on A's stream, voter by voter.
 3. Make the judge test fair (unrelated controls, harder distractors), then re-judge X negative.
+
+## Session 3 (2026-11-27): are a student's channels just a reordering of A's?
+
+Why: X's read and Y's read can't be compared weight by weight. Y's network picked its own channels. If that is only a reordering, one translation table fixes it. If not, the change is part of what distillation does.
+
+Tools: `coords.py` (all layers, 2 sets of 5 val photos), `coords_checks.py` (before the ReLU, 3 x 3 neighbourhood), `coords_checks2.py` (4 against 9 training photos, width-matched reverse, start point, stitch). Numbers: `out/s3/coords*.json`. Reading only. No class labels. Tool checks pass: A against A gives 1.0, a shuffled A is recovered exactly, planted 2-channel merges give k90 = 2.
+
+### Grade corrections to session 2 (from re-reading the saved sheets)
+
+| Session-2 claim | Grade now |
+|---|---|
+| Z's map moved up by +0.5 | Strong (size). Cause not measured |
+| X and Y writes agree on scale | Weak (one reader pass, no judge) |
+| X's positive side is closest to Y | Medium (only 3 candidates were offered) |
+| X's gate matches R219 | Weak. A non-blind look: X's negative = smooth short-coat dog faces + glossy round metal. Its metal half looks like Y's negative (hard round machine parts). R219's negative dogs are pale and fluffy |
+| X is split over three trained neurons | Not tested. See below: a weak best match is normal for any channel of a random-start student |
+
+### Result
+
+Medians over all live channels, held-out photo, 10 photos (train on 9) unless marked.
+
+| Layer | Student | Best r with one A channel | Fit from all A channels | Note |
+|---|---|---|---|---|
+| stem | W100R / W50R (random start) | .84 / .83 | .88 / .90 | Close. About 3 A filters per student filter |
+| l1 | W100R / W50R | .41 / .40 | .58 / .56 | Not a reordering. No channel above .8 |
+| l2 | W100R / W50R | .35 / .36 | .40 / .43 | |
+| l3 | W100R / W50R | .32 / .32 | .22 / .25 | Data-limited: 4 to 9 training photos doubles the fit (.11 to .22). A lower bound |
+| stem / l1 / l2 / l3 | W95P (started from A's channels) | 1.00 / .99 / .98 / .96 | 1.00 / .99 / .96 / .90 | Stays in A's coordinates |
+| stem / l1 / l2 / l3 | W50P_s0 (started from A's top 50%) | .98 / .77 / .67 / .63 | .99 / .74 / .58 / .36 | Mostly A's coordinates. Drift grows with depth |
+| same | W50P_s0_ph4 (best 50% net, KL .58) | .98 / .70 / .66 / .60 | .98 / .73 / .60 / .41 | Same picture |
+
+| Check | Result |
+|---|---|
+| Size, width matched (A from the student, l1 / l2 / l3) | W50R .36 / .24 / .12 = a random half of W100R .36 / .26 / .13. No size effect beyond channel count |
+| Before the ReLU, 3 x 3 neighbourhood (l1, A to W100R) | .54 becomes .63 (pre) and .65 (3 x 3). Still far from 1 |
+| Same recipe, different size (W100R to W50R, l1 / l2 / l3, pre-ReLU) | .68 / .56 / .40. Closer than A to either |
+| Stitch: A's l1, mapped, into the student's layer2 | W100R and W50R: l2 R2 .64, relative error .46-.50 (null about 1). W50P: .79, .34 |
+
+Reading:
+1. Not a reordering. From layer 1 on, a student started from random has no channel that copies an A channel, and a linear map from all of A explains about half of l1. This holds at full size too.
+2. The difference comes from the START, not from the size. W100R and W50R are equally far from A. Students started from A's own channels stay close: W95P is essentially A. W50P drifts with depth (best r .63 at l3).
+3. The best half-size networks (W50P) live mostly in A's coordinates. So keeping A's coordinates is compatible with a good 50% network.
+4. For sessions 1-2: Y (W50R) is a random-start channel. Its .31 match with X is what any random-start channel gets. It is not evidence that X in particular was re-cut.
+
+Leads only (not tested): Y139's best A channels on 5 photos (in-sample greedy, 245 cells) were 19, 446, 88, then 184 (= X). The top-k90 table in `coords.json` lists channels that do not fit. Do not read it.
+
+Tool limits: linear maps only. l3 and deeper are data-limited at 5 photos (196 and 49 cells per photo). The stitch was cell-level at l1 only. W5R s0 against s1 was no seed control (both networks are very weak, top-1 .12).
+
+### Debrief
+
+Questions for session 4 (Shonu picks):
+1. Use W50P (mostly in A's coordinates) as the trained 50% reference for the read. Its channels start as known A channels, so X's read and its trained read compare weight by weight. Is X kept in W50P?
+2. In W50P, read what the drift is. Is a drifted channel a merge of a few related A channels, or something new?
+3. Random-start students: does any nonlinear map close the gap, or do they hold different content?
