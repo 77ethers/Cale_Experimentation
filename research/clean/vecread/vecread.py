@@ -324,6 +324,37 @@ def compare_nets(dic1, a, dic2, b, kind="write", keys=None, held1=None, held2=No
     return out
 
 
+def ranked_profiles(dic, V, kind, keys):
+    """Concept profiles of many vectors (rows of V) over keys, rank-transformed and unit-centred: P1 @ P2.T = Spearman."""
+    from scipy.stats import rankdata
+    whiten = METRIC[kind]
+    D = dic.metric(dic.D, whiten)
+    D = D / np.linalg.norm(D, axis=1, keepdims=True)
+    pos = {int(k): i for i, k in enumerate(dic.key)}
+    D = D[[pos[k] for k in keys]]
+    V = np.atleast_2d(np.asarray(V, float))
+    U = dic.metric(V @ dic.cov.T if kind == "read" else V, whiten)
+    S = (U / np.linalg.norm(U, axis=1, keepdims=True)) @ D.T
+    if kind == "read":
+        m, sd = dic.read_null(whiten)
+        kp = {int(k): i for i, k in enumerate(dic.key[dic.kept])}
+        idx = [kp[k] for k in keys]
+        S = (S - m[idx]) / sd[idx]
+    R = np.apply_along_axis(rankdata, 1, S)
+    R = R - R.mean(1, keepdims=True)
+    return R / np.linalg.norm(R, axis=1, keepdims=True)
+
+
+def best_matches(dic1, a, dic2, B, kind="write", top=5):
+    """Rank every vector of network 2 (rows of B) against vector a of network 1 by profile Spearman.
+    Returns the full order (row indices of B, best first) and the scores. The rank of a known partner is the
+    single-pair statistic to quote (README "Comparing networks": retrieval checks)."""
+    keys = shared_entries(dic1, dic2)
+    c = (ranked_profiles(dic1, a, kind, keys) @ ranked_profiles(dic2, B, kind, keys).T)[0]
+    o = np.argsort(-c)
+    return {"order": o.tolist(), "score": c.tolist(), "top": [(int(j), round(float(c[j]), 3)) for j in o[:top]]}
+
+
 def _wcos(dic, a, b):
     x, y = dic.metric(a, True)[0], dic.metric(b, True)[0]
     return x @ y / np.linalg.norm(x) / np.linalg.norm(y)

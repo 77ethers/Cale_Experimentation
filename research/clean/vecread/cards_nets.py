@@ -95,7 +95,9 @@ def main():
         for a, b in pairs:
             (n1, i1), (n2, i2) = obj[a], obj[b]
             r = cmp(n1, i1, n2, i2, kind)
-            res["pairs"][f"{kind} {a}-{b}"] = {k: r[k] for k in ("n_shared", "spearman", "pearson", "top5_shared")}
+            bm = vr.best_matches(dic[n1][kind], V[n1][kind][i1], dic[n2][kind], V[n2][kind], kind)
+            res["pairs"][f"{kind} {a}-{b}"] = {k: r[k] for k in ("n_shared", "spearman", "pearson", "top5_shared")} | {
+                "rank_of_b_among_net2": bm["order"].index(i2) + 1, "n_net2": len(V[n2][kind]), "net2_top3": bm["top"][:3]}
     res["cards"] = {}
     for name, (n, i) in obj.items():
         for kind in ("write", "read"):
@@ -120,12 +122,14 @@ def write_md(res):
             continue
         f = lambda d: f"{d['5th']} / {d['median']} / {d['95th']} (n {d['n']})"
         L.append(f"| {k.replace('_', ' ')} | {f(cw[k])} | {f(cr[k])} |")
-    L += ["", "## Pairs", "", "| Pair | Write Spearman | Write top-5 shared | Read Spearman | Read top-5 shared |",
-          "|---|---|---|---|---|"]
+    L += ["", "## Pairs", "", "Rank = where the second neuron falls when ALL neurons of its network are ranked against the first "
+          "(1 = best match; chance median = half the count). Rank is the number to quote for one pair; the floors above are wide.", "",
+          "| Pair | Write Spearman | Write rank | Read Spearman | Read rank |", "|---|---|---|---|---|"]
     P = res["pairs"]
     for k in [k[6:] for k in P if k.startswith("write ")]:
         w, r = P[f"write {k}"], P[f"read {k}"]
-        L.append(f"| {k} | {w['spearman']} | {w['top5_shared']} | {r['spearman']} | {r['top5_shared']} |")
+        L.append(f"| {k} | {w['spearman']} | {w['rank_of_b_among_net2']} / {w['n_net2']} | {r['spearman']} | "
+                 f"{r['rank_of_b_among_net2']} / {r['n_net2']} |")
     L += ["", "## Cards", "", "Nouns here are Broden concept names: a comparison scale, not a neuron reading "
           "(neuron jobs come from `research/clean/NEURON-CHECKLIST.md`).", ""]
     for k, card in res["cards"].items():

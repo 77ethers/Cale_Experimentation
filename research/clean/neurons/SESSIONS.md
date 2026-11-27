@@ -296,3 +296,32 @@ Questions for session 5 (Shonu picks):
 1. What is the drift made of? Fit each filter's drift from the deleted A filters of the same layer, and separately from the kept ones, against a random-filter null. Read-only. It links to the tree track (kept parents take on cut children).
 2. Same content in other coordinates? Stitch A's layers into W50R and W50P with a linear layer (Bansal's test), at more layers than session 3.
 3. SCALE-UP REQUEST (needs a yes, and disk first: 12 GB free, rule is 15 GB): W50P held near its A start (does holding A's coordinates cost KL?), and W50R on the ph4 recipe (does more data close the R gap?).
+
+## Tool (2026-11-27, night): coordinates parked, compare on the shared concept scale
+
+Shonu parked the coordinate analysis (sessions 3-4). Go back to it only if a result is blocked because channels mean different things in different networks. Comparisons now use vecread, run the same way on every network. Details, tests and floors: `vecread/README.md`, section "Other networks".
+
+| Network | vecread tag | Holds |
+|---|---|---|
+| A | `A` | X = ch 184 |
+| page-v2 50% build | `v2` | Z = node 93, group [184, 300] |
+| W50P_s0_ph4 | `W50P` | P90 = X's trained copy (ch 90) |
+| W50R_s0 | `W50R` | Y139 |
+
+Pair score = Spearman of the two concept profiles (`vecread.compare_nets`), layer4.0 inner neurons. For one pair, quote the RANK of the partner among all neurons of its network (`vecread.best_matches`), because the Spearman floors are wide (95th about .4-.6).
+
+Is the scale valid? (`vecread/checks_nets.py`)
+- On working networks, yes. A channel finds its own trained copy in W50P (read: median rank 1 of 256, top-1 .68). Head row c finds head row c in W50R, a random-start network (median rank 1 of 1,000, top-1 .55).
+- On v2, no. v2 at 50% is at chance (KL to A 7.85, top-1 agreement .002). Its unmerged nodes have A's exact weights, yet rank about at chance against A. Even the same concept points another way in v2's stream (median cosine with A's direction: s3 .33, s4b1 .06). So Z cannot be compared on this scale until a build works.
+
+| Pair | Write: Spearman, rank | Read: Spearman, rank |
+|---|---|---|
+| X - P90 (same channel, trained) | .62, 1 / 256 | .84, 1 / 256 |
+| X - Y139 | -.29, 223 / 256 | .64, 3 / 256 |
+| X - Z (v2: not valid, see above) | -.04, 100 / 256 | .56, 3 / 256 |
+
+First look (numbers only, not a reading):
+- X's trained copy P90 is X's best match in W50P on both sides.
+- Lead only: Y139's READ is among X's 3 best matches in W50R (3 of 256). Its WRITE points the other way (223 of 256). Session 3 found their firing match ordinary (.31). One pair.
+
+Cards: `vecread/results/neuron_study_cards.md`. Nouns there are Broden concept names, a comparison scale. Neuron jobs still come from the checklist.

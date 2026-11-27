@@ -1,0 +1,1518 @@
+{
+ "objects": {
+  "X": {
+   "net": "A",
+   "index": 184
+  },
+  "Z": {
+   "net": "v2",
+   "index": 93
+  },
+  "P90": {
+   "net": "W50P",
+   "index": 90
+  },
+  "Y139": {
+   "net": "W50R",
+   "index": 139
+  },
+  "Z_group": [
+   184,
+   300
+  ]
+ },
+ "checks": {
+  "write": {
+   "known_answer_A_A": 1.0,
+   "floor_A_v2": {
+    "n": 1000,
+    "5th": -0.426,
+    "median": -0.036,
+    "95th": 0.396,
+    "shared_entries": 288
+   },
+   "floor_A_W50P": {
+    "n": 1000,
+    "5th": -0.363,
+    "median": 0.16,
+    "95th": 0.624,
+    "shared_entries": 374
+   },
+   "floor_A_W50R": {
+    "n": 1000,
+    "5th": -0.425,
+    "median": 0.017,
+    "95th": 0.427,
+    "shared_entries": 355
+   },
+   "matched_A_W50P_same_channel": {
+    "n": 256,
+    "5th": 0.145,
+    "median": 0.633,
+    "95th": 0.867
+   },
+   "matched_A_v2_single_nodes": {
+    "n": 107,
+    "5th": -0.22,
+    "median": 0.169,
+    "95th": 0.604
+   }
+  },
+  "read": {
+   "known_answer_A_A": 1.0,
+   "floor_A_v2": {
+    "n": 1000,
+    "5th": -0.36,
+    "median": 0.013,
+    "95th": 0.412,
+    "shared_entries": 301
+   },
+   "floor_A_W50P": {
+    "n": 1000,
+    "5th": -0.365,
+    "median": 0.073,
+    "95th": 0.507,
+    "shared_entries": 360
+   },
+   "floor_A_W50R": {
+    "n": 1000,
+    "5th": -0.395,
+    "median": 0.033,
+    "95th": 0.458,
+    "shared_entries": 343
+   },
+   "matched_A_W50P_same_channel": {
+    "n": 256,
+    "5th": 0.293,
+    "median": 0.717,
+    "95th": 0.905
+   },
+   "matched_A_v2_single_nodes": {
+    "n": 107,
+    "5th": -0.046,
+    "median": 0.369,
+    "95th": 0.708
+   }
+  }
+ },
+ "pairs": {
+  "write X-Z": {
+   "n_shared": 288,
+   "spearman": -0.035,
+   "pearson": 0.025,
+   "top5_shared": 1,
+   "rank_of_b_among_net2": 100,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     44,
+     0.554
+    ],
+    [
+     102,
+     0.534
+    ],
+    [
+     78,
+     0.405
+    ]
+   ]
+  },
+  "write X-P90": {
+   "n_shared": 374,
+   "spearman": 0.619,
+   "pearson": 0.64,
+   "top5_shared": 2,
+   "rank_of_b_among_net2": 1,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     90,
+     0.619
+    ],
+    [
+     206,
+     0.565
+    ],
+    [
+     228,
+     0.55
+    ]
+   ]
+  },
+  "write Z-P90": {
+   "n_shared": 286,
+   "spearman": -0.36,
+   "pearson": -0.335,
+   "top5_shared": 0,
+   "rank_of_b_among_net2": 224,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     56,
+     0.523
+    ],
+    [
+     223,
+     0.511
+    ],
+    [
+     125,
+     0.487
+    ]
+   ]
+  },
+  "write X-Y139": {
+   "n_shared": 355,
+   "spearman": -0.292,
+   "pearson": -0.24,
+   "top5_shared": 0,
+   "rank_of_b_among_net2": 223,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     187,
+     0.642
+    ],
+    [
+     138,
+     0.59
+    ],
+    [
+     54,
+     0.522
+    ]
+   ]
+  },
+  "write P90-Y139": {
+   "n_shared": 351,
+   "spearman": -0.629,
+   "pearson": -0.576,
+   "top5_shared": 0,
+   "rank_of_b_among_net2": 253,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     162,
+     0.685
+    ],
+    [
+     5,
+     0.659
+    ],
+    [
+     146,
+     0.636
+    ]
+   ]
+  },
+  "write Z-Y139": {
+   "n_shared": 284,
+   "spearman": 0.412,
+   "pearson": 0.398,
+   "top5_shared": 0,
+   "rank_of_b_among_net2": 14,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     166,
+     0.619
+    ],
+    [
+     221,
+     0.543
+    ],
+    [
+     253,
+     0.533
+    ]
+   ]
+  },
+  "read X-Z": {
+   "n_shared": 301,
+   "spearman": 0.563,
+   "pearson": 0.584,
+   "top5_shared": 1,
+   "rank_of_b_among_net2": 3,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     6,
+     0.645
+    ],
+    [
+     59,
+     0.569
+    ],
+    [
+     93,
+     0.563
+    ]
+   ]
+  },
+  "read X-P90": {
+   "n_shared": 360,
+   "spearman": 0.844,
+   "pearson": 0.832,
+   "top5_shared": 3,
+   "rank_of_b_among_net2": 1,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     90,
+     0.844
+    ],
+    [
+     194,
+     0.692
+    ],
+    [
+     126,
+     0.644
+    ]
+   ]
+  },
+  "read Z-P90": {
+   "n_shared": 300,
+   "spearman": 0.317,
+   "pearson": 0.353,
+   "top5_shared": 1,
+   "rank_of_b_among_net2": 59,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     112,
+     0.686
+    ],
+    [
+     88,
+     0.654
+    ],
+    [
+     39,
+     0.625
+    ]
+   ]
+  },
+  "read X-Y139": {
+   "n_shared": 343,
+   "spearman": 0.638,
+   "pearson": 0.632,
+   "top5_shared": 1,
+   "rank_of_b_among_net2": 3,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     15,
+     0.735
+    ],
+    [
+     91,
+     0.67
+    ],
+    [
+     139,
+     0.638
+    ]
+   ]
+  },
+  "read P90-Y139": {
+   "n_shared": 344,
+   "spearman": 0.371,
+   "pearson": 0.351,
+   "top5_shared": 1,
+   "rank_of_b_among_net2": 11,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     194,
+     0.556
+    ],
+    [
+     10,
+     0.555
+    ],
+    [
+     91,
+     0.545
+    ]
+   ]
+  },
+  "read Z-Y139": {
+   "n_shared": 295,
+   "spearman": 0.719,
+   "pearson": 0.713,
+   "top5_shared": 0,
+   "rank_of_b_among_net2": 1,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     139,
+     0.719
+    ],
+    [
+     212,
+     0.694
+    ],
+    [
+     188,
+     0.59
+    ]
+   ]
+  }
+ },
+ "cards": {
+  "X write": {
+   "kind": "write",
+   "metric": "raw",
+   "score": "cosine",
+   "up": [
+    [
+     "water tank",
+     "part",
+     0.192
+    ],
+    [
+     "plastic-opaque",
+     "material",
+     0.168
+    ],
+    [
+     "toilet",
+     "object",
+     0.165
+    ],
+    [
+     "lid",
+     "part",
+     0.16
+    ],
+    [
+     "metal",
+     "material",
+     0.145
+    ],
+    [
+     "shade",
+     "part",
+     0.141
+    ],
+    [
+     "bell",
+     "object",
+     0.139
+    ],
+    [
+     "sink",
+     "object",
+     0.128
+    ]
+   ],
+   "down": [
+    [
+     "stage",
+     "object",
+     -0.151
+    ],
+    [
+     "wrinkled",
+     "texture",
+     -0.145
+    ],
+    [
+     "matted",
+     "texture",
+     -0.141
+    ],
+    [
+     "hair",
+     "part",
+     -0.132
+    ],
+    [
+     "trench",
+     "object",
+     -0.126
+    ],
+    [
+     "stratified",
+     "texture",
+     -0.112
+    ],
+    [
+     "marbled",
+     "texture",
+     -0.109
+    ],
+    [
+     "tail",
+     "part",
+     -0.109
+    ]
+   ],
+   "decomposition": [
+    [
+     "water tank",
+     "part",
+     0.294
+    ],
+    [
+     "house-s",
+     "scene",
+     0.14
+    ],
+    [
+     "knitted",
+     "texture",
+     0.208
+    ],
+    [
+     "wrinkled",
+     "texture",
+     -0.206
+    ],
+    [
+     "keyboard",
+     "part",
+     -0.172
+    ]
+   ],
+   "leftover": 0.867,
+   "examples": [
+    [
+     "car",
+     "object",
+     0.027
+    ],
+    [
+     "dog",
+     "object",
+     0.017
+    ],
+    [
+     "head",
+     "part",
+     0.014
+    ],
+    [
+     "muzzle",
+     "part",
+     0.013
+    ],
+    [
+     "metal",
+     "material",
+     0.012
+    ]
+   ]
+  },
+  "X read": {
+   "kind": "read",
+   "metric": "whitened",
+   "score": "z vs random reads",
+   "up": [
+    [
+     "knitted",
+     "texture",
+     4.641
+    ],
+    [
+     "brick",
+     "material",
+     4.364
+    ],
+    [
+     "skyscraper-s",
+     "scene",
+     4.341
+    ],
+    [
+     "wallpaper",
+     "material",
+     4.157
+    ],
+    [
+     "palm",
+     "object",
+     3.657
+    ],
+    [
+     "plant",
+     "object",
+     3.548
+    ],
+    [
+     "bridge-s",
+     "scene",
+     3.416
+    ],
+    [
+     "skyscraper",
+     "object",
+     3.377
+    ]
+   ],
+   "down": [
+    [
+     "poolroom-home-s",
+     "scene",
+     -4.253
+    ],
+    [
+     "sink",
+     "object",
+     -4.14
+    ],
+    [
+     "conference_room-s",
+     "scene",
+     -4.026
+    ],
+    [
+     "swivel chair",
+     "object",
+     -3.959
+    ],
+    [
+     "galley-s",
+     "scene",
+     -3.943
+    ],
+    [
+     "table",
+     "object",
+     -3.836
+    ],
+    [
+     "garage-indoor-s",
+     "scene",
+     -3.812
+    ],
+    [
+     "car",
+     "object",
+     -3.811
+    ]
+   ],
+   "decomposition": [
+    [
+     "table",
+     "object",
+     -0.291
+    ],
+    [
+     "car",
+     "object",
+     -0.27
+    ],
+    [
+     "bathroom-s",
+     "scene",
+     -0.234
+    ],
+    [
+     "horse",
+     "object",
+     -0.174
+    ],
+    [
+     "smeared",
+     "texture",
+     -0.166
+    ]
+   ],
+   "leftover": 0.71,
+   "examples": [
+    [
+     "sky",
+     "object",
+     0.07
+    ],
+    [
+     "blue-c",
+     "color",
+     0.042
+    ],
+    [
+     "white-c",
+     "color",
+     0.019
+    ],
+    [
+     "knitted",
+     "texture",
+     0.016
+    ],
+    [
+     "woven",
+     "texture",
+     0.014
+    ]
+   ]
+  },
+  "Z write": {
+   "kind": "write",
+   "metric": "raw",
+   "score": "cosine",
+   "up": [
+    [
+     "crosshatched",
+     "texture",
+     0.487
+    ],
+    [
+     "skyscraper-s",
+     "scene",
+     0.442
+    ],
+    [
+     "skyscraper",
+     "object",
+     0.39
+    ],
+    [
+     "grey-c",
+     "color",
+     0.383
+    ],
+    [
+     "plastic-opaque",
+     "material",
+     0.328
+    ],
+    [
+     "water",
+     "object",
+     0.315
+    ],
+    [
+     "wallpaper",
+     "material",
+     0.308
+    ],
+    [
+     "water tower",
+     "object",
+     0.298
+    ]
+   ],
+   "down": [
+    [
+     "bar-s",
+     "scene",
+     -0.436
+    ],
+    [
+     "casino-indoor-s",
+     "scene",
+     -0.42
+    ],
+    [
+     "airport_terminal-s",
+     "scene",
+     -0.385
+    ],
+    [
+     "stage",
+     "object",
+     -0.364
+    ],
+    [
+     "poolroom-home-s",
+     "scene",
+     -0.362
+    ],
+    [
+     "car",
+     "object",
+     -0.343
+    ],
+    [
+     "conference_room-s",
+     "scene",
+     -0.331
+    ],
+    [
+     "slot machine",
+     "object",
+     -0.326
+    ]
+   ],
+   "decomposition": [
+    [
+     "crosshatched",
+     "texture",
+     0.677
+    ],
+    [
+     "poolroom-home-s",
+     "scene",
+     -0.477
+    ],
+    [
+     "grid",
+     "texture",
+     -0.306
+    ],
+    [
+     "stern",
+     "part",
+     0.33
+    ],
+    [
+     "striped",
+     "texture",
+     -0.238
+    ]
+   ],
+   "leftover": 0.414,
+   "examples": [
+    [
+     "skyscraper-s",
+     "scene",
+     0.034
+    ],
+    [
+     "skyscraper",
+     "object",
+     0.022
+    ],
+    [
+     "white-c",
+     "color",
+     0.021
+    ],
+    [
+     "crosshatched",
+     "texture",
+     0.02
+    ],
+    [
+     "blue-c",
+     "color",
+     0.019
+    ]
+   ]
+  },
+  "Z read": {
+   "kind": "read",
+   "metric": "whitened",
+   "score": "z vs random reads",
+   "up": [
+    [
+     "crosshatched",
+     "texture",
+     3.124
+    ],
+    [
+     "grey-c",
+     "color",
+     2.694
+    ],
+    [
+     "skyscraper-s",
+     "scene",
+     2.511
+    ],
+    [
+     "water",
+     "object",
+     2.32
+    ],
+    [
+     "snow",
+     "object",
+     2.167
+    ],
+    [
+     "brick",
+     "material",
+     1.913
+    ],
+    [
+     "arrival_gate-outdoor-s",
+     "scene",
+     1.81
+    ],
+    [
+     "lacelike",
+     "texture",
+     1.767
+    ]
+   ],
+   "down": [
+    [
+     "stage",
+     "object",
+     -3.551
+    ],
+    [
+     "poolroom-home-s",
+     "scene",
+     -2.994
+    ],
+    [
+     "pool table",
+     "object",
+     -2.891
+    ],
+    [
+     "car",
+     "object",
+     -2.649
+    ],
+    [
+     "arcade machine",
+     "object",
+     -2.559
+    ],
+    [
+     "bar-s",
+     "scene",
+     -2.548
+    ],
+    [
+     "bottle",
+     "object",
+     -2.489
+    ],
+    [
+     "airport_terminal-s",
+     "scene",
+     -2.486
+    ]
+   ],
+   "decomposition": [
+    [
+     "painted",
+     "material",
+     0.275
+    ],
+    [
+     "poolroom-home-s",
+     "scene",
+     -0.17
+    ],
+    [
+     "tile",
+     "material",
+     0.138
+    ],
+    [
+     "snow",
+     "object",
+     0.153
+    ],
+    [
+     "crosshatched",
+     "texture",
+     0.14
+    ]
+   ],
+   "leftover": 0.817,
+   "examples": [
+    [
+     "grass",
+     "object",
+     0.024
+    ],
+    [
+     "green-c",
+     "color",
+     0.022
+    ],
+    [
+     "ground",
+     "object",
+     0.016
+    ],
+    [
+     "yellow-c",
+     "color",
+     0.015
+    ],
+    [
+     "water",
+     "object",
+     0.015
+    ]
+   ]
+  },
+  "P90 write": {
+   "kind": "write",
+   "metric": "raw",
+   "score": "cosine",
+   "up": [
+    [
+     "water tank",
+     "part",
+     0.307
+    ],
+    [
+     "toilet",
+     "object",
+     0.252
+    ],
+    [
+     "countertop",
+     "object",
+     0.236
+    ],
+    [
+     "coffee table",
+     "object",
+     0.236
+    ],
+    [
+     "ottoman",
+     "object",
+     0.22
+    ],
+    [
+     "sink",
+     "object",
+     0.218
+    ],
+    [
+     "bathtub",
+     "object",
+     0.216
+    ],
+    [
+     "office-s",
+     "scene",
+     0.214
+    ]
+   ],
+   "down": [
+    [
+     "stratified",
+     "texture",
+     -0.224
+    ],
+    [
+     "wrinkled",
+     "texture",
+     -0.199
+    ],
+    [
+     "matted",
+     "texture",
+     -0.188
+    ],
+    [
+     "tower-s",
+     "scene",
+     -0.188
+    ],
+    [
+     "brick",
+     "material",
+     -0.182
+    ],
+    [
+     "apartment_building-outdoor-s",
+     "scene",
+     -0.178
+    ],
+    [
+     "trade name",
+     "object",
+     -0.172
+    ],
+    [
+     "striped",
+     "texture",
+     -0.169
+    ]
+   ],
+   "decomposition": [
+    [
+     "water tank",
+     "part",
+     0.42
+    ],
+    [
+     "meshed",
+     "texture",
+     0.234
+    ],
+    [
+     "market-outdoor-s",
+     "scene",
+     0.399
+    ],
+    [
+     "frilly",
+     "texture",
+     -0.235
+    ],
+    [
+     "table football",
+     "object",
+     -0.187
+    ]
+   ],
+   "leftover": 0.728,
+   "examples": [
+    [
+     "meshed",
+     "texture",
+     0.044
+    ],
+    [
+     "perforated",
+     "texture",
+     0.039
+    ],
+    [
+     "dotted",
+     "texture",
+     0.029
+    ],
+    [
+     "person",
+     "object",
+     0.022
+    ],
+    [
+     "polka-dotted",
+     "texture",
+     0.021
+    ]
+   ]
+  },
+  "P90 read": {
+   "kind": "read",
+   "metric": "whitened",
+   "score": "z vs random reads",
+   "up": [
+    [
+     "woven",
+     "texture",
+     4.636
+    ],
+    [
+     "knitted",
+     "texture",
+     4.361
+    ],
+    [
+     "skyscraper-s",
+     "scene",
+     4.337
+    ],
+    [
+     "skyscraper",
+     "object",
+     4.031
+    ],
+    [
+     "brick",
+     "material",
+     3.929
+    ],
+    [
+     "cradle",
+     "object",
+     3.673
+    ],
+    [
+     "railing",
+     "object",
+     3.64
+    ],
+    [
+     "crosshatched",
+     "texture",
+     3.455
+    ]
+   ],
+   "down": [
+    [
+     "sink",
+     "object",
+     -3.791
+    ],
+    [
+     "crystalline",
+     "texture",
+     -3.754
+    ],
+    [
+     "metal",
+     "material",
+     -3.386
+    ],
+    [
+     "water tank",
+     "part",
+     -3.327
+    ],
+    [
+     "dinette-vehicle-s",
+     "scene",
+     -3.31
+    ],
+    [
+     "galley-s",
+     "scene",
+     -3.228
+    ],
+    [
+     "toilet",
+     "object",
+     -3.202
+    ],
+    [
+     "bathtub",
+     "object",
+     -3.168
+    ]
+   ],
+   "decomposition": [
+    [
+     "sink",
+     "object",
+     -0.235
+    ],
+    [
+     "railing",
+     "object",
+     0.335
+    ],
+    [
+     "galley-s",
+     "scene",
+     -0.251
+    ],
+    [
+     "crystalline",
+     "texture",
+     -0.266
+    ],
+    [
+     "booth / partition",
+     "object",
+     -0.206
+    ]
+   ],
+   "leftover": 0.613,
+   "examples": [
+    [
+     "meshed",
+     "texture",
+     0.058
+    ],
+    [
+     "perforated",
+     "texture",
+     0.041
+    ],
+    [
+     "woven",
+     "texture",
+     0.038
+    ],
+    [
+     "grid",
+     "texture",
+     0.021
+    ],
+    [
+     "skyscraper",
+     "object",
+     0.018
+    ]
+   ]
+  },
+  "Y139 write": {
+   "kind": "write",
+   "metric": "raw",
+   "score": "cosine",
+   "up": [
+    [
+     "knitted",
+     "texture",
+     0.231
+    ],
+    [
+     "ruins",
+     "object",
+     0.2
+    ],
+    [
+     "perforated",
+     "texture",
+     0.184
+    ],
+    [
+     "sheep",
+     "object",
+     0.169
+    ],
+    [
+     "purple-c",
+     "color",
+     0.166
+    ],
+    [
+     "forest-needleleaf-s",
+     "scene",
+     0.159
+    ],
+    [
+     "skyscraper",
+     "object",
+     0.15
+    ],
+    [
+     "tree",
+     "object",
+     0.148
+    ]
+   ],
+   "down": [
+    [
+     "museum-indoor-s",
+     "scene",
+     -0.176
+    ],
+    [
+     "garage-indoor-s",
+     "scene",
+     -0.175
+    ],
+    [
+     "smeared",
+     "texture",
+     -0.166
+    ],
+    [
+     "clothing_store-s",
+     "scene",
+     -0.166
+    ],
+    [
+     "playroom-s",
+     "scene",
+     -0.149
+    ],
+    [
+     "interlaced",
+     "texture",
+     -0.14
+    ],
+    [
+     "pool table",
+     "object",
+     -0.136
+    ],
+    [
+     "top",
+     "part",
+     -0.135
+    ]
+   ],
+   "decomposition": [
+    [
+     "knitted",
+     "texture",
+     0.317
+    ],
+    [
+     "perforated",
+     "texture",
+     0.259
+    ],
+    [
+     "cobwebbed",
+     "texture",
+     0.281
+    ],
+    [
+     "crosshatched",
+     "texture",
+     -0.326
+    ],
+    [
+     "ball",
+     "object",
+     -0.241
+    ]
+   ],
+   "leftover": 0.822,
+   "examples": [
+    [
+     "dotted",
+     "texture",
+     0.081
+    ],
+    [
+     "perforated",
+     "texture",
+     0.072
+    ],
+    [
+     "meshed",
+     "texture",
+     0.056
+    ],
+    [
+     "knitted",
+     "texture",
+     0.039
+    ],
+    [
+     "grid",
+     "texture",
+     0.03
+    ]
+   ]
+  },
+  "Y139 read": {
+   "kind": "read",
+   "metric": "whitened",
+   "score": "z vs random reads",
+   "up": [
+    [
+     "cloud",
+     "part",
+     2.977
+    ],
+    [
+     "mountain_snowy-s",
+     "scene",
+     2.886
+    ],
+    [
+     "knitted",
+     "texture",
+     2.859
+    ],
+    [
+     "mountain-s",
+     "scene",
+     2.811
+    ],
+    [
+     "waterfall",
+     "object",
+     2.66
+    ],
+    [
+     "sky",
+     "object",
+     2.519
+    ],
+    [
+     "mountain",
+     "object",
+     2.455
+    ],
+    [
+     "bedclothes",
+     "object",
+     2.434
+    ]
+   ],
+   "down": [
+    [
+     "bus",
+     "object",
+     -3.663
+    ],
+    [
+     "car",
+     "object",
+     -3.576
+    ],
+    [
+     "slot machine",
+     "object",
+     -3.522
+    ],
+    [
+     "train",
+     "object",
+     -3.509
+    ],
+    [
+     "studded",
+     "texture",
+     -3.462
+    ],
+    [
+     "ashcan",
+     "object",
+     -3.307
+    ],
+    [
+     "pool table",
+     "object",
+     -3.303
+    ],
+    [
+     "bar-s",
+     "scene",
+     -3.278
+    ]
+   ],
+   "decomposition": [
+    [
+     "bus",
+     "object",
+     -0.269
+    ],
+    [
+     "table",
+     "object",
+     -0.283
+    ],
+    [
+     "studded",
+     "texture",
+     -0.189
+    ],
+    [
+     "double door",
+     "object",
+     -0.197
+    ],
+    [
+     "bedclothes",
+     "object",
+     0.179
+    ]
+   ],
+   "leftover": 0.691,
+   "examples": [
+    [
+     "dotted",
+     "texture",
+     0.06
+    ],
+    [
+     "perforated",
+     "texture",
+     0.024
+    ],
+    [
+     "knitted",
+     "texture",
+     0.024
+    ],
+    [
+     "pink-c",
+     "color",
+     0.021
+    ],
+    [
+     "white-c",
+     "color",
+     0.021
+    ]
+   ]
+  }
+ }
+}
