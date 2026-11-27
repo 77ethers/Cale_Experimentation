@@ -36,6 +36,8 @@ Run sheet and measured numbers: `demo/README.md`. Latest handoff: `docs/HANDOFF-
 
 Network mapping is its own project: `CrakBox/README.md`.
 
+Research names and definitions are LOCKED in `research/clean/DEFINITIONS.md`. Use only those names. A change needs Shonu's yes (a hook guards the file).
+
 Before reading any neuron, open `research/clean/NEURON-CHECKLIST.md`.
 
 Research on calculating small networks (the tree track) starts at `research/clean/distill/HANDOFF-TREE-WHOLE.md`. Its rules: `research/clean/distill/CLAUDE.md`.

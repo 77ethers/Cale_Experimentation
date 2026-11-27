@@ -2,7 +2,9 @@
 
 One question per session. One entry per session: the question, the objects (picked by a rule written first), the result, and the debrief. The next session starts from the last debrief.
 
-Level for now (Shonu, 2026-11-27): real neurons only. The tree structure is not touched.
+Level for now (Shonu, 2026-11-27): real neurons only. The tree concept is held FIXED as the frame (not edited, always used).
+
+**Names, definitions and the current object: `../DEFINITIONS.md` (locked).** The object is one parent and its children. Entries 1-4 below use retired letter labels: X = neuron 184, Z = calculated 184, P90 = trained 184, Y = random-start match of 184.
 
 | File | Holds |
 |---|---|
@@ -27,7 +29,7 @@ How a session runs:
 
 | Name | Object | Picked by |
 |---|---|---|
-| X | A (ResNet-18), `layer4.0` inner ch 184 | The block-6 parent with the largest merged child group at 50% (page v2 cut) |
+| X | A (ResNet-18), `layer4.0` inner ch 184 | The kept member of the largest merged block-6 group at 50% (page v2 cut). This pick rule ignored 184's children. Corrected 2026-11-27: 184 is studied as a parent (see `../DEFINITIONS.md`) |
 | Y | W50R_s0 (trained from random at 50%), `layer4.0` ch 139 | The highest firing correlation with X on 8,000 Broden photos (r .32; .31 on ImageNet) |
 | R86, R219 | W50R_s0 `layer4.0` ch 86 and ch 219 | Y's two nearest rivals by the same correlation (.25, .21) |
 | Z | Our page-v2 50% build: the `layer4.0` node that holds ch 184 (group [184, 300], index 93). Its read = ch 184's own read | Run on the BUILT network's own stream |
@@ -349,3 +351,26 @@ Known answers: own trained copy at median rank 1 of 486 (W95, top-1 1.0) and 1-2
 | X - W95 ch 174 | 1 / 486 | 1 / 486 |
 | X - W50P ch 90 | 1 / 256 | 1 / 256 |
 | X - Y139 | 223 / 256 | 3 / 256 |
+
+## Talk chats and correction (2026-11-27, afternoon and evening)
+
+Nothing big ran. Plain names from here on (see the definitions file).
+
+| Item | What happened | State now |
+|---|---|---|
+| Write-shaped read | Idea: a coarse read widens toward the cut neurons whose write it can carry (the math of one training step). I summed it over all 511 neurons of the layer | The whole-layer form is withdrawn: it leaves the tree out. Allowed only over the parent's own children |
+| Raw write cosine, neuron 184 against the other 511 in its layer | median .01, 95th percentile .10 (random .08), highest 395 (.21), lowest 77 (-.14), sibling 300 .04 | A whole-layer number. Not a tree reading |
+| Rename | I renamed 184 "sibling, not parent", then reversed | Withdrawn. Names are locked in the definitions file, with a hook guard |
+| Object | 184 was picked as a merged sibling. Its children were never read | Corrected. The object is 184 as a parent, with its 7 children in `layer4.1` (`s5/children.py`) |
+
+The object in the tree (from saved files, `s5/roles.py` and `s5/children.py`):
+
+| | Full network | Trained 50% network | Calculated 50% network |
+|---|---|---|---|
+| neuron 184 | parent of 17, 116, 143, 226, 237, 463, 500 | kept (channel 90) | merged with sibling 300 |
+| its 7 children | all present | 17, 116, 143, 500 cut; 226, 237, 463 kept | all 7 merged into ONE `layer4.1` neuron |
+| neuron 5 (184's parent) | parent of 73, 87, 184, 300, 301, 394 | kept; 73, 87, 394 cut | kept unchanged |
+
+Finding: the calculated 50% network merges siblings with each other. It never folds children into their parent. The essay (223-251) folds children into the parent: "something closer to a general car neuron".
+
+Open question for the next research chat (Shonu picks): does trained 184's read move toward its cut children's reads, against random cut neurons of `layer4.1`? Not checked yet: vecread has a read space only for `layer4.0` kernels (`s3k`). The 7 children above use the tree code's rule (reads 184's write MOST). The standing rule R1 uses a scored list of all readers. Shonu decides which rule the definitions file keeps.

@@ -12,7 +12,7 @@ Goal: CALCULATE a smaller network (95 / 50 / 5% of neurons) from the big one, fr
 
 | Binds this track | History only (evidence, not rules) |
 |---|---|
-| `THEORY.md` section 1, `HANDOFF-TREE-WHOLE.md`, `NODE.md`, Shonu's words since 2026-11-25 | onecoarse / VECMATH (morph, "the coarse neuron is the parent", widened neuron), N1-N11, curves math mode, FANOUT rounds 1-3 knobs |
+| `../DEFINITIONS.md` (locked names and definitions), `THEORY.md` section 1, `HANDOFF-TREE-WHOLE.md`, `NODE.md`, Shonu's words since 2026-11-25 | onecoarse / VECMATH (morph, "the coarse neuron is the parent", widened neuron), N1-N11, curves math mode, FANOUT rounds 1-3 knobs |
 
 If an old note or an old statement conflicts with the concept, write the conflict in one line and ask Shonu. Never merge the two.
 
