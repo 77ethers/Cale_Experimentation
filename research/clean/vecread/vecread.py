@@ -28,8 +28,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 SPACES = {"s3": (256, 14), "s3k": (2304, 7), "s4b0": (512, 7), "s4b1": (512, 7)}
-NETS = {"A": "", "v2": "_v2", "W50P": "_W50P", "W50R": "_W50R"}      # network -> file tag (nets.py)
-WIDTHS = {"A": (256, 512), "v2": (256, 512), "W50P": (128, 256), "W50R": (128, 256)}   # s3 width, s4 width
+NETS = {"A": "", "W95": "_W95", "W50P": "_W50P", "W50R": "_W50R", "W5": "_W5"}      # network -> file tag (nets.py)
+WIDTHS = {"A": (256, 512), "W95": (243, 486), "W50P": (128, 256), "W50R": (128, 256), "W5": (13, 26)}   # s3 width, s4 width
 NET = "A"
 
 

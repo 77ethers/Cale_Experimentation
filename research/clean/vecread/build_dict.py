@@ -12,7 +12,7 @@ and source data set: S (sum of activation vectors), N (cell count), P (photo cou
 T, M and the second moment XtX (for whitening and read patterns).
 Held-out split ("val" photos, up to HELD photos, seeded subset): whole maps of all three spaces (fp16) and all cell
 labels, for every test in vr_check.py.
-Usage: python build_dict.py [n] [--net A|v2|W50P|W50R]     (n = smoke run on n build and n held photos)
+Usage: python build_dict.py [n] [--net A|W95|W50P|W50R|W5]     (n = smoke run on n build and n held photos)
 Networks (2026-11-27, nets.py): spaces sized from the network; files carry its tag (vecread.ftag). Held labels
 depend on the photos only, so they are written for A only and every network reuses them.
 """

@@ -10,9 +10,12 @@ network's tag (vecread.NETS). A is the default and keeps its old file names.
 
 Network objects (picked by the neuron study, research/clean/neurons/SESSIONS.md):
   A      torchvision ResNet-18 IMAGENET1K_V1
-  v2     the page-v2 50% build (tree build, inner channels merged; stream not cut), as neurons/read3.py builds it
   W50P   W50P_s0_ph4: A cut to 50% (A's channels), then trained (best 50% network, KL .58)
   W50R   W50R_s0: 50% widths, trained from a random start
+  W95    W95P_s0: A cut to 95% (A's channels), then trained (best 95% net, KL .0978)
+  W5     W5R_s0_x4: 5% widths, trained from a random start (best 5% net, KL 3.5039)
+
+Our calculated builds keep A's stream channels: read their vectors with net="A".
 """
 import os
 import sys
@@ -23,7 +26,7 @@ import torch
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLEAN = os.path.dirname(HERE)
 D = os.path.join(CLEAN, "neuron/results/coarse/r18/distill_whole")
-STUDENTS = {"W50P": "W50P_s0_ph4", "W50R": "W50R_s0"}
+STUDENTS = {"W95": "W95P_s0", "W50P": "W50P_s0_ph4", "W50R": "W50R_s0", "W5": "W5R_s0_x4"}
 
 
 def load(net):
@@ -31,16 +34,6 @@ def load(net):
     if net == "A":
         import torchvision
         m = torchvision.models.resnet18(weights="IMAGENET1K_V1")
-    elif net == "v2":
-        for p in ("distill", "distill/tree", "distill/fanout"):
-            sys.path.insert(0, os.path.join(CLEAN, p))
-        import build as TB
-        import board
-        A = board.r18_A().cpu().eval()
-        d = torch.load(os.path.join(CLEAN, "distill/tree/out/cache_r18_724b03416e.pt"), weights_only=False)
-        TB.COARSE_PARENT = False
-        TB.WRITE_PARTNER = False
-        m = TB.build_r18(A, 0.5, None, st=d["st"], tr=d["tr"], verbose=False)
     elif net in STUDENTS:
         sys.path.insert(0, os.path.join(CLEAN, "distill"))
         import wide18
