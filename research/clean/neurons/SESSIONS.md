@@ -9,6 +9,8 @@ Level for now (Shonu, 2026-11-27): real neurons only. The tree structure is not 
 | `read3.py` | The reading tool: crops by band on both poles, intersection images, votes (the read), the readers of the write, and judge sheets |
 | `cellpos.py` | Where in the 7 x 7 grid a neuron fires |
 | `score_judge.py` | Scores the blind judges against the key |
+| `coords.py`, `coords_checks*.py` | Session 3: do student channels match A's (firing) |
+| `drift.py`, `drift_checks.py`, `bn_recal.py` | Session 4: how far each A-start filter moves from its own A filter (weights), with nulls |
 | `out/<session>/` | Sheets and numbers (git-ignored). `_key/` is never shown to readers or judges |
 
 How a session runs:
@@ -170,3 +172,127 @@ Questions for session 4 (Shonu picks):
 1. Use W50P (mostly in A's coordinates) as the trained 50% reference for the read. Its channels start as known A channels, so X's read and its trained read compare weight by weight. Is X kept in W50P?
 2. In W50P, read what the drift is. Is a drifted channel a merge of a few related A channels, or something new?
 3. Random-start students: does any nonlinear map close the gap, or do they hold different content?
+
+## Session 4 (2026-11-27): does an A-start (P) student get better by leaving A's coordinates?
+
+Why (Shonu): is a student's own set of coordinates only another way to hold the same concepts, or are A's coordinates the better way? Does the choice change the optimum? Note: the A-start baseline he asked for already exists. The P runs start as A cut to its kept channels.
+
+Tools: `drift.py` (weights only), `drift_checks.py` (planted null, BN, photo-set and X checks, weights only), `bn_recal.py` (BN only, 2,000 train-split photos for BN, 2,000 held for KL), `null5.py` (per-conv chance level: 2,000 random directions of the same input size, weights only). KL per checkpoint uses the trainer's 2,000 held photos. Numbers: `out/s4/*.json`. No class labels.
+
+| Measure | Meaning |
+|---|---|
+| own cos | cosine of a student filter with its own source filter in A (one filter in A per student filter) |
+| own best | share of student filters whose closest A filter is still their own source |
+| planted | own best for a planted filter: the source plus a RANDOM drift of the same size (same own cos) |
+| drift cos | cosine of the drift of the same filter in two runs (the source direction removed first) |
+
+Tool checks pass. The cut gives 1.00 everywhere. A random-init student gives own cos about 0 (95th percentile of |cos| .05-.23 at 50%). The final W50P_s0 checkpoint gives held KL .934 (saved best .929).
+
+### Result 1: at 50%, each filter keeps about half its direction. At 5%, little is left
+
+Median own cos (stem / l1 stream / l2 stream / l3 stream / l4 stream / fc):
+
+| Run | own cos | Test KL |
+|---|---|---|
+| W95P_s0 | 1.00 / .99 / .99 / .98 / .96 / .99 | .098 |
+| W50P_s0 | .98 / .72 / .60 / .57 / .53 / .73 | .932 |
+| W50P_s0_ph4 (best 50%) | .93 / .54 / .48 / .46 / .48 / .66 | .581 |
+| W5P_s0 | .73 / .44 / .27 / .23 / .17 / .36 | 3.739 |
+| random init (null) | about 0 | |
+
+own best against the planted null (l1 / l2 / l3 / l4 stream):
+
+| Run | Real | Planted (random drift) | Reading |
+|---|---|---|---|
+| W50P_s0 | .98 / .91 / .96 / .99 | 1.00 / .94 / .98 / 1.00 | Same as a random drift. own best adds nothing beyond own cos |
+| W50P_s0_ph4 | .86 / .71 / .88 / .95 | 1.00 / .88 / .94 / .99 | Below the null. Its drift points toward OTHER A filters more than chance |
+| W5P_s0 | .33 / .06 / .15 / .03 | .67 / .17 / .31 / .28 | Far below the null. The drift points toward other A filters |
+
+So: at 50%, a P student keeps each A channel as its base (own cos about .5, far above chance). The best 50% run also moves its filters toward other A filters. At 5%, the filters are few (3 / 6 / 13 / 26 per conv) and small (3-234 inputs). Per conv, 128 of 240 filters (.53) keep own cos above the 95th percentile of chance (chance alone gives .05). At 50%: 2,391 of 2,400. So at 5% about half the filters keep a trace of their A filter. own best is far below the planted null, so the drift points toward other A filters. The P start then ends worse than R (3.74 against 3.57).
+
+### Result 2: the drift is repeatable, even with other photos
+
+Median drift cos of the same filter (null: filter o against filter o+1, about .01 everywhere):
+
+| Pair | stem | l1 | l2 | l3 | l4 |
+|---|---|---|---|---|---|
+| W50P_s0 against W50P_s1 (other batch order) | .96 | .89-.92 | .86-.88 | .77-.79 | .69-.75 |
+| W50P_s0 against W50P_s0_ph (+142,907 photos) | .94 | .84-.86 | .80-.83 | .66-.69 | .51-.54 |
+
+The same filters drift more in both seeds (r .90-.99). The drift is set by the start and the goal, not by noise or by the exact photos. It is less shared in the deepest layer.
+
+### Result 3: the first repair happens inside A's coordinates. P leads before any drift
+
+| Step | 0 (cut) | 100 | 300 | 1,000 | 3,000 | 10,000 | 32,812 |
+|---|---|---|---|---|---|---|---|
+| W50P_s0 held KL | 8.41 | 4.84 | 3.33 | 2.33 | 1.84 | 1.46 | .93 |
+| W50P_s0 own cos, l3 stream | 1.00 | 1.00 | 1.00 | .95 | .76 | .60 | .57 |
+| W50R_s0 held KL (nearest logged step) | 6.80 | | | 4.57 (1,093) | 3.34 (3,279) | 2.41 (9,837) | 1.65 |
+
+What moved in steps 1-300 (own cos 1.00): BN running mean and variance (relative change .46-.54). BN weights and biases moved less than .02, and filter norms did not change. Re-measuring only the BN statistics of the plain cut (no training) takes held KL from 8.41 to 6.23. So about 40% of the first repair (8.41 to 3.33) is BN re-measuring the cut network's inputs. The rest may come from weight changes too small to show in own cos. Tool limit: the BN test used centre crops, and training used mixup on random crops.
+
+At step 1,000 (own cos .89 or more everywhere), P is at 2.33 and R is at 4.57. So the A start leads before it leaves A's coordinates. After step 1,000, KL falls further while the filters drift, and filter norms double. Time and drift move together, so this does not show that drift causes the later gain.
+
+### Result 4: extra photos lowered KL at the same weight drift. The firing view disagrees in part
+
+| Run | What changed | l1 / l3 stream own cos (weights) | Best firing r with A, l1 / l2 / l3 (session 3, 10 photos) | Test KL |
+|---|---|---|---|---|
+| W50P_s0 | baseline, 1x | .72 / .57 | .77 / .67 / .63 | .932 |
+| W50P_s0_ph | + 142,907 photos, 1x | .72 / .58 | not measured | .701 |
+| W50P_s0_mix | mixup every batch | .70 / .57 | not measured | .900 |
+| W50P_s0_x2 | 2x length | .64 / .51 | not measured | .855 |
+| W50W_s0_ph | x2, then + photos | .60 / .49 | not measured | .643 |
+| W50P_s0_ph4 | + photos, 4x length, mixup | .54 / .46 | .70 / .66 / .60 | .581 |
+| W50G_s0 | two-step cut | .76 / .62 | not measured | .916 |
+
+The largest single gain (more photos: .932 to .701) came at the same weight drift. Weight drift grows with the number of steps. By firing, ph4 is barely further from A than W50P_s0 (l2 .66 against .67), although its weights drifted much more. So part of the extra weight drift may not change what the channels fire on. The session-3 firing read used 10 photos only.
+
+### X (A `layer4.0` inner ch 184, sessions 1-2)
+
+| Run | Kept? | own cos | Drift cos with W50P_s0 |
+|---|---|---|---|
+| W50P_s0 | yes (student ch 90) | .53 | |
+| W50P_s1 | yes | .53 | .74 |
+| W50P_s0_ph | yes | .62 | .54 |
+| W50P_s0_ph4 | yes | .55 | .40 |
+| W5P_s0 | no | | |
+
+X is kept in every 50% P run, at its own index. It drifts as much as a typical l4 inner filter (median .49). So in W50P, "X's trained version" is student ch 90, compared weight by weight (session 3, question 1).
+
+### Prior art (one agent; it read the relevant sections of each paper, not every page)
+
+The Bansal 2021 row is partly from the abstract. One Kornblith 2019 number was read from a garbled table and is approximate.
+
+| Question | Known | Open |
+|---|---|---|
+| Do random starts share coordinates? | No. Same-size random starts share subspaces, not channels (Li 2015). A linear layer joins them with small loss (Bansal 2021). Permutation alone joins them only when wide (Git Re-Basin 2022) | Not tested for a narrow student against its teacher |
+| Is the A start a better optimum? | Full ImageNet, labels, long training: a random start matches or beats the pruned start (Liu 2019, structured pruning). Small budget with distillation: the pruned start is far ahead (Minitron 2024: KL .38 against 2.34) | No study varies the photo budget at a fixed width, P against R, under distillation |
+| Does drift from the teacher help? | Not measured in any paper read. Liu 2019 only guesses that inherited weights can trap a net | Results 1-4 above are a first measurement |
+
+So "a random-start student uses other coordinates" is a known result. It is not new by itself. The open and possibly new part is what the A start is worth at a fixed small width and a fixed photo budget, and what the drift is made of.
+
+### Reading (graded)
+
+| Claim | Grade |
+|---|---|
+| At 50%, a P student keeps A's channels as its base and changes each one by about half (own cos about .5, chance about 0) | Strong (weights). Tool limit: upstream drift changes what a filter's inputs mean, and weights cannot separate that |
+| The drift is repeatable, across seeds and across photo sets | Strong (2 pairs). Less shared at l4 |
+| The best 50% run moves its filters toward other A filters (own best below the planted null) | Medium. The next question is which A filters |
+| The A start leads before any drift (step 1,000: 2.33 against 4.57) | Strong. But P also gets A's knowledge, so this does not separate A's coordinates from A's knowledge |
+| About 40% of the first repair is BN re-measuring the cut | Medium (centre crops, not the training crops) |
+| More photos lowered KL without more weight drift | Medium (one pair) |
+| Better 50% nets drift more | Weak. It goes with the number of steps, and the firing view shows less difference |
+| A's coordinates are the optimum, or are not | Not answered. Needs the held run (roadmap) |
+| At 5%, about half the P filters keep a trace of A (128 / 240 above chance), the drift points toward other A filters, and the net ends worse than R | Medium. Few filters per conv. The KL order is narrow and not settled |
+
+### Debrief
+
+Answer to Shonu's question so far:
+1. At 50%, the A start keeps A's coordinates. Each channel stays based on its A channel and changes by about half. The change is largely shared across seeds and photo sets (.51-.96), less so in l4.
+2. The A start is far better than random with our photo budget (.93 against 1.61). It is better before any drift. But the A start brings A's knowledge as well as its coordinates. Our data cannot yet split the two.
+3. The best 50% network moves its channels toward other A channels. This may be a kept channel taking on deleted A channels' jobs.
+
+Questions for session 5 (Shonu picks):
+1. What is the drift made of? Fit each filter's drift from the deleted A filters of the same layer, and separately from the kept ones, against a random-filter null. Read-only. It links to the tree track (kept parents take on cut children).
+2. Same content in other coordinates? Stitch A's layers into W50R and W50P with a linear layer (Bansal's test), at more layers than session 3.
+3. SCALE-UP REQUEST (needs a yes, and disk first: 12 GB free, rule is 15 GB): W50P held near its A start (does holding A's coordinates cost KL?), and W50R on the ph4 recipe (does more data close the R gap?).
