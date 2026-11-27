@@ -24,101 +24,98 @@ card = vr.read_vector(dic, v, kind="write", held=held)          # v: 512 numbers
 `vr.compare(dic, a, b, kind, held)` reads `a`, `b` and the unit difference `a - b`, plus their cosine.
 `vr.card_md(title, card)` turns a reading into a Markdown table. Example: `cards_n101.py`.
 
-## Other networks (added 2026-11-27): one shared concept scale
+## Other networks: A and the trained 95%, 50% and 5% networks (2026-11-27)
 
-The same tool, unchanged (v2.6), now runs on the smaller networks. Each network gets its own dictionary from the same
-Broden photos, in its own channel coordinates. Two networks share the concepts, not the channels. So a vector of one
-network can be compared with a vector of another network without a channel map.
+The same tool, unchanged, runs on the trained networks. Each network gets its own dictionary from the same Broden
+photos, in its own channel coordinates. Two networks share the concepts, not the channels. So a neuron of one network
+is compared with a neuron of another network without a channel map.
+
+Our calculated builds keep A's stream channels. Read their vectors with A's dictionary (`net="A"`). They need no
+dictionary of their own.
+
+### Compare two neurons (`compare.py`)
 
 ```python
-import vecread as vr, nets
-vr.set_net("W50P")                                     # widths + file tag for this network
-dP = vr.Dictionary("s4b0", net="W50P"); hP = vr.Held(net="W50P")
-card = vr.read_vector(dP, nets.writes(nets.load("W50P"), "s4b0")[90], kind="write", held=hP)
-r = vr.compare_nets(vr.Dictionary("s4b0", net="A"), va, dP, vb, kind="write")   # va in A, vb in W50P
-m = vr.best_matches(vr.Dictionary("s4b0", net="A"), va, dP, all_W50P_writes, kind="write")  # rank of every W50P vector
+import compare as C                          # run from research/clean/vecread with curves/.venv
+C.match(("A", 184), ("W50P", 90))            # read + write: Spearman, and rank of the 2nd neuron among its network
+C.top(("A", 184), "W5")                      # 5 best matches in W5, read and write
+C.card(("W95", 174))                         # read card + write card
 ```
 
-| Network (`net`) | Object | Widths s3 / s4 |
-|---|---|---|
-| `A` (default, old file names) | torchvision ResNet-18 | 256 / 512 |
-| `v2` | page-v2 50% tree build (inner channels merged, stream not cut), as `neurons/read3.py` builds it | 256 / 512 |
-| `W50P` | W50P_s0_ph4: A cut to 50%, then trained (best 50% net) | 128 / 256 |
-| `W50R` | W50R_s0: 50% widths, trained from a random start | 128 / 256 |
+A neuron = (network, `layer4.0` inner channel). Read = conv1 row x bn1 scale (space `s3k`). Write = conv2 column x
+bn2 scale, 3 x 3 summed (space `s4b0`). For a raw vector (for example a node of our build, in A's coordinates) use
+`vr.compare_nets` and `vr.best_matches` directly.
 
-Add a network: one entry in `nets.py` (`load`) and in `vecread.NETS` / `WIDTHS`, then run
-`build_dict.py --net X`, `vr_check.py --net X`, `vr_k8.py --net X`, `vr_real_floor.py --net X` (about 40 minutes).
+| Network (`net`) | Object | Test KL to A | Widths s3 / s4 |
+|---|---|---|---|
+| `A` | torchvision ResNet-18 | 0 | 256 / 512 |
+| `W95` | `W95P_s0`: A cut to 95% (A's channels), then trained. Best 95% network | .0978 | 243 / 486 |
+| `W50P` | `W50P_s0_ph4`: A cut to 50%, then trained. Best 50% network | .5814 | 128 / 256 |
+| `W50R` | `W50R_s0`: 50% widths, trained from a random start | | 128 / 256 |
+| `W5` | `W5R_s0_x4`: 5% widths, trained from a random start. Best 5% network | 3.5039 | 13 / 26 |
+
+Add a network: one entry in `nets.STUDENTS` and in `vecread.NETS` / `WIDTHS`, then run
+`build_dict.py --net X`, `vr_check.py --net X`, `vr_k8.py --net X`, `vr_real_floor.py --net X` (about 15 minutes).
+
+### Known answers: does a neuron find its partner? (`checks_nets.py`)
+
+Rank = where the known partner falls when ALL vectors of the other network are ranked against the first vector.
+
+| Check | Candidates | Top-1 share | Top-5 share | Median rank |
+|---|---|---|---|---|
+| A ch k -> its trained copy in W95, write | 486 | 1.0 | 1.0 | 1 |
+| A ch k -> its trained copy in W95, read | 486 | 1.0 | 1.0 | 1 |
+| A ch k -> its trained copy in W50P, write | 256 | .43 | .61 | 2 |
+| A ch k -> its trained copy in W50P, read | 256 | .68 | .81 | 1 |
+| A head row c -> W95 head row c | 1,000 | 1.0 | 1.0 | 1 |
+| A head row c -> W50P head row c | 1,000 | .75 | .92 | 1 |
+| A head row c -> W50R head row c (random start) | 1,000 | .55 | .80 | 1 |
+| A head row c -> W5 head row c (random start) | 1,000 | .14 | .27 | 18 |
+
+Head rows are paired by output index only (all networks share the 1,000 outputs). No class name, no photo selection.
+The partner falls further from rank 1 as the network moves away from A: W5 agrees with A's top answer on 12.5% of
+test photos, so its head rows do partly different jobs. Its median rank 18 of 1,000 is far above chance (500).
 
 ### Tests per network (held set 1, bars unchanged, tool not tuned)
 
-K2 = whitened top-1 share. K4 = logistic probes, whitened. K4 uses 120 sampled probes, so its sampling error is about
-plus or minus .04. A failed bar is a named gap, not a reason to change the tool.
+K2 = whitened top-1 share. K4 = logistic probes, whitened (120 sampled probes, error about plus or minus .04).
 
-| Space | Test (bar) | A | W50P | W50R | v2 |
-|---|---|---|---|---|---|
-| s3 | kept / tested | 492 / 496 | 473 / 478 | 439 / 448 | 392 / 417 |
-| s3 | K2 (.80) / K4 (.80) / K6 (.80) | .85 / .88 / .96 | .83 / .85 / .95 | .86 / **.78** / .93 | .83 / .80 / .84 |
-| s3k | kept / tested | 376 / 378 | 373 / 376 | 350 / 352 | 303 / 315 |
-| s3k | K2 / K4 / K6 | .84 / .90 / .96 | .83 / .85 / .97 | .83 / .87 / .93 | **.76** / **.79** / .84 |
-| s4b0 | kept / tested | 387 / 391 | 387 / 392 | 362 / 365 | 292 / 322 |
-| s4b0 | K2 / K4 / K6 | .88 / .90 / .98 | .87 / **.79** / .93 | .85 / .88 / .93 | .83 / **.79** / **.72** |
-| s4b1 | kept / tested | 380 / 380 | 376 / 379 | 356 / 361 | 267 / 296 |
-| s4b1 | K2 / K4 / K6 | .86 / .91 / .97 | .87 / .92 / .95 | .84 / .88 / .94 | .82 / **.68** / **.69** |
-| all | K3 (.80 / .60), K7 (above shuffle), K8 raw (above null) | pass | pass | pass | pass |
+| Space | Test (bar) | A | W95 | W50P | W50R | W5 |
+|---|---|---|---|---|---|---|
+| s3 | kept / tested | 492 / 496 | 486 / 492 | 473 / 478 | 439 / 448 | 333 / 353 |
+| s3 | K2 (.80) / K6 (.80) | .85 / .96 | .85 / .95 | .83 / .95 | .86 / .93 | **.80** / **.71** |
+| s3k | kept / tested | 376 / 378 | 374 / 377 | 373 / 376 | 350 / 352 | 301 / 321 |
+| s3k | K2 / K6 | .84 / .96 | .83 / .94 | .83 / .97 | .83 / .93 | **.78** / **.61** |
+| s4b0 | kept / tested | 387 / 391 | 387 / 391 | 387 / 392 | 362 / 365 | 302 / 324 |
+| s4b0 | K2 / K6 | .88 / .98 | .89 / .97 | .87 / .93 | .85 / .93 | .81 / **.72** |
+| s4b1 | kept / tested | 380 / 380 | 384 / 385 | 376 / 379 | 356 / 361 | 308 / 321 |
+| s4b1 | K2 / K6 | .86 / .97 | .86 / .97 | .87 / .95 | .84 / .94 | .84 / **.78** |
+| all | K4 (.80) | pass | pass | pass, except s4b0 .79 | pass, except s3 .78 | fail in all 4 spaces |
 
-Reading of the table:
-- W50P and W50R pass everything except one K4 each (.79, .78). Both are within the K4 sampling error of the bar.
-- v2 (our build) fails 6 bars: s3k K2 and K4, s4b0 K4 and K6, s4b1 K4 and K6. It also keeps fewer entries (K1
-  .90-.96 against .98-1.0). v2 merges inner channels in every block, and at 50% it is at chance (KL to A 7.85, top-1
-  agreement with A .002 on 1,000 ImageNet val photos; `distill/HANDOFF-TREE-WHOLE.md` also reports "50% at chance").
-  So v2's dictionary describes a network that no longer works. See checks C2-C4 below.
-- Real-vector reference (K5b, `vr_real_floor<tag>.json`), median top score of the layer4.0 writes: A .25, W50P .29,
-  W50R .27, v2 .18. Median top z of the read kernels: A 3.8, W50P 3.8, W50R 3.7, v2 2.7.
+W5 has 13 stage-3 and 26 stage-4 channels. About 300 concepts share those 26 directions, so single concepts separate
+less well (K4, K6). The dictionary still keeps 301-333 entries per space (K1), and the comparison scale still finds
+head-row partners at median rank 18 of 1,000. For one W5 pair, quote the rank.
 
-### Comparing networks: `compare_nets` and its floors
+### Comparing networks: the floors (`cards_nets.py`, `results/neuron_study_cards.md`)
 
-`compare_nets` reads each vector in its own network's dictionary. It then gives the Spearman correlation of the two
-concept-score profiles over the entries kept in both networks (about 300-390), and the top-5 overlap.
+The pair score is the Spearman of the two concept profiles over the entries kept in both networks (about 300-390).
+Random pairs reach about .4-.6 at the 95th percentile, because the concept entries correlate with each other. So for
+one pair, quote the RANK of the partner (`best_matches`, or `compare.match`), not only the Spearman.
 
-Checks (written before the run, `cards_nets.py`, layer4.0 inner neurons, `results/neuron_study_cards.md`):
+X = A `layer4.0` inner ch 184 (neuron study):
 
-| Check | Write (s4b0): 5th / median / 95th | Read (s3k): 5th / median / 95th |
+| Pair | Write: Spearman, rank | Read: Spearman, rank |
 |---|---|---|
-| Known answer: a vector against itself | 1.0 | 1.0 |
-| Floor: random A neuron against random v2 neuron (1,000 pairs) | -.43 / -.04 / .40 | -.36 / .01 / .41 |
-| Floor: A against W50P | -.36 / .16 / .62 | -.37 / .07 / .51 |
-| Floor: A against W50R | -.43 / .02 / .43 | -.40 / .03 / .46 |
-| Matched: A ch k against W50P's own copy of ch k (256) | .15 / .63 / .87 | .29 / .72 / .91 |
-| Matched: A ch k against v2's unmerged node k (same weights, 107) | -.22 / .17 / .60 | -.05 / .37 / .71 |
+| X - W95 ch 174 (X's trained copy at 95%) | .92, 1 / 486 | .99, 1 / 486 |
+| X - W50P ch 90 (X's trained copy at 50%) | .62, 1 / 256 | .84, 1 / 256 |
+| X - W50R ch 139 (best firing match, session 1) | -.29, 223 / 256 | .64, 3 / 256 |
 
-Retrieval and positive controls (`checks_nets.py`, `results/checks_nets.json`). Rank = where the known partner falls
-when ALL vectors of the other network are ranked against the first vector by profile Spearman (`vr.best_matches`).
-
-| Check | Known partner | Candidates | Top-1 share | Top-5 share | Median rank |
-|---|---|---|---|---|---|
-| C3 write: A ch k -> W50P's own copy | 256 pairs | 256 | .43 | .61 | 2 |
-| C3 read: A ch k -> W50P's own copy | 256 pairs | 256 | .68 | .81 | 1 |
-| C4 head row c, A -> W50P (s4b1) | 200 rows | 1,000 | .75 | .92 | 1 |
-| C4 head row c, A -> W50R (s4b1), random start | 200 rows | 1,000 | .55 | .80 | 1 |
-| C3 write: A ch k -> v2's unmerged node k | 107 pairs | 256 | .07 | .16 | 44 |
-| C3 read: A ch k -> v2's unmerged node k | 107 pairs | 256 | .22 | .35 | 20 |
-| C4 head row c, A -> v2 (same head weights) | 200 rows | 1,000 | .005 | .005 | 417 |
-
-C4 pairs vectors by output index only (all nets share the 1,000 outputs). It uses no class name and selects no photos.
-C1: v2's unmerged nodes carry A's exact read and write (asserted). C2: v2's stream is in A's channel order, so the same
-concept's direction can be compared directly. Median raw cosine of the same entry, A against v2: s3 .33, s3k .36,
-s4b0 .25, s4b1 .06. The concept directions themselves moved, most at the end of the network.
-
-How to use the numbers:
-- For one pair, quote the RANK of the partner (`best_matches`), not only the Spearman. The floors are wide (95th
-  about .4-.6) because about 300 concept entries are strongly correlated with each other. Example: X against its
-  copy P90 has write Spearman .62, at the A-W50P floor 95th (.62), but P90 ranks 1 of 256 on both read and write.
-- The scale passes its known answers on working networks. On W50P a channel finds its own copy (median rank 1-2),
-  and on W50R, a random-start network, head rows find their partner among 1,000 (median rank 1).
-- The A-W50P floor sits higher (write median .16), because W50P started from A's channels.
-- On v2 the known answers fail: same weights, but the partner ranks at about chance. This matches v2 being at chance as
-  a network. Its concept directions moved (C2). So a v2 vector cannot yet be compared with A or a trained net on this
-  scale. The comparison is valid again once a build works (for example 85-95%, or a better 50% build).
+| X's best matches | Write | Read |
+|---|---|---|
+| W95 | 174, 226, 144 | 174, 331, 481 |
+| W50P | 90, 206, 228 | 90, 194, 126 |
+| W50R | 187, 138, 54 | 15, 91, 139 |
+| W5 | 9 (.47), 15, 19 | 12 (.61), 11, 14 |
 
 ## What a card says
 
@@ -230,8 +227,9 @@ chosen regularization (.001-.003).
 | `demo_head.py` | face-validity demo on 8 random head rows |
 | `cards_n101.py` | n101 against the simple average fold (`results/n101_vs_fold.md`) |
 | `nets.py` | (2026-11-27) the networks: `load`, `writes`, `reads`, `widths` |
-| `cards_nets.py` | (2026-11-27) cross-network checks and the X / Z / P90 / Y139 cards (`results/neuron_study_cards.md`) |
-| `checks_nets.py` | (2026-11-27) checks C1-C4: v2 equality, concept-direction drift, retrieval, head-row control |
+| `compare.py` | (2026-11-27) compare any two neurons, read and write: `match`, `top`, `card` |
+| `cards_nets.py` | (2026-11-27) floors and the X cards against W95 / W50P / W50R / W5 (`results/neuron_study_cards.md`) |
+| `checks_nets.py` | (2026-11-27) known answers: own-copy retrieval (W95, W50P), head-row retrieval (all networks) |
 
 ## Sources (claims checked in the papers, 2026-11-23)
 

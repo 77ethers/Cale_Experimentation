@@ -298,3 +298,16 @@
 12:12:44	vr-new	long	wait 2s	run 3s	exit 0	../curves/.venv/bin/python vr_k8.py --net W5
 12:13:08	vr-new	long	wait 2s	run 22s	exit 0	../curves/.venv/bin/python vr_real_floor.py --net W5
 12:16:47	vr-new	long	wait 2s	run 216s	exit 0	../curves/.venv/bin/python build_dict.py --net W95
+12:28:24	vr-new	long	wait 2s	run 696s	exit 0	../curves/.venv/bin/python vr_check.py --net W95
+12:28:46	vr-new	long	wait 2s	run 20s	exit 0	../curves/.venv/bin/python vr_k8.py --net W95
+12:30:06	vr-new	long	wait 2s	run 78s	exit 0	../curves/.venv/bin/python vr_real_floor.py --net W95
+12:30:18	vr-checks	slot0	wait 2s	run 5s	exit 0	../curves/.venv/bin/python checks_nets.py
+12:31:49	vr-cards	slot1	wait 4s	run 94s	exit 0	../curves/.venv/bin/python cards_nets.py
+12:32:10	vr-cmp	slot0	wait 2s	run 5s	exit 0	../curves/.venv/bin/python -c 
+import sys; sys.path.insert(0,'.')
+import compare as C
+print(C.match(('A',184),('W50P',90)))
+print(C.match(('A',184),('W95',174)))
+print(C.top(('A',184),'W5',3))
+c=C.card(('W95',174),with_examples=False); print(c['write']['up'][:3])
+

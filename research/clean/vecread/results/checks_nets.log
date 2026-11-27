@@ -1,42 +1,20 @@
 {
- "s3": {
-  "shared": 383,
-  "cos_same_entry_5th_median_95th": [
-   0.167,
-   0.333,
-   0.536
-  ],
-  "A_entry_finds_own_v2_entry_top1": 0.551
+ "write A->W95 own copy": {
+  "n": 486,
+  "n_candidates": 486,
+  "top1_share": 1.0,
+  "top5_share": 1.0,
+  "median_rank": 1.0,
+  "spearman_true_median": 0.969
  },
- "s3k": {
-  "shared": 301,
-  "cos_same_entry_5th_median_95th": [
-   0.2,
-   0.362,
-   0.533
-  ],
-  "A_entry_finds_own_v2_entry_top1": 0.628
+ "read A->W95 own copy": {
+  "n": 486,
+  "n_candidates": 486,
+  "top1_share": 1.0,
+  "top5_share": 1.0,
+  "median_rank": 1.0,
+  "spearman_true_median": 0.988
  },
- "s4b0": {
-  "shared": 288,
-  "cos_same_entry_5th_median_95th": [
-   -0.027,
-   0.253,
-   0.528
-  ],
-  "A_entry_finds_own_v2_entry_top1": 0.337
- },
- "s4b1": {
-  "shared": 257,
-  "cos_same_entry_5th_median_95th": [
-   -0.077,
-   0.061,
-   0.236
-  ],
-  "A_entry_finds_own_v2_entry_top1": 0.054
- }
-}
-{
  "write A->W50P own copy": {
   "n": 256,
   "n_candidates": 256,
@@ -45,14 +23,6 @@
   "median_rank": 2.0,
   "spearman_true_median": 0.633
  },
- "write A->v2 unmerged node": {
-  "n": 107,
-  "n_candidates": 256,
-  "top1_share": 0.065,
-  "top5_share": 0.159,
-  "median_rank": 44.0,
-  "spearman_true_median": 0.169
- },
  "read A->W50P own copy": {
   "n": 256,
   "n_candidates": 256,
@@ -60,14 +30,6 @@
   "top5_share": 0.809,
   "median_rank": 1.0,
   "spearman_true_median": 0.717
- },
- "read A->v2 unmerged node": {
-  "n": 107,
-  "n_candidates": 256,
-  "top1_share": 0.215,
-  "top5_share": 0.346,
-  "median_rank": 20.0,
-  "spearman_true_median": 0.369
  }
 }
 {
@@ -79,13 +41,13 @@
   "median_rank": 1.0,
   "spearman_true_median": 1.0
  },
- "head A->v2": {
+ "head A->W95": {
   "n": 200,
   "n_candidates": 1000,
-  "top1_share": 0.005,
-  "top5_share": 0.005,
-  "median_rank": 417.0,
-  "spearman_true_median": 0.058
+  "top1_share": 1.0,
+  "top5_share": 1.0,
+  "median_rank": 1.0,
+  "spearman_true_median": 0.975
  },
  "head A->W50P": {
   "n": 200,
@@ -102,5 +64,13 @@
   "top5_share": 0.8,
   "median_rank": 1.0,
   "spearman_true_median": 0.582
+ },
+ "head A->W5": {
+  "n": 200,
+  "n_candidates": 1000,
+  "top1_share": 0.14,
+  "top5_share": 0.265,
+  "median_rank": 18.0,
+  "spearman_true_median": 0.453
  }
 }

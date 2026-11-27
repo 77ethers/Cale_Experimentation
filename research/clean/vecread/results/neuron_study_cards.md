@@ -7,22 +7,21 @@ Made by `cards_nets.py`. Each vector is read in its own network's dictionary. A 
 | Name | Network | Index |
 |---|---|---|
 | X | A | 184 |
-| Z | v2 | 93 |
+| P95 | W95 | 174 |
 | P90 | W50P | 90 |
 | Y139 | W50R | 139 |
-
-Z = v2 node holding the A group [184, 300].
 
 ## Checks (written before the run)
 
 | Check | Write (s4b0): 5th / median / 95th | Read (s3k): 5th / median / 95th |
 |---|---|---|
 | Known answer: X against itself in A | 1.0 | 1.0 |
-| floor A v2 | -0.426 / -0.036 / 0.396 (n 1000) | -0.36 / 0.013 / 0.412 (n 1000) |
-| floor A W50P | -0.363 / 0.16 / 0.624 (n 1000) | -0.365 / 0.073 / 0.507 (n 1000) |
-| floor A W50R | -0.425 / 0.017 / 0.427 (n 1000) | -0.395 / 0.033 / 0.458 (n 1000) |
+| floor A W95 | -0.369 / 0.174 / 0.602 (n 1000) | -0.298 / 0.124 / 0.519 (n 1000) |
+| floor A W50P | -0.363 / 0.16 / 0.624 (n 1000) | -0.399 / 0.053 / 0.476 (n 1000) |
+| floor A W50R | -0.425 / 0.017 / 0.427 (n 1000) | -0.389 / 0.044 / 0.454 (n 1000) |
+| floor A W5 | -0.474 / -0.025 / 0.417 (n 1000) | -0.383 / 0.065 / 0.493 (n 1000) |
+| matched A W95 same channel | 0.914 / 0.969 / 0.99 (n 486) | 0.965 / 0.988 / 0.996 (n 486) |
 | matched A W50P same channel | 0.145 / 0.633 / 0.867 (n 256) | 0.293 / 0.717 / 0.905 (n 256) |
-| matched A v2 single nodes | -0.22 / 0.169 / 0.604 (n 107) | -0.046 / 0.369 / 0.708 (n 107) |
 
 ## Pairs
 
@@ -30,12 +29,20 @@ Rank = where the second neuron falls when ALL neurons of its network are ranked 
 
 | Pair | Write Spearman | Write rank | Read Spearman | Read rank |
 |---|---|---|---|---|
-| X-Z | -0.035 | 100 / 256 | 0.563 | 3 / 256 |
+| X-P95 | 0.918 | 1 / 486 | 0.994 | 1 / 486 |
 | X-P90 | 0.619 | 1 / 256 | 0.844 | 1 / 256 |
-| Z-P90 | -0.36 | 224 / 256 | 0.317 | 59 / 256 |
 | X-Y139 | -0.292 | 223 / 256 | 0.638 | 3 / 256 |
+| P95-P90 | 0.64 | 2 / 256 | 0.845 | 1 / 256 |
 | P90-Y139 | -0.629 | 253 / 256 | 0.371 | 11 / 256 |
-| Z-Y139 | 0.412 | 14 / 256 | 0.719 | 1 / 256 |
+
+## X's best matches in each trained network (channel, Spearman; best first)
+
+| Network | Write | Read |
+|---|---|---|
+| W95 | 174 (0.918), 226 (0.683), 144 (0.672), 98 (0.666), 197 (0.651) | 174 (0.994), 331 (0.707), 481 (0.701), 47 (0.691), 223 (0.685) |
+| W50P | 90 (0.619), 206 (0.565), 228 (0.55), 147 (0.549), 152 (0.538) | 90 (0.844), 194 (0.692), 126 (0.644), 139 (0.63), 56 (0.62) |
+| W50R | 187 (0.642), 138 (0.59), 54 (0.522), 162 (0.51), 208 (0.46) | 15 (0.735), 91 (0.67), 139 (0.638), 16 (0.589), 89 (0.561) |
+| W5 | 9 (0.466), 15 (0.338), 19 (0.318), 10 (0.239), 4 (0.209) | 12 (0.61), 11 (0.561), 14 (0.521), 18 (0.403), 21 (0.343) |
 
 ## Cards
 
@@ -153,7 +160,7 @@ Nouns here are Broden concept names: a comparison scale, not a neuron reading (n
 | knitted | texture | 0.016 |
 | woven | texture | 0.014 |
 
-### Z write
+### P95 write
 
 **kind**: write
 
@@ -165,51 +172,51 @@ Nouns here are Broden concept names: a comparison scale, not a neuron reading (n
 
 | concept | category | value |
 |---|---|---|
-| crosshatched | texture | 0.487 |
-| skyscraper-s | scene | 0.442 |
-| skyscraper | object | 0.39 |
-| grey-c | color | 0.383 |
-| plastic-opaque | material | 0.328 |
-| water | object | 0.315 |
-| wallpaper | material | 0.308 |
-| water tower | object | 0.298 |
+| water tank | part | 0.213 |
+| plastic-opaque | material | 0.196 |
+| toilet | object | 0.18 |
+| lid | part | 0.164 |
+| metal | material | 0.162 |
+| perforated | texture | 0.146 |
+| chequered | texture | 0.144 |
+| bell | object | 0.143 |
 
 **down**
 
 | concept | category | value |
 |---|---|---|
-| bar-s | scene | -0.436 |
-| casino-indoor-s | scene | -0.42 |
-| airport_terminal-s | scene | -0.385 |
-| stage | object | -0.364 |
-| poolroom-home-s | scene | -0.362 |
-| car | object | -0.343 |
-| conference_room-s | scene | -0.331 |
-| slot machine | object | -0.326 |
+| hair | part | -0.193 |
+| matted | texture | -0.182 |
+| wrinkled | texture | -0.179 |
+| smeared | texture | -0.156 |
+| trench | object | -0.147 |
+| forest-needleleaf-s | scene | -0.141 |
+| marbled | texture | -0.139 |
+| tail | part | -0.133 |
 
 **decomposition**
 
 | concept | category | value |
 |---|---|---|
-| crosshatched | texture | 0.677 |
-| poolroom-home-s | scene | -0.477 |
-| grid | texture | -0.306 |
-| stern | part | 0.33 |
-| striped | texture | -0.238 |
+| water tank | part | 0.313 |
+| wrinkled | texture | -0.242 |
+| knitted | texture | 0.24 |
+| childs_room-s | scene | -0.201 |
+| hair | part | -0.162 |
 
-**leftover**: 0.414
+**leftover**: 0.823
 
 **examples**
 
 | concept | category | value |
 |---|---|---|
-| skyscraper-s | scene | 0.034 |
-| skyscraper | object | 0.022 |
-| white-c | color | 0.021 |
-| crosshatched | texture | 0.02 |
-| blue-c | color | 0.019 |
+| car | object | 0.019 |
+| perforated | texture | 0.012 |
+| grey-c | color | 0.011 |
+| bathroom-s | scene | 0.011 |
+| metal | material | 0.011 |
 
-### Z read
+### P95 read
 
 **kind**: read
 
@@ -221,49 +228,49 @@ Nouns here are Broden concept names: a comparison scale, not a neuron reading (n
 
 | concept | category | value |
 |---|---|---|
-| crosshatched | texture | 3.124 |
-| grey-c | color | 2.694 |
-| skyscraper-s | scene | 2.511 |
-| water | object | 2.32 |
-| snow | object | 2.167 |
-| brick | material | 1.913 |
-| arrival_gate-outdoor-s | scene | 1.81 |
-| lacelike | texture | 1.767 |
+| knitted | texture | 4.67 |
+| skyscraper-s | scene | 4.381 |
+| brick | material | 3.91 |
+| wallpaper | material | 3.909 |
+| bridge-s | scene | 3.58 |
+| palm | object | 3.456 |
+| house-s | scene | 3.303 |
+| river-s / lake-natural-s | scene | 3.288 |
 
 **down**
 
 | concept | category | value |
 |---|---|---|
-| stage | object | -3.551 |
-| poolroom-home-s | scene | -2.994 |
-| pool table | object | -2.891 |
-| car | object | -2.649 |
-| arcade machine | object | -2.559 |
-| bar-s | scene | -2.548 |
-| bottle | object | -2.489 |
-| airport_terminal-s | scene | -2.486 |
+| poolroom-home-s | scene | -4.077 |
+| galley-s | scene | -3.938 |
+| sink | object | -3.926 |
+| garage-indoor-s | scene | -3.873 |
+| cup | object | -3.869 |
+| conference_room-s | scene | -3.846 |
+| table | object | -3.841 |
+| desk | object | -3.828 |
 
 **decomposition**
 
 | concept | category | value |
 |---|---|---|
-| painted | material | 0.275 |
-| poolroom-home-s | scene | -0.17 |
-| tile | material | 0.138 |
-| snow | object | 0.153 |
-| crosshatched | texture | 0.14 |
+| table | object | -0.249 |
+| sky | object | 0.334 |
+| plant | object | 0.258 |
+| brick | material | 0.207 |
+| smeared | texture | -0.167 |
 
-**leftover**: 0.817
+**leftover**: 0.679
 
 **examples**
 
 | concept | category | value |
 |---|---|---|
-| grass | object | 0.024 |
-| green-c | color | 0.022 |
-| ground | object | 0.016 |
-| yellow-c | color | 0.015 |
-| water | object | 0.015 |
+| sky | object | 0.119 |
+| blue-c | color | 0.059 |
+| white-c | color | 0.032 |
+| highway-s | scene | 0.018 |
+| mountain_snowy-s | scene | 0.012 |
 
 ### P90 write
 

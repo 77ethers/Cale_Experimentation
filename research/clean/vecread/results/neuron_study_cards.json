@@ -4,9 +4,9 @@
    "net": "A",
    "index": 184
   },
-  "Z": {
-   "net": "v2",
-   "index": 93
+  "P95": {
+   "net": "W95",
+   "index": 174
   },
   "P90": {
    "net": "W50P",
@@ -15,21 +15,17 @@
   "Y139": {
    "net": "W50R",
    "index": 139
-  },
-  "Z_group": [
-   184,
-   300
-  ]
+  }
  },
  "checks": {
   "write": {
    "known_answer_A_A": 1.0,
-   "floor_A_v2": {
+   "floor_A_W95": {
     "n": 1000,
-    "5th": -0.426,
-    "median": -0.036,
-    "95th": 0.396,
-    "shared_entries": 288
+    "5th": -0.369,
+    "median": 0.174,
+    "95th": 0.602,
+    "shared_entries": 383
    },
    "floor_A_W50P": {
     "n": 1000,
@@ -45,76 +41,90 @@
     "95th": 0.427,
     "shared_entries": 355
    },
+   "floor_A_W5": {
+    "n": 1000,
+    "5th": -0.474,
+    "median": -0.025,
+    "95th": 0.417,
+    "shared_entries": 285
+   },
+   "matched_A_W95_same_channel": {
+    "n": 486,
+    "5th": 0.914,
+    "median": 0.969,
+    "95th": 0.99
+   },
    "matched_A_W50P_same_channel": {
     "n": 256,
     "5th": 0.145,
     "median": 0.633,
     "95th": 0.867
-   },
-   "matched_A_v2_single_nodes": {
-    "n": 107,
-    "5th": -0.22,
-    "median": 0.169,
-    "95th": 0.604
    }
   },
   "read": {
    "known_answer_A_A": 1.0,
-   "floor_A_v2": {
+   "floor_A_W95": {
     "n": 1000,
-    "5th": -0.36,
-    "median": 0.013,
-    "95th": 0.412,
-    "shared_entries": 301
+    "5th": -0.298,
+    "median": 0.124,
+    "95th": 0.519,
+    "shared_entries": 371
    },
    "floor_A_W50P": {
     "n": 1000,
-    "5th": -0.365,
-    "median": 0.073,
-    "95th": 0.507,
+    "5th": -0.399,
+    "median": 0.053,
+    "95th": 0.476,
     "shared_entries": 360
    },
    "floor_A_W50R": {
     "n": 1000,
-    "5th": -0.395,
-    "median": 0.033,
-    "95th": 0.458,
+    "5th": -0.389,
+    "median": 0.044,
+    "95th": 0.454,
     "shared_entries": 343
+   },
+   "floor_A_W5": {
+    "n": 1000,
+    "5th": -0.383,
+    "median": 0.065,
+    "95th": 0.493,
+    "shared_entries": 289
+   },
+   "matched_A_W95_same_channel": {
+    "n": 486,
+    "5th": 0.965,
+    "median": 0.988,
+    "95th": 0.996
    },
    "matched_A_W50P_same_channel": {
     "n": 256,
     "5th": 0.293,
     "median": 0.717,
     "95th": 0.905
-   },
-   "matched_A_v2_single_nodes": {
-    "n": 107,
-    "5th": -0.046,
-    "median": 0.369,
-    "95th": 0.708
    }
   }
  },
  "pairs": {
-  "write X-Z": {
-   "n_shared": 288,
-   "spearman": -0.035,
-   "pearson": 0.025,
-   "top5_shared": 1,
-   "rank_of_b_among_net2": 100,
-   "n_net2": 256,
+  "write X-P95": {
+   "n_shared": 383,
+   "spearman": 0.918,
+   "pearson": 0.928,
+   "top5_shared": 5,
+   "rank_of_b_among_net2": 1,
+   "n_net2": 486,
    "net2_top3": [
     [
-     44,
-     0.554
+     174,
+     0.918
     ],
     [
-     102,
-     0.534
+     226,
+     0.683
     ],
     [
-     78,
-     0.405
+     144,
+     0.672
     ]
    ]
   },
@@ -140,28 +150,6 @@
     ]
    ]
   },
-  "write Z-P90": {
-   "n_shared": 286,
-   "spearman": -0.36,
-   "pearson": -0.335,
-   "top5_shared": 0,
-   "rank_of_b_among_net2": 224,
-   "n_net2": 256,
-   "net2_top3": [
-    [
-     56,
-     0.523
-    ],
-    [
-     223,
-     0.511
-    ],
-    [
-     125,
-     0.487
-    ]
-   ]
-  },
   "write X-Y139": {
    "n_shared": 355,
    "spearman": -0.292,
@@ -181,6 +169,28 @@
     [
      54,
      0.522
+    ]
+   ]
+  },
+  "write P95-P90": {
+   "n_shared": 374,
+   "spearman": 0.64,
+   "pearson": 0.664,
+   "top5_shared": 2,
+   "rank_of_b_among_net2": 2,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     147,
+     0.693
+    ],
+    [
+     90,
+     0.64
+    ],
+    [
+     245,
+     0.639
     ]
    ]
   },
@@ -206,47 +216,25 @@
     ]
    ]
   },
-  "write Z-Y139": {
-   "n_shared": 284,
-   "spearman": 0.412,
-   "pearson": 0.398,
-   "top5_shared": 0,
-   "rank_of_b_among_net2": 14,
-   "n_net2": 256,
+  "read X-P95": {
+   "n_shared": 371,
+   "spearman": 0.994,
+   "pearson": 0.995,
+   "top5_shared": 4,
+   "rank_of_b_among_net2": 1,
+   "n_net2": 486,
    "net2_top3": [
     [
-     166,
-     0.619
+     174,
+     0.994
     ],
     [
-     221,
-     0.543
+     331,
+     0.707
     ],
     [
-     253,
-     0.533
-    ]
-   ]
-  },
-  "read X-Z": {
-   "n_shared": 301,
-   "spearman": 0.563,
-   "pearson": 0.584,
-   "top5_shared": 1,
-   "rank_of_b_among_net2": 3,
-   "n_net2": 256,
-   "net2_top3": [
-    [
-     6,
-     0.645
-    ],
-    [
-     59,
-     0.569
-    ],
-    [
-     93,
-     0.563
+     481,
+     0.701
     ]
    ]
   },
@@ -272,28 +260,6 @@
     ]
    ]
   },
-  "read Z-P90": {
-   "n_shared": 300,
-   "spearman": 0.317,
-   "pearson": 0.353,
-   "top5_shared": 1,
-   "rank_of_b_among_net2": 59,
-   "n_net2": 256,
-   "net2_top3": [
-    [
-     112,
-     0.686
-    ],
-    [
-     88,
-     0.654
-    ],
-    [
-     39,
-     0.625
-    ]
-   ]
-  },
   "read X-Y139": {
    "n_shared": 343,
    "spearman": 0.638,
@@ -313,6 +279,28 @@
     [
      139,
      0.638
+    ]
+   ]
+  },
+  "read P95-P90": {
+   "n_shared": 359,
+   "spearman": 0.845,
+   "pearson": 0.829,
+   "top5_shared": 3,
+   "rank_of_b_among_net2": 1,
+   "n_net2": 256,
+   "net2_top3": [
+    [
+     90,
+     0.845
+    ],
+    [
+     194,
+     0.713
+    ],
+    [
+     56,
+     0.641
     ]
    ]
   },
@@ -337,29 +325,185 @@
      0.545
     ]
    ]
-  },
-  "read Z-Y139": {
-   "n_shared": 295,
-   "spearman": 0.719,
-   "pearson": 0.713,
-   "top5_shared": 0,
-   "rank_of_b_among_net2": 1,
-   "n_net2": 256,
-   "net2_top3": [
-    [
-     139,
-     0.719
-    ],
-    [
-     212,
-     0.694
-    ],
-    [
-     188,
-     0.59
-    ]
-   ]
   }
+ },
+ "best_of_X": {
+  "write W95": [
+   [
+    174,
+    0.918
+   ],
+   [
+    226,
+    0.683
+   ],
+   [
+    144,
+    0.672
+   ],
+   [
+    98,
+    0.666
+   ],
+   [
+    197,
+    0.651
+   ]
+  ],
+  "read W95": [
+   [
+    174,
+    0.994
+   ],
+   [
+    331,
+    0.707
+   ],
+   [
+    481,
+    0.701
+   ],
+   [
+    47,
+    0.691
+   ],
+   [
+    223,
+    0.685
+   ]
+  ],
+  "write W50P": [
+   [
+    90,
+    0.619
+   ],
+   [
+    206,
+    0.565
+   ],
+   [
+    228,
+    0.55
+   ],
+   [
+    147,
+    0.549
+   ],
+   [
+    152,
+    0.538
+   ]
+  ],
+  "read W50P": [
+   [
+    90,
+    0.844
+   ],
+   [
+    194,
+    0.692
+   ],
+   [
+    126,
+    0.644
+   ],
+   [
+    139,
+    0.63
+   ],
+   [
+    56,
+    0.62
+   ]
+  ],
+  "write W50R": [
+   [
+    187,
+    0.642
+   ],
+   [
+    138,
+    0.59
+   ],
+   [
+    54,
+    0.522
+   ],
+   [
+    162,
+    0.51
+   ],
+   [
+    208,
+    0.46
+   ]
+  ],
+  "read W50R": [
+   [
+    15,
+    0.735
+   ],
+   [
+    91,
+    0.67
+   ],
+   [
+    139,
+    0.638
+   ],
+   [
+    16,
+    0.589
+   ],
+   [
+    89,
+    0.561
+   ]
+  ],
+  "write W5": [
+   [
+    9,
+    0.466
+   ],
+   [
+    15,
+    0.338
+   ],
+   [
+    19,
+    0.318
+   ],
+   [
+    10,
+    0.239
+   ],
+   [
+    4,
+    0.209
+   ]
+  ],
+  "read W5": [
+   [
+    12,
+    0.61
+   ],
+   [
+    11,
+    0.561
+   ],
+   [
+    14,
+    0.521
+   ],
+   [
+    18,
+    0.403
+   ],
+   [
+    21,
+    0.343
+   ]
+  ]
  },
  "cards": {
   "X write": {
@@ -650,291 +794,291 @@
     ]
    ]
   },
-  "Z write": {
+  "P95 write": {
    "kind": "write",
    "metric": "raw",
    "score": "cosine",
    "up": [
     [
-     "crosshatched",
-     "texture",
-     0.487
-    ],
-    [
-     "skyscraper-s",
-     "scene",
-     0.442
-    ],
-    [
-     "skyscraper",
-     "object",
-     0.39
-    ],
-    [
-     "grey-c",
-     "color",
-     0.383
+     "water tank",
+     "part",
+     0.213
     ],
     [
      "plastic-opaque",
      "material",
-     0.328
+     0.196
     ],
     [
-     "water",
+     "toilet",
      "object",
-     0.315
+     0.18
     ],
     [
-     "wallpaper",
+     "lid",
+     "part",
+     0.164
+    ],
+    [
+     "metal",
      "material",
-     0.308
+     0.162
     ],
     [
-     "water tower",
+     "perforated",
+     "texture",
+     0.146
+    ],
+    [
+     "chequered",
+     "texture",
+     0.144
+    ],
+    [
+     "bell",
      "object",
-     0.298
+     0.143
     ]
    ],
    "down": [
     [
-     "bar-s",
-     "scene",
-     -0.436
+     "hair",
+     "part",
+     -0.193
     ],
     [
-     "casino-indoor-s",
-     "scene",
-     -0.42
+     "matted",
+     "texture",
+     -0.182
     ],
     [
-     "airport_terminal-s",
-     "scene",
-     -0.385
+     "wrinkled",
+     "texture",
+     -0.179
     ],
     [
-     "stage",
+     "smeared",
+     "texture",
+     -0.156
+    ],
+    [
+     "trench",
      "object",
-     -0.364
+     -0.147
     ],
     [
-     "poolroom-home-s",
+     "forest-needleleaf-s",
      "scene",
-     -0.362
+     -0.141
     ],
     [
-     "car",
-     "object",
-     -0.343
+     "marbled",
+     "texture",
+     -0.139
     ],
     [
-     "conference_room-s",
-     "scene",
-     -0.331
-    ],
-    [
-     "slot machine",
-     "object",
-     -0.326
+     "tail",
+     "part",
+     -0.133
     ]
    ],
    "decomposition": [
     [
-     "crosshatched",
-     "texture",
-     0.677
-    ],
-    [
-     "poolroom-home-s",
-     "scene",
-     -0.477
-    ],
-    [
-     "grid",
-     "texture",
-     -0.306
-    ],
-    [
-     "stern",
+     "water tank",
      "part",
-     0.33
+     0.313
     ],
     [
-     "striped",
+     "wrinkled",
      "texture",
-     -0.238
+     -0.242
+    ],
+    [
+     "knitted",
+     "texture",
+     0.24
+    ],
+    [
+     "childs_room-s",
+     "scene",
+     -0.201
+    ],
+    [
+     "hair",
+     "part",
+     -0.162
     ]
    ],
-   "leftover": 0.414,
+   "leftover": 0.823,
    "examples": [
     [
-     "skyscraper-s",
-     "scene",
-     0.034
-    ],
-    [
-     "skyscraper",
+     "car",
      "object",
-     0.022
-    ],
-    [
-     "white-c",
-     "color",
-     0.021
-    ],
-    [
-     "crosshatched",
-     "texture",
-     0.02
-    ],
-    [
-     "blue-c",
-     "color",
      0.019
+    ],
+    [
+     "perforated",
+     "texture",
+     0.012
+    ],
+    [
+     "grey-c",
+     "color",
+     0.011
+    ],
+    [
+     "bathroom-s",
+     "scene",
+     0.011
+    ],
+    [
+     "metal",
+     "material",
+     0.011
     ]
    ]
   },
-  "Z read": {
+  "P95 read": {
    "kind": "read",
    "metric": "whitened",
    "score": "z vs random reads",
    "up": [
     [
-     "crosshatched",
+     "knitted",
      "texture",
-     3.124
-    ],
-    [
-     "grey-c",
-     "color",
-     2.694
+     4.67
     ],
     [
      "skyscraper-s",
      "scene",
-     2.511
-    ],
-    [
-     "water",
-     "object",
-     2.32
-    ],
-    [
-     "snow",
-     "object",
-     2.167
+     4.381
     ],
     [
      "brick",
      "material",
-     1.913
+     3.91
     ],
     [
-     "arrival_gate-outdoor-s",
+     "wallpaper",
+     "material",
+     3.909
+    ],
+    [
+     "bridge-s",
      "scene",
-     1.81
+     3.58
     ],
     [
-     "lacelike",
-     "texture",
-     1.767
+     "palm",
+     "object",
+     3.456
+    ],
+    [
+     "house-s",
+     "scene",
+     3.303
+    ],
+    [
+     "river-s / lake-natural-s",
+     "scene",
+     3.288
     ]
    ],
    "down": [
     [
-     "stage",
-     "object",
-     -3.551
-    ],
-    [
      "poolroom-home-s",
      "scene",
-     -2.994
+     -4.077
     ],
     [
-     "pool table",
-     "object",
-     -2.891
-    ],
-    [
-     "car",
-     "object",
-     -2.649
-    ],
-    [
-     "arcade machine",
-     "object",
-     -2.559
-    ],
-    [
-     "bar-s",
+     "galley-s",
      "scene",
-     -2.548
+     -3.938
     ],
     [
-     "bottle",
+     "sink",
      "object",
-     -2.489
+     -3.926
     ],
     [
-     "airport_terminal-s",
+     "garage-indoor-s",
      "scene",
-     -2.486
+     -3.873
+    ],
+    [
+     "cup",
+     "object",
+     -3.869
+    ],
+    [
+     "conference_room-s",
+     "scene",
+     -3.846
+    ],
+    [
+     "table",
+     "object",
+     -3.841
+    ],
+    [
+     "desk",
+     "object",
+     -3.828
     ]
    ],
    "decomposition": [
     [
-     "painted",
-     "material",
-     0.275
-    ],
-    [
-     "poolroom-home-s",
-     "scene",
-     -0.17
-    ],
-    [
-     "tile",
-     "material",
-     0.138
-    ],
-    [
-     "snow",
+     "table",
      "object",
-     0.153
+     -0.249
     ],
     [
-     "crosshatched",
+     "sky",
+     "object",
+     0.334
+    ],
+    [
+     "plant",
+     "object",
+     0.258
+    ],
+    [
+     "brick",
+     "material",
+     0.207
+    ],
+    [
+     "smeared",
      "texture",
-     0.14
+     -0.167
     ]
    ],
-   "leftover": 0.817,
+   "leftover": 0.679,
    "examples": [
     [
-     "grass",
+     "sky",
      "object",
-     0.024
+     0.119
     ],
     [
-     "green-c",
+     "blue-c",
      "color",
-     0.022
+     0.059
     ],
     [
-     "ground",
-     "object",
-     0.016
-    ],
-    [
-     "yellow-c",
+     "white-c",
      "color",
-     0.015
+     0.032
     ],
     [
-     "water",
-     "object",
-     0.015
+     "highway-s",
+     "scene",
+     0.018
+    ],
+    [
+     "mountain_snowy-s",
+     "scene",
+     0.012
     ]
    ]
   },

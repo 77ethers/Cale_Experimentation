@@ -325,3 +325,27 @@ First look (numbers only, not a reading):
 - Lead only: Y139's READ is among X's 3 best matches in W50R (3 of 256). Its WRITE points the other way (223 of 256). Session 3 found their firing match ordinary (.31). One pair.
 
 Cards: `vecread/results/neuron_study_cards.md`. Nouns there are Broden concept names, a comparison scale. Neuron jobs still come from the checklist.
+
+## Tool (2026-11-27, midday): vecread on the trained 95%, 50% and 5% networks
+
+Done. Details and all numbers: `vecread/README.md`, section "Other networks".
+
+| Network | vecread tag | X's partner |
+|---|---|---|
+| A | `A` | X = ch 184 |
+| W95P_s0 (95%, KL .0978) | `W95` | ch 174 (X's trained copy) |
+| W50P_s0_ph4 (50%, KL .5814) | `W50P` | ch 90 (X's trained copy) |
+| W50R_s0 (50%, random start) | `W50R` | ch 139 = Y139 |
+| W5R_s0_x4 (5%, KL 3.5039) | `W5` | best matches: read ch 12, write ch 9 |
+
+Our calculated builds keep A's stream channels, so their nodes are read with A's dictionary. The v2 dictionary was removed.
+
+Compare any two neurons: `vecread/compare.py` (`match`, `top`, `card`).
+
+Known answers: own trained copy at median rank 1 of 486 (W95, top-1 1.0) and 1-2 of 256 (W50P). Head rows: median rank 1 of 1,000 in W95, W50P and W50R; 18 of 1,000 in W5 (W5 agrees with A on 12.5% of photos; chance rank 500).
+
+| Pair | Write rank | Read rank |
+|---|---|---|
+| X - W95 ch 174 | 1 / 486 | 1 / 486 |
+| X - W50P ch 90 | 1 / 256 | 1 / 256 |
+| X - Y139 | 223 / 256 | 3 / 256 |
