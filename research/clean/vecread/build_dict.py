@@ -12,7 +12,9 @@ and source data set: S (sum of activation vectors), N (cell count), P (photo cou
 T, M and the second moment XtX (for whitening and read patterns).
 Held-out split ("val" photos, up to HELD photos, seeded subset): whole maps of all three spaces (fp16) and all cell
 labels, for every test in vr_check.py.
-Usage: python build_dict.py [n]     (n = smoke run on n build and n held photos)
+Usage: python build_dict.py [n] [--net A|v2|W50P|W50R]     (n = smoke run on n build and n held photos)
+Networks (2026-11-27, nets.py): spaces sized from the network; files carry its tag (vecread.ftag). Held labels
+depend on the photos only, so they are written for A only and every network reuses them.
 """
 import os
 import sys
@@ -23,6 +25,8 @@ import torch
 import torchvision
 
 import broden
+import nets
+import vecread as vr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -38,11 +42,8 @@ MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
 
-def load_model():
-    m = torchvision.models.resnet18(weights="IMAGENET1K_V1").eval()
-    for p in m.parameters():
-        p.requires_grad_(False)
-    return m.to(DEV)
+def load_model(net="A"):
+    return nets.load(net).to(DEV)
 
 
 @torch.no_grad()
@@ -55,7 +56,7 @@ def spaces(m, x):
     h0 = torch.relu(z0)
     b = m.layer4[1]
     z1 = b.bn2(b.conv2(b.relu(b.bn1(b.conv1(h0))))) + h0
-    s3k = torch.nn.functional.unfold(s3, 3, padding=1, stride=2).view(len(s3), 2304, 7, 7)
+    s3k = torch.nn.functional.unfold(s3, 3, padding=1, stride=2).view(len(s3), 9 * s3.shape[1], 7, 7)
     return {"s3": s3, "s3k": s3k, "s4b0": z0, "s4b1": z1}
 
 
@@ -87,7 +88,11 @@ def loader(rows, ids, bs=64):
 
 def main():
     held2 = "held2" in sys.argv          # confirmation set: val photos not in the first held set, build skipped
-    args = [a for a in sys.argv[1:] if a != "held2"]
+    net = sys.argv[sys.argv.index("--net") + 1] if "--net" in sys.argv else "A"
+    assert not (held2 and net != "A"), "held set 2 is A's spent confirmation set"
+    vr.set_net(net)
+    SPACES.update(vr.SPACES)
+    args = [a for a in sys.argv[1:] if a not in ("held2", "--net", net)]
     smoke = int(args[0]) if args else 0
     rows = broden.load_index()
     labels = broden.load_labels()
@@ -104,8 +109,11 @@ def main():
     if smoke:
         build, held = build[:smoke], held[:smoke]
     print(f"photos: build {len(build)}, held {len(held)}; labels {L}; sources {sources}; device {DEV}", flush=True)
-    m = load_model()
+    m = load_model(net)
     tag = "_smoke" if smoke else ("_h2" if held2 else "")
+    ltag = tag                       # label file tag: photos only
+    tag = vr.ftag(tag, net)          # map and dictionary file tag
+    print(f"network {net}, widths {nets.widths(m)}, file tag '{tag}'", flush=True)
 
     if held2:
         build = []
@@ -194,8 +202,12 @@ def main():
     for G in (14, 7):
         for name, lst in zip(("img", "cell", "label", "cov", "centre", "cat"), lab_out[G]):
             lab_np[f"g{G}_{name}"] = np.concatenate(lst)
-    np.savez(os.path.join(RES, f"held_labels{tag}.npz"), rows=np.array(held), source=src_of[held],
-             sources=np.array(sources), **lab_np)
+    if net == "A":
+        np.savez(os.path.join(RES, f"held_labels{ltag}.npz"), rows=np.array(held), source=src_of[held],
+                 sources=np.array(sources), **lab_np)
+    else:                            # check: the photo pick is the same as in A's label file
+        old = np.load(os.path.join(RES, f"held_labels{ltag}.npz"))
+        assert np.array_equal(old["rows"], np.array(held)), "held photos differ from A's label file"
     print(f"held done {time.time() - t0:.0f}s", flush=True)
 
 

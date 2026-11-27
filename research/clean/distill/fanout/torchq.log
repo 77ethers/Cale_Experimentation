@@ -256,3 +256,24 @@
 03:01:58	s4	slot0	wait 2s	run 5s	exit 0	curves/.venv/bin/python -I neurons/drift_checks.py
 03:02:57	s4	slot0	wait 2s	run 23s	exit 0	curves/.venv/bin/python -I neurons/bn_recal.py
 03:05:32	s4	slot0	wait 2s	run 2s	exit 0	curves/.venv/bin/python -I neurons/null5.py
+03:18:05	plan-overlap	slot0	wait 2s	run 2s	exit 0	curves/.venv/bin/python -I /private/tmp/claude-501/-Users-shonusengupta-Cale-Experimentation/af84963c-e661-4164-b1b7-24515e3cf61d/scratchpad/overlap.py
+03:25:17	vr-smoke	slot0	wait 2s	run 4s	exit 0	../curves/.venv/bin/python build_dict.py 200
+03:25:28	vr-smoke	slot0	wait 2s	run 4s	exit 0	../curves/.venv/bin/python build_dict.py 256
+03:25:40	vr-smoke	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python build_dict.py 256 --net v2
+03:25:45	vr-smoke	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python build_dict.py 256 --net W50P
+03:25:49	vr-smoke	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python build_dict.py 256 --net W50R
+03:26:39	vr-smoke	slot0	wait 2s	run 12s	exit 0	../curves/.venv/bin/python vr_check.py s4b0 s3k --smoke --net W50P
+03:26:44	vr-smoke	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python vr_k8.py --smoke --net W50P
+03:26:49	vr-smoke	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python vr_real_floor.py --smoke --net W50P
+03:30:22	vr-build	long	wait 2s	run 202s	exit 0	../curves/.venv/bin/python build_dict.py --net v2
+03:32:41	vr-build	long	wait 2s	run 137s	exit 0	../curves/.venv/bin/python build_dict.py --net W50P
+03:35:03	vr-build	long	wait 2s	run 140s	exit 0	../curves/.venv/bin/python build_dict.py --net W50R
+03:35:10	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_check.py --net W50P
+03:35:12	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_k8.py --net W50P
+03:35:14	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_real_floor.py --net W50P
+03:35:16	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_check.py --net W50R
+03:35:18	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_k8.py --net W50R
+03:35:20	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_real_floor.py --net W50R
+03:35:23	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_check.py --net v2
+03:35:25	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_k8.py --net v2
+03:35:27	vr-test	long	wait 2s	run 0s	exit 2	../curves/.venv/bin/python vr_real_floor.py --net v2

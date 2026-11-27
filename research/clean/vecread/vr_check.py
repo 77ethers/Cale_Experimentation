@@ -11,7 +11,7 @@ K4 reads have a known answer: a probe for entry c trained on held half A (logist
 K5 floor: random vectors (write-like and read-like): top cosine and leftover share.
 K6 geometry agrees with data: the top-1% held cells of d_c have IoU with c's cells above the shuffled 99th, >= 80%.
 K7 structure: an entry's 5 nearest entries share its category more often than shuffled categories.
-Usage: python vr_check.py [space ...] [--smoke]
+Usage: python vr_check.py [space ...] [--smoke] [--net A|v2|W50P|W50R]   (one network per process; nets.py)
 """
 import json
 import os
@@ -142,7 +142,7 @@ def run_space(space, held, tag, report, prev=None):
               "kept_by_cat": {c: [int(((dic.cat == c) & kept).sum()), int(((dic.cat == c) & tested).sum())]
                               for c in vr.CATS}})
     r["K1"] = {"pass_share_of_tested": round(float(kept.sum() / max(tested.sum(), 1)), 3)}
-    json.dump({"kept": [int(x) for x in dic.key[kept]]}, open(os.path.join(vr.RES, f"kept_{space}{tag}.json"), "w"))
+    json.dump({"kept": [int(x) for x in dic.key[kept]]}, open(os.path.join(vr.RES, f"kept_{space}{vr.ftag(tag)}.json"), "w"))
     dic.kept = kept
     KK = np.nonzero(kept)[0]
     k6 = k6_pass[kept].mean()
@@ -351,10 +351,13 @@ def confirm_space(space, held, report):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    net = sys.argv[sys.argv.index("--net") + 1] if "--net" in sys.argv else "A"
+    vr.set_net(net)
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and a != net]
     tag = "_smoke" if "--smoke" in sys.argv else ""
     spaces = args or list(vr.SPACES)
     if "--confirm" in sys.argv:
+        assert net == "A", "held set 2 is A's spent confirmation set"
         held = vr.Held("_h2")
         report = {}
         for s in spaces:
@@ -365,7 +368,7 @@ def main():
         return
     held = vr.Held(tag)
     report = {}
-    out = os.path.join(vr.RES, f"vr_check{tag}.json")
+    out = os.path.join(vr.RES, f"vr_check{vr.ftag(tag)}.json")
     prior = json.load(open(out)) if ("--reuse-k1" in sys.argv and os.path.exists(out)) else {}
     for s in spaces:
         run_space(s, held, tag, report, prior.get(s))

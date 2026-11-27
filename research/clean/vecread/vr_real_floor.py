@@ -4,10 +4,12 @@ percentile among real vectors, not only against random ones.
   reads:  s3k,  A's 512 block-0 read kernels (bn-scaled), whitened pattern, hub z
 For each: spread of the top score and the leftover; how often each entry is top-1 / in the top 5 (hubs among real
 vectors); spread of the top data-side IoU (with random vectors for comparison). Then n101 and the fold as percentiles.
-Output: results/vr_real_floor.json
+Output: results/vr_real_floor<net tag>.json. Usage: python vr_real_floor.py [--net A|v2|W50P|W50R] [--smoke]
+Other networks (2026-11-27): the same two sets from that network's own weights (nets.py); the n101 / fold probes are A only.
 """
 import json
 import os
+import sys
 from collections import Counter
 
 import numpy as np
@@ -39,9 +41,18 @@ def readings(dic, held, V, kind):
 
 
 def main():
-    A = np.load(os.path.join(R18, "w_A.npz"))
-    held = vr.Held()
+    net = sys.argv[sys.argv.index("--net") + 1] if "--net" in sys.argv else "A"
+    vr.set_net(net)
+    tag = "_smoke" if "--smoke" in sys.argv else ""
+    held = vr.Held(tag)
     rng = np.random.default_rng(5)
+    if net != "A":
+        import nets
+        m = nets.load(net)
+        sets = {"write_s4b0": ("s4b0", "write", nets.writes(m, "s4b0"), {}),
+                "read_s3k": ("s3k", "read", nets.reads(m), {})}
+        return run(sets, held, rng, tag)
+    A = np.load(os.path.join(R18, "w_A.npz"))
     v, _, _ = vectors()
     sets = {
         "write_s4b0": ("s4b0", "write", (A["W2_0"] * bn_scale(A["bn2_0"])[:, None, None, None]).sum((2, 3)).T,
@@ -49,9 +60,13 @@ def main():
         "read_s3k": ("s3k", "read", (A["W1_0"] * bn_scale(A["bn1_0"])[:, None, None, None]).reshape(512, -1),
                      {"r101": v["r101"].reshape(-1), "rFold": v["rFold"].reshape(-1)}),
     }
+    return run(sets, held, rng, tag)
+
+
+def run(sets, held, rng, tag=""):
     out = {}
     for name, (space, kind, V, probes) in sets.items():
-        dic = vr.Dictionary(space)
+        dic = vr.Dictionary(space, tag)
         tops, lefts, top1, top5, ious = readings(dic, held, V, kind)
         R = rng.standard_normal((200, V.shape[1]))
         _, _, _, _, ious_rand = readings(dic, held, R, kind)
@@ -67,7 +82,8 @@ def main():
                      "top_iou": r["examples"][0], "top_iou_pct_among_real": pct(ious, r["examples"][0][2])}
         out[name] = o
         print(name, json.dumps(o, indent=1, default=str), flush=True)
-    json.dump(out, open(os.path.join(vr.RES, "vr_real_floor.json"), "w"), indent=1, default=str)
+    json.dump(out, open(os.path.join(vr.RES, f"vr_real_floor{vr.ftag(tag)}.json"), "w"), indent=1, default=str)
+    return out
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ Test vectors (inputs only): all writes of network A into the space, 3 x 3 summed
 Score = mean top-5 overlap. Null = the same with geometry of write i paired with the data side of write j (1000
 shuffles). Pass = above the null's 99th percentile. Write metric = the best of raw / whitened / shrunk on held set 1;
 `--confirm` reruns the chosen metric once on held set 2.
-Usage: python vr_k8.py [--confirm]
+Usage: python vr_k8.py [--confirm] [--net A|v2|W50P|W50R] [--smoke]   (writes from nets.py for every network)
 """
 import json
 import os
@@ -23,6 +23,13 @@ RNG = np.random.default_rng(8)
 
 
 def writes(space):
+    if vr.NET != "A":
+        import nets
+        return nets.writes(nets.load(vr.NET), space)
+    return writes_A(space)
+
+
+def writes_A(space):
     if space == "s3":
         import torchvision
         m = torchvision.models.resnet18(weights="IMAGENET1K_V1")
@@ -71,11 +78,15 @@ def score(G, E):
 
 def main():
     confirm = "--confirm" in sys.argv
-    out_p = os.path.join(vr.RES, "vr_k8.json")
+    net = sys.argv[sys.argv.index("--net") + 1] if "--net" in sys.argv else "A"
+    vr.set_net(net)
+    assert not (confirm and net != "A"), "held set 2 is A's spent confirmation set"
+    tag = "_smoke" if "--smoke" in sys.argv else ""
+    out_p = os.path.join(vr.RES, f"vr_k8{vr.ftag(tag)}.json")
     res = json.load(open(out_p)) if os.path.exists(out_p) else {}
-    held = vr.Held("_h2" if confirm else "")
+    held = vr.Held("_h2" if confirm else tag)
     for space in ("s4b0", "s4b1", "s3"):
-        dic = vr.Dictionary(space)
+        dic = vr.Dictionary(space, tag)
         V = writes(space)
         E = data_top5(held, dic, V)
         if not confirm:

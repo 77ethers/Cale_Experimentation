@@ -17,6 +17,8 @@ random reads (hub correction).
     read_vector(dic, v, kind="write", held=held)
     read_vector(Dictionary("s3k"), r.reshape(-1), kind="read", held=held)     # r: 256 x 3 x 3 read kernel
     compare(dic, a, b, kind, held)
+    set_net("W50R"); compare_nets(Dictionary("s4b0", net="A"), va, Dictionary("s4b0", net="W50R"), vb)
+Networks (2026-11-27): A (default), v2, W50P, W50R - see nets.py. Each has its own dictionary from the same photos.
 """
 import json
 import os
@@ -26,6 +28,22 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 SPACES = {"s3": (256, 14), "s3k": (2304, 7), "s4b0": (512, 7), "s4b1": (512, 7)}
+NETS = {"A": "", "v2": "_v2", "W50P": "_W50P", "W50R": "_W50R"}      # network -> file tag (nets.py)
+WIDTHS = {"A": (256, 512), "v2": (256, 512), "W50P": (128, 256), "W50R": (128, 256)}   # s3 width, s4 width
+NET = "A"
+
+
+def set_net(net):
+    """Point the module at one network: SPACES gets its widths, files get its tag. One network per test process."""
+    global NET
+    NET = net
+    c3, c4 = WIDTHS[net]
+    SPACES.update({"s3": (c3, 14), "s3k": (9 * c3, 7), "s4b0": (c4, 7), "s4b1": (c4, 7)})
+
+
+def ftag(tag="", net=None):
+    """File tag: network tag, then run tag (A: '' + tag, so A's old file names stay)."""
+    return NETS[net or NET] + tag
 LGRID = {"s3": 14, "s3k": 14, "s4b0": 7, "s4b1": 7}
 MAPS = {"s3": "s3", "s3k": "s3", "s4b0": "s4b0", "s4b1": "s4b1"}
 CATS = ("color", "object", "part", "material", "scene", "texture")
@@ -58,10 +76,12 @@ class Dictionary:
     Twins (decided on the two build halves only): labels c, k merge when cos(d_c, d_k) >= the lower of their own
     split-half cosines, i.e. k is as close to c as c's two halves are to each other. kept = passes K1 (vr_check)."""
 
-    def __init__(self, space, tag=""):
+    def __init__(self, space, tag="", net=None):
         self.space = space
-        self.C, self.G = SPACES[space]
+        self.net = net or NET
+        tag = ftag(tag, self.net)
         b = np.load(os.path.join(RES, f"dict_build{tag}.npz"))
+        self.C, self.G = int(b[f"{space}_X"].shape[0]), SPACES[space][1]
         lab = _labels()
         ns = len(b["sources"])
         self.ns = ns
@@ -262,6 +282,48 @@ def compare(dic, a, b, kind="write", held=None, whiten=None):
     return out
 
 
+def profile(dic, v, kind):
+    """Concept-score profile of v over ALL entries (kept or not), in the tool metric: write = raw cosine,
+    read = hub z of the whitened pattern. Index = dic.key (the entry's smallest Broden label id)."""
+    v = np.asarray(v, float).reshape(-1)
+    whiten = METRIC[kind]
+    D = dic.metric(dic.D, whiten)
+    D = D / np.linalg.norm(D, axis=1, keepdims=True)
+    u = dic.metric(dic.pattern(v) if kind == "read" else v, whiten)[0]
+    sc = D @ (u / np.linalg.norm(u))
+    if kind == "read":
+        m, sd = dic.read_null(whiten)
+        z = np.full(len(sc), np.nan)
+        z[dic.kept] = (sc[dic.kept] - m) / sd
+        sc = z
+    return dict(zip(dic.key.tolist(), sc.tolist()))
+
+
+def shared_entries(dic1, dic2):
+    """Entries kept in both dictionaries with the same label group (same smallest label id and same label set)."""
+    g1 = {int(k): set(g.tolist()) for k, g, ok in zip(dic1.key, dic1.groups, dic1.kept) if ok}
+    g2 = {int(k): set(g.tolist()) for k, g, ok in zip(dic2.key, dic2.groups, dic2.kept) if ok}
+    return sorted(k for k in g1 if k in g2 and g1[k] == g2[k])
+
+
+def compare_nets(dic1, a, dic2, b, kind="write", keys=None, held1=None, held2=None, top=8):
+    """Compare vector a (network of dic1) with vector b (network of dic2) on the shared concept scale.
+    Each vector is read in its OWN network's dictionary. The two concept-score profiles are then compared over the
+    entries kept in both (shared_entries): Spearman rank correlation (the main number), Pearson, and the overlap of the
+    two top-5 lists (up side). No channel map is used. Floors and calibration: README "Comparing networks"."""
+    from scipy.stats import spearmanr, pearsonr
+    keys = shared_entries(dic1, dic2) if keys is None else keys
+    p1, p2 = profile(dic1, a, kind), profile(dic2, b, kind)
+    x, y = np.array([p1[k] for k in keys]), np.array([p2[k] for k in keys])
+    t1, t2 = set(np.array(keys)[np.argsort(-x)[:5]]), set(np.array(keys)[np.argsort(-y)[:5]])
+    out = {"kind": kind, "n_shared": len(keys), "spearman": round(float(spearmanr(x, y)[0]), 3),
+           "pearson": round(float(pearsonr(x, y)[0]), 3), "top5_shared": len(t1 & t2)}
+    if held1 is not None or held2 is not None or top:
+        out["a"] = read_vector(dic1, a, kind, held1, top=top)
+        out["b"] = read_vector(dic2, b, kind, held2, top=top)
+    return out
+
+
 def _wcos(dic, a, b):
     x, y = dic.metric(a, True)[0], dic.metric(b, True)[0]
     return x @ y / np.linalg.norm(x) / np.linalg.norm(y)
@@ -271,11 +333,14 @@ def _wcos(dic, a, b):
 class Held:
     """Held-out Broden photos (val split): whole maps (fp16 memmap) + cell labels."""
 
-    def __init__(self, tag=""):
+    def __init__(self, tag="", net=None):
+        self.net = net or NET
+        # labels depend on the photos only, so every network uses A's label file for the same photo set
         self.lab = np.load(os.path.join(RES, f"held_labels{tag}.npz"))
         self.n_img = len(self.lab["rows"])
         self.src = self.lab["source"]
-        self.maps = {s: np.load(os.path.join(RES, f"held_{s}{tag}.npy"), mmap_mode="r") for s in ("s3", "s4b0", "s4b1")}
+        self.maps = {s: np.load(os.path.join(RES, f"held_{s}{ftag(tag, self.net)}.npy"), mmap_mode="r")
+                     for s in ("s3", "s4b0", "s4b1")}
         self._cells = {}
 
     def label_cells(self, G, rule):
@@ -328,7 +393,7 @@ class Held:
         for a in range(0, len(imgs), chunk):
             x = torch.from_numpy(np.asarray(X[imgs[a:a + chunk]], np.float32)).to(dev)
             if space == "s3k":
-                y = torch.nn.functional.conv2d(x, Vt.view(-1, 256, 3, 3), stride=2, padding=1)
+                y = torch.nn.functional.conv2d(x, Vt.view(-1, x.shape[1], 3, 3), stride=2, padding=1)
             else:
                 y = torch.einsum("nchw,kc->nkhw", x, Vt)
             out.append(y.flatten(2).permute(0, 2, 1).cpu().numpy())
