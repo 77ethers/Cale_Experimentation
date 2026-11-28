@@ -27,7 +27,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
-SPACES = {"s3": (256, 14), "s3k": (2304, 7), "s4b0": (512, 7), "s4b1": (512, 7)}
+SPACES = {"s3": (256, 14), "s3k": (2304, 7), "s4b0": (512, 7), "s4b1": (512, 7), "s4k": (4608, 7)}
 NETS = {"A": "", "W95": "_W95", "W50P": "_W50P", "W50R": "_W50R", "W5": "_W5"}      # network -> file tag (nets.py)
 WIDTHS = {"A": (256, 512), "W95": (243, 486), "W50P": (128, 256), "W50R": (128, 256), "W5": (13, 26)}   # s3 width, s4 width
 NET = "A"
@@ -38,14 +38,16 @@ def set_net(net):
     global NET
     NET = net
     c3, c4 = WIDTHS[net]
-    SPACES.update({"s3": (c3, 14), "s3k": (9 * c3, 7), "s4b0": (c4, 7), "s4b1": (c4, 7)})
+    SPACES.update({"s3": (c3, 14), "s3k": (9 * c3, 7), "s4b0": (c4, 7), "s4b1": (c4, 7), "s4k": (9 * c4, 7)})
 
 
 def ftag(tag="", net=None):
     """File tag: network tag, then run tag (A: '' + tag, so A's old file names stay)."""
     return NETS[net or NET] + tag
-LGRID = {"s3": 14, "s3k": 14, "s4b0": 7, "s4b1": 7}
-MAPS = {"s3": "s3", "s3k": "s3", "s4b0": "s4b0", "s4b1": "s4b1"}
+LGRID = {"s3": 14, "s3k": 14, "s4b0": 7, "s4b1": 7, "s4k": 7}
+MAPS = {"s3": "s3", "s3k": "s3", "s4b0": "s4b0", "s4b1": "s4b1", "s4k": "s4b0"}
+# s4k (2026-11-27, session 6): ReLU(s4b0) 3 x 3 patches as layer4[1] conv1 reads them (stride 1, padding 1), labeled by
+# the centre cell on the 7 grid. Its build sums live in their own file dict_build_s4k<tag>.npz (S arrays float32).
 CATS = ("color", "object", "part", "material", "scene", "texture")
 PHOTO_LEVEL = ("scene", "texture")
 MIN_CELLS, MIN_PHOTOS, MIN_PHOTOS_PL = 50, 10, 20
@@ -80,7 +82,11 @@ class Dictionary:
         self.space = space
         self.net = net or NET
         tag = ftag(tag, self.net)
-        b = np.load(os.path.join(RES, f"dict_build{tag}.npz"))
+        if space == "s4k":
+            z = np.load(os.path.join(RES, f"dict_build_s4k{tag}.npz"))
+            b = {k: (z[k].astype(np.float64) if z[k].dtype == np.float32 else z[k]) for k in z.files}
+        else:
+            b = np.load(os.path.join(RES, f"dict_build{tag}.npz"))
         self.C, self.G = int(b[f"{space}_X"].shape[0]), SPACES[space][1]
         lab = _labels()
         ns = len(b["sources"])
@@ -411,7 +417,7 @@ class Held:
 
     def project(self, space, V, imgs=None, chunk=500):
         """Raw projection of held cells onto one vector (C,) or several (k, C) -> (n, cells) or (n, cells, k).
-        s3k vectors are 3 x 3 kernels on s3 maps (stride 2, padding 1)."""
+        s3k vectors are 3 x 3 kernels on s3 maps (stride 2, padding 1). s4k: on ReLU(s4b0) maps (stride 1, padding 1)."""
         import torch
         dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
         V = np.asarray(V, np.float32)
@@ -425,6 +431,8 @@ class Held:
             x = torch.from_numpy(np.asarray(X[imgs[a:a + chunk]], np.float32)).to(dev)
             if space == "s3k":
                 y = torch.nn.functional.conv2d(x, Vt.view(-1, x.shape[1], 3, 3), stride=2, padding=1)
+            elif space == "s4k":
+                y = torch.nn.functional.conv2d(torch.relu(x), Vt.view(-1, x.shape[1], 3, 3), stride=1, padding=1)
             else:
                 y = torch.einsum("nchw,kc->nkhw", x, Vt)
             out.append(y.flatten(2).permute(0, 2, 1).cpu().numpy())

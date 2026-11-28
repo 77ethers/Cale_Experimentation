@@ -11,20 +11,24 @@ Our calculated builds keep A's stream channels: pass their vectors with net "A" 
     C.match(("A", 184), ("W50P", 90))     # read + write: Spearman and rank of b among its net
     C.top(("A", 184), "W5")               # best 5 matches in W5, read and write
     C.card(("W95", 177))                  # read card + write card (concept names = comparison scale only)
+
+layer4.1 inner neurons (session 6, 2026-11-27): kind "read41" = layer4[1] conv1 row x bn1 scale (space s4k).
+    C.match(("A", 17), ("W50P", 5), kinds=("read41",))
 """
 import numpy as np
 
 import nets
 import vecread as vr
 
-SPACE = {"read": "s3k", "write": "s4b0"}
+SPACE = {"read": "s3k", "write": "s4b0", "read41": "s4k"}
+KIND = {"read": "read", "write": "write", "read41": "read"}     # tool metric per kind
 _M, _V, _D, _H = {}, {}, {}, {}
 
 
 def vecs(net):
     if net not in _V:
         _M[net] = nets.load(net)
-        _V[net] = {"write": nets.writes(_M[net], "s4b0"), "read": nets.reads(_M[net])}
+        _V[net] = {"write": nets.writes(_M[net], "s4b0"), "read": nets.reads(_M[net]), "read41": nets.reads(_M[net], 1)}
     return _V[net]
 
 
@@ -45,8 +49,8 @@ def match(a, b, kinds=("read", "write")):
     out = {}
     for kind in kinds:
         va, vb = vecs(a[0])[kind][a[1]], vecs(b[0])[kind]
-        r = vr.compare_nets(dic(a[0], kind), va, dic(b[0], kind), vb[b[1]], kind, top=0)
-        bm = vr.best_matches(dic(a[0], kind), va, dic(b[0], kind), vb, kind)
+        r = vr.compare_nets(dic(a[0], kind), va, dic(b[0], kind), vb[b[1]], KIND[kind], top=0)
+        bm = vr.best_matches(dic(a[0], kind), va, dic(b[0], kind), vb, KIND[kind])
         out[kind] = {"spearman": r["spearman"], "rank": bm["order"].index(b[1]) + 1, "of": len(vb),
                      "top5_shared": r["top5_shared"]}
     return out
@@ -56,11 +60,11 @@ def top(a, net2, k=5, kinds=("read", "write")):
     """Best k matches of neuron a among all layer4.0 inner neurons of net2: [(channel, Spearman), ...] per kind."""
     out = {}
     for kind in kinds:
-        bm = vr.best_matches(dic(a[0], kind), vecs(a[0])[kind][a[1]], dic(net2, kind), vecs(net2)[kind], kind, top=k)
+        bm = vr.best_matches(dic(a[0], kind), vecs(a[0])[kind][a[1]], dic(net2, kind), vecs(net2)[kind], KIND[kind], top=k)
         out[kind] = bm["top"]
     return out
 
 
 def card(a, kinds=("read", "write"), with_examples=True):
-    return {kind: vr.read_vector(dic(a[0], kind), vecs(a[0])[kind][a[1]], kind,
+    return {kind: vr.read_vector(dic(a[0], kind), vecs(a[0])[kind][a[1]], KIND[kind],
                                  held=held(a[0]) if with_examples else None) for kind in kinds}

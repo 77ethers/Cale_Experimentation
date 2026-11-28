@@ -374,3 +374,25 @@ The object in the tree (from saved files, `s5/roles.py` and `s5/children.py`):
 Finding: the calculated 50% network merges siblings with each other. It never folds children into their parent. The essay (223-251) folds children into the parent: "something closer to a general car neuron".
 
 Open question for the next research chat (Shonu picks): does trained 184's read move toward its cut children's reads, against random cut neurons of `layer4.1`? Not checked yet: vecread has a read space only for `layer4.0` kernels (`s3k`). The 7 children above use the tree code's rule (reads 184's write MOST). The standing rule R1 uses a scored list of all readers. Shonu decides which rule the definitions file keeps.
+
+## Session 6 (2026-11-27, late night): where did trained 184's read shift come from? Read the children
+
+Question (Shonu): neuron 184 and trained 184 read the same core (read profile match .83, rank 1 of 256; a kept neuron's median match with its trained copy is .72). About 30% of the profile shifted. Where did the shift come from? We need vecread on the children.
+
+The shift, on 360 concepts shared by both dictionaries (score in neuron 184, then in trained 184):
+
+| Shift | Numbers |
+|---|---|
+| toward woven lattices | woven 1.96 -> 4.64, crosshatched 1.27 -> 3.45, railing 1.70 -> 3.64, cage 1.32 -> 3.34 |
+| away from natural fields | forest 2.99 -> 0.75, wild field 2.79 -> 0.55, grass 2.41 -> 0.75, green 3.01 -> 1.10 |
+| weaker gate on thin-bar objects | swivel chair -3.96 -> -1.85, chair -2.71 -> -0.80, bicycle -2.12 -> -0.17 |
+| shared core, both sides | up: knitted 4.64 / 4.36, skyscraper scene 4.34 / 4.34, brick 4.36 / 3.93. down: sink -4.14 / -3.79, toilet -3.66 / -3.20 |
+
+Tool build: vecread space `s4k` (`layer4.1` read kernels on ReLU(`s4b0`), 3 x 3, stride 1). Unit check: patch x kernel = the real conv1 x bn1 output, max difference 2e-6 (build, project and gather paths).
+
+Prediction (written before any child was read). Object (picked by): neuron 184 and its 7 children by the tree rule `tr["parent"]` (`s5/children.py`). Cut: 17, 116, 143, 500. Kept: 226, 237, 463.
+
+| # | Prediction | What breaks it |
+|---|---|---|
+| P1 | The shift (trained 184's read profile minus 184's) correlates with the cut children's read profiles more than with random cut `layer4.1` neurons | Each cut child, and the mean of the 4 cut children, fall inside the null's 95th percentile |
+| P2 | The cut children carry what trained 184 gained (woven lattice, thin-bar objects). What it lost (natural fields) sits with the kept children, or with no child | The cut children score high on natural fields, or low on lattice and thin bars |

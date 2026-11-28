@@ -7,6 +7,7 @@ network's tag (vecread.NETS). A is the default and keeps its old file names.
   writes(m, space)     every write into the space, 3 x 3 summed, bn2-scaled, one row per writing channel:
                          s3   = layer3[1] writes, s4b0 = layer4[0] writes, s4b1 = layer4[1] writes
   reads(m)             every layer4[0] inner read kernel (conv1 row x bn1 scale), flattened = an s3k vector
+  reads(m, 1)          every layer4[1] inner read kernel, flattened = an s4k vector (session 6, 2026-11-27)
 
 Network objects (picked by the neuron study, research/clean/neurons/SESSIONS.md):
   A      torchvision ResNet-18 IMAGENET1K_V1
@@ -58,8 +59,9 @@ def writes(m, space):
     return (W * _scale(b.bn2)[:, None, None, None]).sum((2, 3)).T          # (writers, stream width)
 
 
-def reads(m):
-    b = m.layer4[0]
+def reads(m, block=0):
+    """block 0: layer4[0] inner reads (s3k vectors). block 1: layer4[1] inner reads (s4k vectors, 9 x s4 width)."""
+    b = m.layer4[block]
     W = b.conv1.weight.detach().numpy()
     return (W * _scale(b.bn1)[:, None, None, None]).reshape(W.shape[0], -1)  # (inner, 9 x s3 width)
 

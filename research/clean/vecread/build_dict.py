@@ -13,6 +13,9 @@ T, M and the second moment XtX (for whitening and read patterns).
 Held-out split ("val" photos, up to HELD photos, seeded subset): whole maps of all three spaces (fp16) and all cell
 labels, for every test in vr_check.py.
 Usage: python build_dict.py [n] [--net A|W95|W50P|W50R|W5]     (n = smoke run on n build and n held photos)
+       python build_dict.py --s4k [--net X]   (session 6, 2026-11-27) build sums for s4k only: ReLU(s4b0) 3 x 3 patches
+       as layer4[1] conv1 reads them (stride 1, padding 1), 9 x s4 width, labels on the 7 grid. Saved to
+       dict_build_s4k<tag>.npz with S arrays in float32 (disk). No held maps: s4k is formed from held_s4b0 on the fly.
 Networks (2026-11-27, nets.py): spaces sized from the network; files carry its tag (vecread.ftag). Held labels
 depend on the photos only, so they are written for A only and every network reuses them.
 """
@@ -31,12 +34,13 @@ import vecread as vr
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 SPACES = {"s3": (256, 14), "s3k": (2304, 7), "s4b0": (512, 7), "s4b1": (512, 7)}
-LGRID = {"s3": 14, "s3k": 14, "s4b0": 7, "s4b1": 7}   # grid the labels come from
+LGRID = {"s3": 14, "s3k": 14, "s4b0": 7, "s4b1": 7, "s4k": 7}   # grid the labels come from
 CENTRE7 = np.array([(2 * i) * 14 + 2 * j for i in range(7) for j in range(7)])
 TO7 = -np.ones(196, int)
 TO7[CENTRE7] = np.arange(49)
 RULES = ("half", "centre")
 HELD = 8000
+ONLY_S4K = "--s4k" in sys.argv
 DEV = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
@@ -57,6 +61,8 @@ def spaces(m, x):
     b = m.layer4[1]
     z1 = b.bn2(b.conv2(b.relu(b.bn1(b.conv1(h0))))) + h0
     s3k = torch.nn.functional.unfold(s3, 3, padding=1, stride=2).view(len(s3), 9 * s3.shape[1], 7, 7)
+    if ONLY_S4K:
+        return {"s4k": torch.nn.functional.unfold(h0, 3, padding=1, stride=1).view(len(h0), 9 * h0.shape[1], 7, 7)}
     return {"s3": s3, "s3k": s3k, "s4b0": z0, "s4b1": z1}
 
 
@@ -92,7 +98,13 @@ def main():
     assert not (held2 and net != "A"), "held set 2 is A's spent confirmation set"
     vr.set_net(net)
     SPACES.update(vr.SPACES)
-    args = [a for a in sys.argv[1:] if a not in ("held2", "--net", net)]
+    if ONLY_S4K:
+        for k in list(SPACES):
+            if k != "s4k":
+                del SPACES[k]
+    else:
+        SPACES.pop("s4k", None)
+    args = [a for a in sys.argv[1:] if a not in ("held2", "--net", net, "--s4k")]
     smoke = int(args[0]) if args else 0
     rows = broden.load_index()
     labels = broden.load_labels()
@@ -177,6 +189,16 @@ def main():
     for s, a in acc.items():
         for k, v in a.items():
             out[f"{s}_{k}"] = v.numpy() if torch.is_tensor(v) else v
+    if ONLY_S4K:
+        out = {k: (v.astype(np.float32) if isinstance(v, np.ndarray) and k.startswith("s4k_S_") else v)
+               for k, v in out.items()}
+        import shutil
+        need = sum(v.nbytes for v in out.values() if isinstance(v, np.ndarray))
+        free = shutil.disk_usage(RES).free
+        assert free - need > 15e9, f"disk floor: free {free / 1e9:.2f} GB, need {need / 1e9:.2f} GB"
+        np.savez(os.path.join(RES, f"dict_build_s4k{tag}.npz"), **out)
+        print(f"s4k build done {time.time() - t0:.0f}s, {need / 1e9:.2f} GB", flush=True)
+        return
     if not held2:
         np.savez(os.path.join(RES, f"dict_build{tag}.npz"), **out)
     print(f"build done {time.time() - t0:.0f}s", flush=True)

@@ -64,7 +64,9 @@ def gather(held, space, img, cell):
     for a in range(0, len(ui), 400):
         u = ui[a:a + 400]
         x = np.asarray(X[u], np.float32)
-        if space == "s3k":
+        if space == "s4k":
+            x = np.maximum(x, 0)
+        if space in ("s3k", "s4k"):
             x = np.pad(x, ((0, 0), (0, 0), (1, 1), (1, 1)))
         lo = start[a]
         hi = start[a + 400] if a + 400 < len(ui) else len(order)
@@ -74,6 +76,9 @@ def gather(held, space, img, cell):
         if space == "s3k":
             pt = np.stack([x[loc, :, 2 * i + di, 2 * j + dj] for di in range(3) for dj in range(3)], -1)
             out[sel] = pt.reshape(len(sel), -1)          # channel-major, then 3 x 3: matches unfold / kernel order
+        elif space == "s4k":
+            pt = np.stack([x[loc, :, i + di, j + dj] for di in range(3) for dj in range(3)], -1)
+            out[sel] = pt.reshape(len(sel), -1)
         else:
             out[sel] = x[loc, :, i, j]
     return out
@@ -355,7 +360,7 @@ def main():
     vr.set_net(net)
     args = [a for a in sys.argv[1:] if not a.startswith("--") and a != net]
     tag = "_smoke" if "--smoke" in sys.argv else ""
-    spaces = args or list(vr.SPACES)
+    spaces = args or [s for s in vr.SPACES if s != "s4k"]   # s4k only when named (its own build file)
     if "--confirm" in sys.argv:
         assert net == "A", "held set 2 is A's spent confirmation set"
         held = vr.Held("_h2")
