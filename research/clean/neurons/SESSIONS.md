@@ -523,3 +523,63 @@ Next options (Shonu picks):
 2. Measure how often stream channel 242 is above 0 when 184 fires. This tests the ReLU argument.
 3. Which child is the strongest member of the calculated `layer4.1` node, and which of these 7 jobs it keeps.
 4. The same crops for trained 184 and the kept children's trained copies.
+
+## Session 8 (2026-11-27, night): Shonu's parent theory, tested on neuron 184's write
+
+Theory (Shonu): the parent's read stays. Its write points toward its cut children. Training adds only one thing: from the training photos, it sets how much each child counts. The shares may come from the tree.
+
+Evidence already on record (channel 69 run, upstream fixed, `onecoarse/LOG.md` "The parent becomes the coarse neuron", "Rung 2"): training the read adds +.02 / +.05 only. The parent writing its children's paths keeps .68 / .43 with nothing fitted. Inside the children's paths, one common scale (.6) fits as well as 11 shares (.25 vs .26). About 75% of the trained write lies outside the children's paths and carries the gain (.68 -> .73).
+
+Object (picked by): kept `layer4.0` parents of the trained 50% network that lose children, children by `tr["parent"]` (`s5/children.py`): 184 (main), then 0, 484, 446, 420 (T3). Scale: vecread write profiles, all in the `s4b1` dictionary of each network. Code: `s8/write_theory.py`.
+
+Predictions (written before the run):
+
+| # | Shonu's theory predicts | What breaks it |
+|---|---|---|
+| T1 | Trained 184's write change (layer-wide mean change removed) leans toward its 4 cut children's writes | The mean of the 4 cut children is inside the 95th percentile of random 4-sets of cut `layer4.1` neurons |
+| T2 | 4 shares (one per cut child) fit the change better than one common scale | The gain of 4 shares over 1 is inside the 95th percentile of random 4-sets |
+| T3 | The fitted shares follow the children's tree strength (`PAGE.md` line 6) over all cut children of the 5 parents | Spearman inside the 95% band of shares shuffled inside each parent |
+
+Risk (said before the run): 184 is off where its children fire (session 7). T1 can pass in weights and still not carry their job.
+
+### Tool checks (before reading T1-T3)
+
+| Run | Scale | Known answer: 184's write finds trained 184 | Known answer: kept `layer4.1` writes find their trained copies | Planted test | Verdict |
+|---|---|---|---|---|---|
+| 1 | everything in `s4b1` (plan) | rank 184 of 256 (.08) | not run | not run | FAILED. Not read. Output removed |
+| 2, 3 | everything in `s4b0` (3: layer mean removed, same numbers) | rank 1 (.62) | median rank 8, rank 1 for 20% | 116 at equal size: rank 2 | the children's scale is too weak. Not read |
+| **4** | each write in its own space: `layer4.0` in `s4b0`, `layer4.1` in `s4b1`, on the 349 concepts shared by both spaces of both networks | rank 1 (.61) | **median rank 1, rank 1 for 54%** | 116 at equal size: rank 1. 20 random cut neurons: median rank 12.5 at half size (rank 1 for 20%), rank 1 for all 20 at equal and 2x size | **pass. Read below** (`out/s8/write_theory_s4b0_split.json`) |
+
+Run 4 is vecread's normal form: each vector in its own network's dictionary for its own stream point. Power: T1 sees a cut-child lean as large as the rest of the change every time. It often misses one half that size.
+
+Stream channel 242 (184's largest write, -1.66) is KEPT in the trained network's stream. Channel 392 (its second largest, -1.07) is cut.
+
+### Result (run 4)
+
+184's write change is its own: Spearman with the layer's mean change .14 (reads: .51).
+
+| # | Result | Verdict |
+|---|---|---|
+| T1 | Cut children against the change (null: 256 cut `layer4.1` neurons, 5th / 50th / 95th -.41 / .01 / .41): 17 .10 (rank 91), 116 -.03 (rank 152), 143 -.19 (rank 192), 500 .00 (rank 137). Mean of the 4: 45th percentile of random 4-sets | **Broken** |
+| T2, T3 | Only meaningful if T1 holds. For the record: 4 shares R2 .07 (26th percentile of random 4-sets). Shares against tree strength over 27 cut children of 5 parents: Spearman .06 (63rd percentile) | no support |
+| T1, other parents (mean of cut children, percentile) | 0: 88th. 420: 63rd. 184: 45th. 446: 30th. 484: 5th | none of 5 above the 95th percentile |
+
+### Reading (graded)
+
+| Claim | Grade |
+|---|---|
+| In the whole trained 50% network, trained 184's write change does not lean toward any of its cut children. A lean as large as the rest of the change would show (planted test) | Medium-strong: one parent, the tool passed both known answers and the planted test |
+| The same holds for the other 4 parents with cut children (none above the 95th percentile) | Medium: 5 parents |
+| The parent's main write channel (242) survives the cut, so 184 can still reach its kept children the old way | Fact |
+| With the channel 69 run (only the parent trained, children deleted): a parent writing its children's paths is a good calculation (.68, nothing fitted), and training's gain there is not a share per child | Medium: two tests, two setups |
+
+### Debrief
+
+Shonu's theory, part by part. (1) The parent's read stays: supported in both setups. (2) The parent's write points at the cut children: it works as a calculation when the parent is the only place left (channel 69 run). When the whole network trains at 50%, the parents' writes do not move toward their cut children (5 of 5 parents). (3) Training only sets each child's share: not supported in either test.
+
+Open readings for (2): (a) at 50%, training drops most of the cut children's job (session 6 found the same on the read side); (b) another neuron carries it, not the parent.
+
+Next options (Shonu picks):
+1. Where did each cut child's write go? Its best match among all trained `layer4.0` and `layer4.1` writes (same run-4 scale), against random cut neurons.
+2. Is the job dropped? How much final-output change the 4 cut children carry in the full network, against what the trained network still does on those photos.
+3. Parent 0 (the highest, 88th percentile): read its cut children the same way.

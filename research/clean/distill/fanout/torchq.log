@@ -334,3 +334,8 @@ import sys; sys.path.insert(0,'.'); import compare as C; print(C.match(('A',184)
 20:06:26	nounfix	slot0	wait 2s	run 13s	exit 0	curves/.venv/bin/python neurons/s6/pattern_shift.py
 20:26:10	s7	slot0	wait 2s	run 50s	exit 0	curves/.venv/bin/python -I neurons/s7/children_crops.py
 20:28:47	s7b	slot0	wait 2s	run 21s	exit 0	curves/.venv/bin/python -I neurons/s7/parent_on.py
+21:15:44	S8	slot0	wait 2s	run 4s	exit 0	curves/.venv/bin/python -u neurons/s8/write_theory.py
+21:16:23	S8	slot0	wait 2s	run 5s	exit 0	curves/.venv/bin/python -u neurons/s8/write_theory.py s4b0
+21:16:44	S8	slot0	wait 2s	run 4s	exit 0	curves/.venv/bin/python -u neurons/s8/write_theory.py s4b0 center
+21:17:03	S8	slot0	wait 2s	run 4s	exit 0	curves/.venv/bin/python -u /private/tmp/claude-501/-Users-shonusengupta-Cale-Experimentation/fa776df3-d4c8-4bd9-bf02-03447750c917/scratchpad/s8_diag.py
+21:20:07	S8	slot0	wait 2s	run 5s	exit 0	curves/.venv/bin/python -u neurons/s8/write_theory.py s4b0 split
