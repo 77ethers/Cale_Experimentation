@@ -470,3 +470,56 @@ Questions for session 7 (Shonu picks):
 1. Where did the cut children's job go? Search all trained `layer4.0` and `layer4.1` reads for the best match to each cut child (`s4k` and `s3k`, ranks).
 2. The same test on the other parents with cut children (neurons 0, 484, 446, 420), to see if 184 is typical.
 3. Checklist crops for the children, and for the puzzle above.
+
+## Session 7 (2026-11-27, night): checklist readings of the 7 children of neuron 184
+
+Question (Shonu): read the 7 children the way we read neurons: verbs, not noun lists.
+
+Tool: `s7/children_crops.py` (the `read3.py` tool moved one layer down: `layer4.1` inner pre-activation, 7 x 7 grid, max and min cells, 4-cell windows with grey outside the photo, voters = stream channels after `layer4.0`). 10,000 read photos (every 5th val photo). Judge sheets on 10,000 held photos (offset 1) are made (`out/s7/J_*.png`) but NOT judged yet. One blind reader per pole (14 readers, sonnet), labels C1-C7 only, key in `out/s7/_key/read.json`. The readers could not write files (their sessions saw plan mode). I saved their returned text in `out/s7/readings/`. The Verb lines are as returned. In a few Misfits lines I cut object names the readers had added.
+
+Object (picked by): the 7 children of neuron 184 by the tree rule `tr["parent"]` (`s5/children.py`).
+
+| Child | Trained 50% network | Fires on (blind reader verb) | Keeps out (blind reader verb) | Fit, top / strong |
+|---|---|---|---|---|
+| 17 | cut | a pale, smooth, soft-edged rounded bulk in the middle, nearly free of inner lines, against dense fine texture and thin dark outlines | one compact rounded centred form that fills the window, smooth or finely dotted curved surface | 12, 9 / 13, 12 |
+| 116 | cut | a large smooth warm-toned rounded shape standing tall in the centre, few contour lines, no fine repeated texture | a small round centre with fine dense lines circling it or fanning out from it | 13, 9 / 12, 10 |
+| 143 | cut | one rounded frame-filling centred mass, smooth curved surface with small repeated marks and sharp light-dark contrast, on a calm surround | a small smooth centred shape on a plain field, with a few radiating or concentric lines | 13, 12 / 11, 9 |
+| 500 | cut | a smooth flat or glossy surface crossed by a few thick sharp-edged bands or one loop, seen close | one smooth rounded centred whole form that fills the frame | 12, 11 / 13, 11 |
+| 226 | kept | a compact darker rounded mass, or a dense field of small repeated light-dark units, on a paler flat surround | a dense burst of thin lines fanning out from one centre | 12, 11 / 16, 13 |
+| 463 | kept | a few large smooth surfaces with curved edges or long straight edges, broad flat tone | a compact centred cluster of small repeated units meeting at a bright high-contrast core | 12, 10 / 13, 10 |
+| 237 | kept | a smooth even low-contrast field meeting one or two straight edges, at the photo border (11 of 16 top crops; tool limit: grey padding) | many thin high-contrast strokes spreading from, or repeating around, one centre | 12, 11 / 11, 9 |
+
+Neuron 184 for comparison (session 1, crops): fires on thin fine elements crowded into a centred patch, often radiating. Keeps out one compact rounded form seen front-on, split by a midline.
+
+Firing link, all 490,000 cells (`s7/parent_on.py`, `out/s7/_key/parent_on.json`). Neuron 184 is on at 20.2% of all cells.
+
+| Child | 17 | 116 | 143 | 226 | 237 | 463 | 500 |
+|---|---|---|---|---|---|---|---|
+| 184 on at the child's top 1% cells | 11.6% | 3.8% | 14.5% | 5.8% | 18.7% | 7.0% | 5.6% |
+| 184 on at the child's bottom 1% cells | 20.1% | 20.5% | 10.2% | 21.1% | 20.1% | 21.0% | 21.6% |
+| correlation over all cells | .01 | -.04 | .09 | .00 | .08 | -.01 | -.03 |
+| weight link (child read . 184 write), rank of 512 | 7 | 1 | 18 | 2 | 32 | 43 | 13 |
+
+Weight link by stream channel (`s7/link_parts.py`): 184's largest write is NEGATIVE, on stream channel 242 (-1.66, then 392 at -1.07). The link to 17, 143, 226, 237 and 463 runs mostly through channel 242: the child reads 242 with a negative weight, so "184 turns 242 down" counts as "child up" in the linear score. The stream passes a ReLU before the child reads it, so the push does nothing where 242 is already at zero.
+
+### Reading
+
+| Claim | Grade |
+|---|---|
+| The 7 children do 7 different jobs. They share one side: their positive poles fire on smooth, broad surfaces with few inner lines (17, 116, 463, 500, 237) or on one rounded mass (143, 226) | Strong as readings (fit 12-13 of 16 each). Not judged yet |
+| 5 of 7 children keep out a pattern close to what 184 fires on: thin fine strokes radiating from, or ringing, one centre (116, 143, 226, 463, 237) | Medium: blind words, one parent |
+| By firing, 184 is mostly OFF where its children fire most (4-19% against 20% overall) and at its usual rate at their gates (10-22%). Correlation over all cells is about 0 | Strong (490,000 cells) |
+| The weight link (ranks 1-43) does not show up as firing, because 184's main message is "turn stream channel 242 down" and the stream ReLU clips it | Medium: weights + ReLU argument. Not yet measured: how often channel 242 is above 0 when 184 fires |
+| Cut against kept: the 3 kept children all keep out the radiating-centre pattern. The 2 cut children 17 and 500 keep out one smooth rounded whole form, close to 184's own gate | Lead: 7 neurons |
+
+### Debrief
+
+The children do not repeat the parent's job. Where the children fire most, the parent is mostly quiet. The parent's own pattern (fine strokes crowded around a centre) shows up as what most children keep out. What 184 sends is mainly a push DOWN on one stream channel.
+
+For the calculated 50% network: it merges all 7 children into ONE node that reads as its strongest member. These readings show 7 different positive poles, so that node keeps one of them and drops six.
+
+Next options (Shonu picks):
+1. Judge the 14 sheets (`out/s7/J_*.png`, key in `_key/key.json`), with unrelated control words.
+2. Measure how often stream channel 242 is above 0 when 184 fires. This tests the ReLU argument.
+3. Which child is the strongest member of the calculated `layer4.1` node, and which of these 7 jobs it keeps.
+4. The same crops for trained 184 and the kept children's trained copies.
