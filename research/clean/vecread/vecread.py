@@ -49,6 +49,11 @@ MAPS = {"s3": "s3", "s3k": "s3", "s4b0": "s4b0", "s4b1": "s4b1", "s4k": "s4b0"}
 # s4k (2026-11-27, session 6): ReLU(s4b0) 3 x 3 patches as layer4[1] conv1 reads them (stride 1, padding 1), labeled by
 # the centre cell on the 7 grid. Its build sums live in their own file dict_build_s4k<tag>.npz (S arrays float32).
 CATS = ("color", "object", "part", "material", "scene", "texture")
+# 2026-11-27 (Shonu: "Again, we use noun lists"): only texture, color and material anchors may describe a neuron.
+# Object, part and scene anchors are EXAMPLES, never a reading. card_md and pattern_line print them apart.
+PATTERN_CATS = ("texture", "color", "material")
+# Broden "materials" that name things, not surfaces: they count as examples, never as pattern words.
+PATTERN_EXCLUDE = ("mirror", "hair", "skin", "fur", "food", "sky", "water", "fire", "blackboard", "foliage")
 PHOTO_LEVEL = ("scene", "texture")
 MIN_CELLS, MIN_PHOTOS, MIN_PHOTOS_PL = 50, 10, 20
 TERMS = 5          # decomposition terms, fixed before any run (plan, 2026-11-23)
@@ -252,7 +257,10 @@ def geometry(dic, v, whiten=False, top=8, kind="write"):
     names, cats = dic.names[dic.kept], dic.cat[dic.kept]
     o = np.argsort(-score)
     picks, coef, left = omp(u, D)
+    po = o[is_pattern(names, cats)[o]]
     return {"metric": whiten if isinstance(whiten, str) else ("whitened" if whiten else "raw"), "score": "z vs random reads" if kind == "read" else "cosine",
+            "pattern_up": [(names[j], cats[j], round(float(score[j]), 3)) for j in po[:top]],
+            "pattern_down": [(names[j], cats[j], round(float(score[j]), 3)) for j in po[::-1][:top]],
             "up": [(names[j], cats[j], round(float(score[j]), 3)) for j in o[:top]],
             "down": [(names[j], cats[j], round(float(score[j]), 3)) for j in o[::-1][:top]],
             "decomposition": [(names[j], cats[j], round(float(c), 3)) for j, c in zip(picks, coef)],
@@ -460,10 +468,34 @@ def examples(held, dic, values, imgs=None, q=0.99, top=5):
     return [(dic.names[k], dic.cat[k], round(float(i), 3)) for i, k in res[:top]]
 
 
+def is_pattern(names, cats):
+    """Mask of pattern anchors: texture, color, material, minus the thing-like materials."""
+    return np.isin(np.asarray(cats), PATTERN_CATS) & ~np.isin(np.asarray(names), PATTERN_EXCLUDE)
+
+
+def pattern_line(reading, k=5):
+    """The only vecread text that may describe a neuron: top and bottom texture, color and material anchors with
+    their scores. Copy it as printed. Never paraphrase object, part or scene names into a description.
+    Reads print z values (1 decimal). Writes print raw cosines (3 decimals): they are small numbers."""
+    fmt = "{:+.3f}" if reading.get("score") == "cosine" else "{:+.1f}"
+    f = lambda lst: ", ".join(f"{n} {fmt.format(x)}" for n, c, x in lst[:k])
+    return f"Up: {f(reading['pattern_up'])}. Down: {f(reading['pattern_down'])}"
+
+
+def examples_line(reading, k=4):
+    """Object, part and scene names, for an Examples column only (its header must hold 'Example')."""
+    up = [n for n, c, x in reading["up"] if not is_pattern([n], [c])[0]][:k]
+    dn = [n for n, c, x in reading["down"] if not is_pattern([n], [c])[0]][:k]
+    return f"{', '.join(up)} / {', '.join(dn)}"
+
+
 def card_md(title, reading):
     lines = [f"# {title}", ""]
+    if "pattern_up" in reading:
+        lines += ["**PATTERN (vecread). Copy as is.**", "", pattern_line(reading), "",
+                  "**EXAMPLES. Not a reading.** Names below go only in an Examples column.", ""]
     for key, val in reading.items():
-        if key.startswith("_"):
+        if key.startswith("_") or key in ("pattern_up", "pattern_down"):
             continue
         if isinstance(val, list):
             lines += [f"**{key}**", "", "| concept | category | value |", "|---|---|---|"]

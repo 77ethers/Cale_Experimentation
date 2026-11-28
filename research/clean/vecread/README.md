@@ -24,6 +24,9 @@ card = vr.read_vector(dic, v, kind="write", held=held)          # v: 512 numbers
 `vr.compare(dic, a, b, kind, held)` reads `a`, `b` and the unit difference `a - b`, plus their cosine.
 `vr.card_md(title, card)` turns a reading into a Markdown table. Example: `cards_n101.py`.
 
+**What a log may say about a neuron (2026-11-27, Shonu: "Again, we use noun lists").** Only the pattern line describes a neuron:
+`vr.pattern_line(reading)` or `compare.card_text((net, ch))["pattern"]`. It holds texture, color and material anchors only (`vr.PATTERN_CATS`), with scores. Copy it as printed. Object, part and scene names (`examples_line`) go only in a column whose header holds "Example". A word reading needs crops and a blind reader (`NEURON-CHECKLIST.md`). `tools/noun_guard.py` checks this.
+
 ## Other networks: A and the trained 95%, 50% and 5% networks (2026-11-27)
 
 The same tool, unchanged, runs on the trained networks. Each network gets its own dictionary from the same Broden

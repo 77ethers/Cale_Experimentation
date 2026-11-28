@@ -379,14 +379,15 @@ Open question for the next research chat (Shonu picks): does trained 184's read 
 
 Question (Shonu): neuron 184 and trained 184 read the same core (read profile match .83, rank 1 of 256; a kept neuron's median match with its trained copy is .72). About 30% of the profile shifted. Where did the shift come from? We need vecread on the children.
 
-The shift, on 360 concepts shared by both dictionaries (score in neuron 184, then in trained 184):
+The shift, on the 73 pattern anchors (texture, color, material) among the 360 concepts shared by both dictionaries. Score in neuron 184, then in trained 184 (`s6/pattern_shift.py`, `out/s6/pattern_shift.json`):
 
-| Shift | Numbers |
-|---|---|
-| toward woven lattices | woven 1.96 -> 4.64, crosshatched 1.27 -> 3.45, railing 1.70 -> 3.64, cage 1.32 -> 3.34 |
-| away from natural fields | forest 2.99 -> 0.75, wild field 2.79 -> 0.55, grass 2.41 -> 0.75, green 3.01 -> 1.10 |
-| weaker gate on thin-bar objects | swivel chair -3.96 -> -1.85, chair -2.71 -> -0.80, bicycle -2.12 -> -0.17 |
-| shared core, both sides | up: knitted 4.64 / 4.36, skyscraper scene 4.34 / 4.34, brick 4.36 / 3.93. down: sink -4.14 / -3.79, toilet -3.66 / -3.20 |
+| Part of the shift | Anchors (neuron 184 -> trained 184) | Examples (not a reading) |
+|---|---|---|
+| gains | woven +2.0 -> +4.6, crosshatched +1.3 -> +3.5, cobwebbed +0.9 -> +3.0, braided +1.1 -> +2.5 | railing, cage |
+| less turned away | studded -2.1 -> -0.3, cracked -1.4 -> -0.0 | swivel chair, chair, bicycle |
+| losses | green-c +3.0 -> +1.1, porous +2.4 -> +0.6, pitted +1.6 -> -0.2, chequered +0.1 -> -1.7, blotchy -0.7 -> -2.5, yellow-c +0.5 -> -1.0 | forest, wild field, grass |
+| core, neuron 184 | Up: knitted +4.6, brick +4.4, wallpaper +4.2, green-c +3.0, fibrous +2.6. Down: metal -3.6, leather -3.2, gauzy -3.0, crystalline -2.6, smeared -2.2 | skyscraper scene, palm / sink, conference room |
+| core, trained 184 | Up: woven +4.6, knitted +4.4, brick +3.9, crosshatched +3.5, cobwebbed +3.0. Down: crystalline -3.8, metal -3.4, smeared -3.1, stained -2.9, gauzy -2.9 | skyscraper scene, cradle / sink, water tank |
 
 Tool build: vecread space `s4k` (`layer4.1` read kernels on ReLU(`s4b0`), 3 x 3, stride 1). Unit check: patch x kernel = the real conv1 x bn1 output, max difference 2e-6 (build, project and gather paths).
 
@@ -408,24 +409,26 @@ Disk after both builds: 15.72 GB free (0.52 GB + 0.22 GB).
 
 ### Result (`s6/children_read.py`, `out/s6/children_read.json`, 359 concepts shared by `s3k` and `s4k`)
 
-Each child's read, in the tool's terms (vecread, not a checklist reading: the crops are a later session):
+Correction (2026-11-27, same night, after Shonu: "Again, we use noun lists"). The first version of this entry described each child with object names that I paraphrased from vecread. That is withdrawn. Every description below is the tool's pattern line (texture, color and material anchors, `vr.pattern_line`), copied as printed. Object names stay only in Examples columns. P1 and P2 were written before the run, so they stay as written. The P1 numbers did not change. P2 and C4 are redone on pattern anchors only. This redo is post hoc: I chose its anchor set after the first result was known. Two findings changed. The first version (object names) put the loss with cut 17, 143 and 500 and kept 237, and the gain with kept 463 and 226. On pattern anchors the loss sits with cut 17 and 116 and kept 237, and no child carries the gain. Broden materials that name things (the list in `vr.PATTERN_EXCLUDE`) count as examples, not pattern words. No row in this entry is a word reading of a child. A verb needs crops and a blind reader. `tools/noun_guard.py` checks this file.
 
-| Child | Fires on (pattern) | Turns away | Examples (z) |
+Each child's read on the vecread scale (`s6/pattern_cards.py`, `out/s6/pattern_cards.json`). This is not a checklist reading. The crops are a later session.
+
+| Child | Source | Read (vecread pattern) | Examples (not a reading) |
 |---|---|---|---|
-| 17 (cut) | soft, pale, plain surfaces | coloured detailed things, heads, facades | towel 5.2, white 4.0, pillow 3.6, snow 3.2. Down: balcony -3.7, head -3.1, red -3.0 |
-| 116 (cut) | mottled, speckled, porous surfaces | objects with clear parts (wheels, heads) | pool 4.1, skin 3.2, flecked 2.9, stained 2.8. Down: wheel -3.9, motorbike -2.9, bicycle -2.6 |
-| 143 (cut) | wide open flat expanses | flat-faced indoor panels with straight lines | ice rink 4.0, snow 3.5, river 3.4, sand 3.1. Down: grooved -4.1, mirror -4.0, door -3.5, blind -3.7 |
-| 500 (cut) | thin frames and taut sheets | dense small regular grids | door frame 4.2, gauzy 4.1, tent 3.8, airplane 3.8, escalator 3.3. Down: zigzagged -3.7, chequered -3.0, meshed -2.8 |
-| 226 (kept) | hard, dark, speckled surfaces | open airy interiors, frilly things | metal 5.1, flecked 3.7, leather 3.4, granite 3.2. Down: frilly -4.4, dome -3.6, umbrella -3.3 |
-| 237 (kept) | flat floor-like surfaces | tall vertical structures | wood 5.2, tile 5.1, floor 3.8, court 3.5. Down: signboard -3.7, column -3.4, skyscraper -3.1 |
-| 463 (kept) | smooth solid fixtures at close range | glass, screens, towers, streets | bathtub 5.4, toilet 5.0, water tank 4.9, bench 4.6, stairs 4.2. Down: glass -3.8, signboard -3.1 |
+| 17 (cut) | vecread pattern | Up: white-c +4.0, paper +3.3, porous +2.7, plastic-opaque +2.7, fabric +2.7. Down: red-c -3.0, orange-c -2.7, brown-c -2.5, wood -2.1, spiralled -1.8 | towel, pillow, bedclothes, snow / balcony, head, trade name, hair |
+| 116 (cut) | vecread pattern | Up: fibrous +3.0, flecked +2.9, stained +2.8, potholed +2.8, porous +2.5. Down: chequered -3.0, spiralled -2.6, black-c -2.6, frilly -2.3, purple-c -2.0 | swimming pool, jacuzzi, skin, bathtub / wheel, head, bottle, motorbike |
+| 143 (cut) | vecread pattern | Up: plastic-clear +3.0, concrete +2.6, blue-c +2.4, scaly +2.3, smeared +2.2. Down: grooved -4.1, lined -3.4, banded -3.2, crosshatched -2.9, pleated -2.5 | ice rink, snow, amusement park, river / mirror, silver screen, blind, door |
+| 500 (cut) | vecread pattern | Up: gauzy +4.1, veined +3.5, crystalline +3.4, black-c +2.7, flecked +2.3. Down: zigzagged -3.7, chequered -3.1, meshed -2.8, pink-c -2.8, waffled -2.7 | door frame, stern, airplane, tent / ice rink, plaza |
+| 226 (kept) | vecread pattern | Up: metal +5.1, flecked +3.7, leather +3.4, granite +3.2, black-c +3.0. Down: frilly -4.4, cracked -2.3, glass -2.0, yellow-c -1.9, pink-c -1.9 | ashcan, microwave / dome, umbrella, plaza, chandelier |
+| 237 (kept) | vecread pattern | Up: wood +5.2, tile +5.1, marbled +3.4, stained +3.3, carpet +3.0. Down: spiralled -2.9, perforated -2.6, glass -2.5, studded -2.3, plastic-opaque -2.2 | floor, court, sea, water / signboard, canopy, awning, body |
+| 463 (kept) | vecread pattern | Up: laminate +3.1, tile +2.9, granite +2.5, ceramic +2.5, potholed +2.4. Down: glass -3.8, wallpaper -2.3, studded -2.2, zigzagged -2.2, chequered -2.0 | bathtub, toilet, water tank, bench / clouds, bulletin board, signboard, trade name |
 
 Prediction check:
 
 | # | Result | Verdict |
 |---|---|---|
 | P1 | Child read against the shift. Null = 256 cut `layer4.1` neurons: 5th -.41, median -.15, 95th .17. Cut children: 17 -.32, 116 -.34, 143 -.30, 500 -.04 (ranks 73-222). Mean of the 4 cut: -.36, above only 12% of random 4-sets. Kept: 226 -.06, 237 -.40, 463 **+.24 (rank 5 of 256)** | **Broken.** The shift does not point toward the cut children. If anything it points away from them. The one child it points toward is kept child 463. That is 1 of 7 tries at rank 5: about 13% by chance, so only a lead |
-| P2 | What trained 184 lost (creek, fields, forest, coast, pasture) scores positive in cut children 17, 143, 500 (for example creek 1.9 / 2.3 / 1.5) and in kept 237. What it gained (bench, seat, chair, swivel chair) scores positive in kept 463 (4.6 / 3.0 / 2.1 / 1.9) and kept 226. Lattices (woven, cage, railing, cradle) are negative in most children | **Broken.** The cut children carry what trained 184 LOST, not what it gained |
+| P2 | POST HOC: the anchor set (the 6 largest pattern gains and losses) was chosen after the first result was known. Pattern anchors only (`s6/pattern_shift.py`). Each child's mean score on the shift's 6 largest losses and 6 largest gains, as a percentile among all 512 `layer4.1` reads. Losses (green, porous, pitted, chequered, blotchy, yellow): cut 17 80th, cut 116 79th, cut 143 34th, cut 500 37th, kept 237 96th, kept 226 35th, kept 463 25th. Gains (woven, crosshatched, cobwebbed, braided, studded, cracked): cut 500 69th, kept 226 62nd, kept 463 54th, cut 17 49th, cut 116 27th, cut 143 27th, kept 237 9th | **Broken.** No child carries the gain (the highest is cut 500 at the 69th percentile). The loss sits with cut 17 and 116, and with kept 237 |
 
 Second finding: which children read 184's write (vecread profile of the child's read against 184's write card, all 512 `layer4.1` neurons, median -.16, 95th .16):
 
@@ -444,7 +447,7 @@ The two children that read 184's message most clearly (226, 463) are both kept. 
 | C1: P1 rerun on 184's own part (mean shift removed). Null of 256 cut neurons: 5th -.37, median -.11, 95th .19 | Cut: 17 -.31 (226), 116 -.25 (203), 143 -.27 (214), 500 -.05 (103). Mean of 4 cut: 8th percentile. Kept 463: **.30, rank 2 of 256**. Mean of 3 kept: 91st percentile | P1 still not confirmed. The 463 lead gets stronger |
 | C2: can the cross-space scale see a tree link? Each `layer4.1` child's read against its `layer4.0` parent's write, 272 links, ranked among 512 | median rank 158 (chance 256). 23% in the top 10% (chance 10%) | The scale sees tree links, but weakly. Read single ranks with care |
 | C3: kept children against their trained copies (`read41`) | 237: .85, rank 1. 463: .84, rank 1. 226: .55, rank 3 | The kept children barely changed in training |
-| C4: P2 rows as percentiles among all 512 `layer4.1` reads (base rate removed) | Lost side (fields, valley, coast, pasture): cut 143 at 79-98th, cut 17 at 65-92nd, but also kept 237 at 84-98th. Kept 463 at 2-11th. Gained side (bench, seat, chair, swivel chair): kept 463 at 89-100th, kept 226 at 72-92nd, cut 500 at 50-95th. Lattices (cage, cradle, railing): 463 at 65-81st, the others mostly low | P2 not confirmed. The lost side sits with 2 cut children AND 1 kept child. The gained side sits mostly with kept 463 |
+| C4: P2 as percentiles among all 512 `layer4.1` reads (base rate removed) | Now on pattern anchors only: the P2 row above. The first version used object names and is withdrawn | P2 not confirmed. The loss sits with 2 cut children AND 1 kept child. No child carries the gain |
 
 Child clarity (`tr["clarity"]`): 17 1.01, 116 1.23, 143 1.09, 226 1.19, 237 1.02, 463 1.18, 500 1.38.
 
@@ -454,14 +457,14 @@ Child clarity (`tr["clarity"]`): 17 1.01, 116 1.23, 143 1.09, 226 1.19, 237 1.02
 |---|---|
 | Neuron 184 and trained 184 are one neuron with a shift. About half of the shift is shared by the whole layer | Strong (read .83; C1 .51) |
 | Trained 184's own shift does not point toward its cut children. They look like random cut neurons (mean of 4 at the 8th-12th percentile) | Medium: one parent, weak cross-space scale (C2) |
-| Trained 184's own shift points toward kept child 463 (rank 2 of 256 after C1). 463 reads smooth solid fixtures, benches and seats | Lead: one child, one parent |
-| What trained 184 dropped (natural fields, water) sits with cut children 17 and 143, and with kept child 237 | Medium, by percentiles (C4) |
+| Trained 184's own shift points toward kept child 463 (rank 2 of 256 after C1). 463's pattern line: Up laminate +3.1, tile +2.9, granite +2.5, ceramic +2.5. Down glass -3.8 | Lead: one child, one parent |
+| What trained 184 dropped (green, porous, pitted) sits with cut children 17 and 116 (80th, 79th percentile) and with kept child 237 (96th). What it gained (woven, crosshatched, cobwebbed) sits with no child | Medium, by percentiles (P2, pattern anchors) |
 | The kept children read 184's write most (226 rank 8, 463 rank 10 of 512) and barely changed in training (C3) | Medium: one parent, weak scale |
-| Puzzle: 184 fires on fine repeats, but its write and its two closest children point at smooth solid fixtures (sink, toilet, tub), the things its gate turns away | Open. Not read with crops |
+| Puzzle: 184's write pattern line (raw cosine) is Up: plastic-opaque +0.168, metal +0.145, ceramic +0.124. Down: wrinkled -0.145, matted -0.141. Its read turns metal away (-3.6). So its write pushes toward a surface its own read turns away. Its two closest children read hard surfaces too (226 Up metal +5.1, 463 Up laminate +3.1, ceramic +2.5) | Open. It needs crops |
 
 ### Debrief
 
-For this parent, "the parent takes on the cut children's read" is not confirmed. Trained 184 keeps its core. About half of its shift is layer-wide. Its own part leans toward one KEPT child (463) and away from the natural-field side, which two cut children and one kept child read. Open readings: (a) the cut children's job is dropped at 50%, or (b) another trained neuron took it, not 184.
+For this parent, "the parent takes on the cut children's read" is not confirmed. Trained 184 keeps its core. About half of its shift is layer-wide. Its own part leans toward one KEPT child (463). It drops the green, porous and pitted side, which two cut children (17, 116) and one kept child (237) read. No child reads its gain (woven, crosshatched, cobwebbed). Open readings: (a) the cut children's job is dropped at 50%, or (b) another trained neuron took it, not 184.
 
 Questions for session 7 (Shonu picks):
 1. Where did the cut children's job go? Search all trained `layer4.0` and `layer4.1` reads for the best match to each cut child (`s4k` and `s3k`, ranks).

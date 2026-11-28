@@ -68,3 +68,10 @@ def top(a, net2, k=5, kinds=("read", "write")):
 def card(a, kinds=("read", "write"), with_examples=True):
     return {kind: vr.read_vector(dic(a[0], kind), vecs(a[0])[kind][a[1]], KIND[kind],
                                  held=held(a[0]) if with_examples else None) for kind in kinds}
+
+
+def card_text(a, kinds=("read", "write")):
+    """The rows a log may hold for neuron a. PATTERN = texture / color / material anchors only (copy as is).
+    EXAMPLES = object / part / scene names (Examples column only). A word reading comes from crops, not from here."""
+    c = card(a, kinds, with_examples=False)
+    return {kind: {"pattern": vr.pattern_line(c[kind]), "examples": vr.examples_line(c[kind])} for kind in kinds}
