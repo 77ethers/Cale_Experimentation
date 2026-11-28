@@ -151,6 +151,7 @@ X = A `layer4.0` inner ch 184 (neuron study):
 | `s3k` | stage-3 3 x 3 patches as stage-4 block 0 reads them (stride 2, padding 1), labeled by the centre cell | 2304 | 7 x 7 |
 | `s4b0` | stage-4 stream after block 0, before the ReLU (r + skip) | 512 | 7 x 7 |
 | `s4b1` | final stream before the ReLU | 512 | 7 x 7 |
+| `s4k` | (2026-11-27, session 6) ReLU(`s4b0`) 3 x 3 patches as `layer4.1` conv1 reads them (stride 1, padding 1), labeled by the centre cell. Build sums in `dict_build_s4k<tag>.npz` (`build_dict.py --s4k`), patches formed on the fly from `held_s4b0`. Tests: K1, K2 (.85), K4 (.96), K6 (.98), K7 pass on A and W50P. Known answer (`checks_s4k.py`): a kept `layer4.1` neuron finds its W50P copy at median rank 1 of 256, top-1 .84. Compare with `compare.py` kind `read41` | 4608 | 7 x 7 |
 
 Network: torchvision ResNet-18 IMAGENET1K_V1 = network A (weights checked equal to `w_A.npz`). B128aug_s1 shares
 A's stages 1-3, skip and head, so its vectors live in these spaces too.

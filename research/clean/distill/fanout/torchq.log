@@ -316,3 +316,12 @@ c=C.card(('W95',174),with_examples=False); print(c['write']['up'][:3])
 18:47:50	s5	slot0	wait 2s	run 2s	exit 0	curves/.venv/bin/python -I neurons/s5/children.py
 19:13:55	s6read	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python /private/tmp/claude-501/-Users-shonusengupta-Cale-Experimentation/5f7c0333-f9db-445a-8e59-2fbf53aa7e4c/scratchpad/prof184.py
 19:23:04	s6	slot0	wait 2s	run 2s	exit 0	curves/.venv/bin/python /private/tmp/claude-501/-Users-shonusengupta-Cale-Experimentation/5f7c0333-f9db-445a-8e59-2fbf53aa7e4c/scratchpad/s4k_unit.py
+19:28:05	s6	long	wait 2s	run 292s	exit 0	../curves/.venv/bin/python build_dict.py --s4k --net A
+19:32:40	s6	long	wait 4s	run 263s	exit 0	../curves/.venv/bin/python build_dict.py --s4k --net W50P
+19:33:09	s6	slot0	wait 2s	run 294s	exit 0	../curves/.venv/bin/python vr_check.py s4k --net A
+19:34:49	s6	slot0	wait 2s	run 91s	exit 0	../curves/.venv/bin/python vr_check.py s4k --net W50P
+19:35:04	s6	slot0	wait 2s	run 13s	exit 0	../curves/.venv/bin/python checks_s4k.py
+19:35:24	s6	slot0	wait 2s	run 12s	exit 0	curves/.venv/bin/python neurons/s6/children_read.py
+19:36:30	s6	slot0	wait 2s	run 3s	exit 0	../curves/.venv/bin/python -c 
+import sys; sys.path.insert(0,'.'); import compare as C; print(C.match(('A',184),('W50P',90)))
+19:38:26	s6	slot0	wait 2s	run 14s	exit 0	curves/.venv/bin/python neurons/s6/controls.py

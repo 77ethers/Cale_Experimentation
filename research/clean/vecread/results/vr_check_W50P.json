@@ -586,5 +586,152 @@
     "top_z_95th": 3.39
    }
   }
+ },
+ "s4k": {
+  "labels": 413,
+  "entries": 407,
+  "merged_entries": 6,
+  "largest_group": 2,
+  "rule_of_cat": {
+   "color": "half",
+   "object": "half",
+   "part": "half",
+   "material": "half",
+   "scene": "half",
+   "texture": "half"
+  },
+  "tested": 376,
+  "kept": 374,
+  "kept_by_cat": {
+   "color": [
+    11,
+    11
+   ],
+   "object": [
+    168,
+    168
+   ],
+   "part": [
+    44,
+    44
+   ],
+   "material": [
+    19,
+    19
+   ],
+   "scene": [
+    85,
+    87
+   ],
+   "texture": [
+    47,
+    47
+   ]
+  },
+  "K1": {
+   "pass_share_of_tested": 0.995
+  },
+  "K6": {
+   "share": 0.949,
+   "pass": true
+  },
+  "K2": {
+   "raw": {
+    "share": 0.882,
+    "n": 374,
+    "by_cat": {
+     "color": 1.0,
+     "object": 0.87,
+     "part": 0.93,
+     "material": 1.0,
+     "scene": 0.85,
+     "texture": 0.87
+    }
+   },
+   "whitened": {
+    "share": 0.84,
+    "n": 374,
+    "by_cat": {
+     "color": 1.0,
+     "object": 0.83,
+     "part": 0.82,
+     "material": 1.0,
+     "scene": 0.78,
+     "texture": 0.91
+    }
+   },
+   "pass": true
+  },
+  "K3": {
+   "raw": {
+    "clean": 0.965,
+    "noise": 0.965,
+    "pass": true
+   },
+   "whitened": {
+    "clean": 1.0,
+    "noise": 1.0,
+    "pass": true
+   }
+  },
+  "K5_write": {
+   "raw": {
+    "leftover_median": 0.987,
+    "leftover_5th": 0.983,
+    "top_abs_cos_median": 0.058,
+    "top_abs_cos_95th": 0.075
+   },
+   "whitened": {
+    "leftover_median": 0.984,
+    "leftover_5th": 0.98,
+    "top_abs_cos_median": 0.064,
+    "top_abs_cos_95th": 0.08
+   }
+  },
+  "write_metric": "whitened",
+  "K7": {
+   "same_category": 0.632,
+   "shuffled_99th": 0.314,
+   "pass": true
+  },
+  "K4": {
+   "whitened_no_hub_correction": {
+    "logistic": 0.67,
+    "lda": 0.884
+   },
+   "raw": {
+    "logistic": 0.509,
+    "lda": 0.536,
+    "n": 112,
+    "probe_cv_auc_median": NaN,
+    "C_median": 0.001,
+    "pass": false
+   },
+   "whitened": {
+    "logistic": 0.821,
+    "lda": 0.839,
+    "n": 112,
+    "probe_cv_auc_median": NaN,
+    "C_median": 0.001,
+    "pass": true
+   },
+   "pass": true
+  },
+  "K5_read": {
+   "raw": {
+    "top_abs_cos_median": 0.553,
+    "top_abs_cos_95th": 0.727,
+    "leftover_median": 0.474,
+    "top_z_median": 2.22,
+    "top_z_95th": 2.82
+   },
+   "whitened": {
+    "top_abs_cos_median": 0.178,
+    "top_abs_cos_95th": 0.27,
+    "leftover_median": 0.91,
+    "top_z_median": 2.69,
+    "top_z_95th": 3.42
+   }
+  }
  }
 }
