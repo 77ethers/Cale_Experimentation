@@ -1,0 +1,2532 @@
+{
+ "dev": "cuda",
+ "smoke": false,
+ "n_animals_views": 22400,
+ "steps": 1600,
+ "cuts": {
+  "n11": {
+   "l40_only": {
+    "best_lr_map": {
+     "from_Z": 0.001,
+     "from_NetS1_s16": 0.001,
+     "from_P5_OptB1_4k": 0.0003,
+     "from_P5_PostL41_4k": 0.0003,
+     "from_Real_OptB1_2k": 0.0003
+    },
+    "pilot_hkl": {
+     "from_Z": {
+      "3e-04": 0.011875,
+      "1e-03": 0.009382,
+      "3e-03": 0.009897,
+      "1e-02": 0.0312
+     },
+     "from_NetS1_s16": {
+      "3e-04": 0.004847,
+      "1e-03": 0.004701,
+      "3e-03": 0.006733,
+      "1e-02": 0.025663
+     },
+     "from_P5_OptB1_4k": {
+      "3e-04": 0.0036,
+      "1e-03": 0.003798,
+      "3e-03": 0.005345,
+      "1e-02": 0.027981
+     },
+     "from_P5_PostL41_4k": {
+      "3e-04": 0.003805,
+      "1e-03": 0.003985,
+      "3e-03": 0.005724,
+      "1e-02": 0.028987
+     },
+     "from_Real_OptB1_2k": {
+      "3e-04": 0.003537,
+      "1e-03": 0.003787,
+      "3e-03": 0.005739,
+      "1e-02": 0.026103
+     }
+    },
+    "trajs": {
+     "from_Z": [
+      {
+       "step": 0,
+       "animals_seen": 0.0,
+       "animals_seen_kl": 0.018881,
+       "objects_unseen": 0.0,
+       "objects_unseen_kl": 0.028195,
+       "cifar100_1k": 0.0,
+       "cifar100_1k_kl": 0.034598,
+       "docs_285": 0.0,
+       "docs_285_kl": 0.054063,
+       "shifted_1k": 0.0,
+       "shifted_1k_kl": 0.034101,
+       "foreign3": 0.0,
+       "unseen4": 0.0,
+       "animals_train_kl": 0.019986,
+       "animals_held_kl": 0.019454
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.16828,
+       "animals_seen_kl": 0.015704,
+       "objects_unseen": 0.08486,
+       "objects_unseen_kl": 0.025803,
+       "cifar100_1k": 0.171,
+       "cifar100_1k_kl": 0.028681,
+       "docs_285": 0.0568,
+       "docs_285_kl": 0.050992,
+       "shifted_1k": 0.11228,
+       "shifted_1k_kl": 0.030273,
+       "foreign3": 0.11336,
+       "unseen4": 0.10624
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.3737,
+       "animals_seen_kl": 0.011825,
+       "objects_unseen": 0.20751,
+       "objects_unseen_kl": 0.022345,
+       "cifar100_1k": 0.31491,
+       "cifar100_1k_kl": 0.023703,
+       "docs_285": 0.18167,
+       "docs_285_kl": 0.044241,
+       "shifted_1k": 0.25275,
+       "shifted_1k_kl": 0.025482,
+       "foreign3": 0.24978,
+       "unseen4": 0.23921
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.54692,
+       "animals_seen_kl": 0.008555,
+       "objects_unseen": 0.37811,
+       "objects_unseen_kl": 0.017534,
+       "cifar100_1k": 0.40738,
+       "cifar100_1k_kl": 0.020503,
+       "docs_285": 0.37303,
+       "docs_285_kl": 0.033895,
+       "shifted_1k": 0.4136,
+       "shifted_1k_kl": 0.019997,
+       "foreign3": 0.398,
+       "unseen4": 0.39303
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.62011,
+       "animals_seen_kl": 0.007173,
+       "objects_unseen": 0.44365,
+       "objects_unseen_kl": 0.015686,
+       "cifar100_1k": 0.42098,
+       "cifar100_1k_kl": 0.020033,
+       "docs_285": 0.40262,
+       "docs_285_kl": 0.032296,
+       "shifted_1k": 0.48754,
+       "shifted_1k_kl": 0.017476,
+       "foreign3": 0.43705,
+       "unseen4": 0.4387
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.6737,
+       "animals_seen_kl": 0.006161,
+       "objects_unseen": 0.48426,
+       "objects_unseen_kl": 0.014542,
+       "cifar100_1k": 0.50759,
+       "cifar100_1k_kl": 0.017036,
+       "docs_285": 0.51798,
+       "docs_285_kl": 0.026059,
+       "shifted_1k": 0.52089,
+       "shifted_1k_kl": 0.016338,
+       "foreign3": 0.51549,
+       "unseen4": 0.50768
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.70884,
+       "animals_seen_kl": 0.005497,
+       "objects_unseen": 0.54635,
+       "objects_unseen_kl": 0.012791,
+       "cifar100_1k": 0.57372,
+       "cifar100_1k_kl": 0.014748,
+       "docs_285": 0.53297,
+       "docs_285_kl": 0.025249,
+       "shifted_1k": 0.59048,
+       "shifted_1k_kl": 0.013965,
+       "foreign3": 0.56572,
+       "unseen4": 0.56088
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.72988,
+       "animals_seen_kl": 0.0051,
+       "objects_unseen": 0.56975,
+       "objects_unseen_kl": 0.012131,
+       "cifar100_1k": 0.60383,
+       "cifar100_1k_kl": 0.013707,
+       "docs_285": 0.58486,
+       "docs_285_kl": 0.022443,
+       "shifted_1k": 0.61715,
+       "shifted_1k_kl": 0.013056,
+       "foreign3": 0.60195,
+       "unseen4": 0.5939,
+       "animals_train_kl": 0.003638,
+       "animals_held_kl": 0.005387
+      }
+     ],
+     "from_NetS1_s16": [
+      {
+       "step": 0,
+       "animals_seen": 0.70532,
+       "animals_seen_kl": 0.005564,
+       "objects_unseen": 0.73943,
+       "objects_unseen_kl": 0.007347,
+       "cifar100_1k": 0.70797,
+       "cifar100_1k_kl": 0.010104,
+       "docs_285": 0.74298,
+       "docs_285_kl": 0.013895,
+       "shifted_1k": 0.69059,
+       "shifted_1k_kl": 0.010551,
+       "foreign3": 0.71385,
+       "unseen4": 0.72024,
+       "animals_train_kl": 0.00629,
+       "animals_held_kl": 0.005813
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.72672,
+       "animals_seen_kl": 0.00516,
+       "objects_unseen": 0.73999,
+       "objects_unseen_kl": 0.007331,
+       "cifar100_1k": 0.70465,
+       "cifar100_1k_kl": 0.010219,
+       "docs_285": 0.74206,
+       "docs_285_kl": 0.013945,
+       "shifted_1k": 0.69582,
+       "shifted_1k_kl": 0.010373,
+       "foreign3": 0.71418,
+       "unseen4": 0.72063
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.75864,
+       "animals_seen_kl": 0.004557,
+       "objects_unseen": 0.73203,
+       "objects_unseen_kl": 0.007555,
+       "cifar100_1k": 0.69784,
+       "cifar100_1k_kl": 0.010454,
+       "docs_285": 0.7551,
+       "docs_285_kl": 0.01324,
+       "shifted_1k": 0.69786,
+       "shifted_1k_kl": 0.010303,
+       "foreign3": 0.71693,
+       "unseen4": 0.72071
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.76309,
+       "animals_seen_kl": 0.004473,
+       "objects_unseen": 0.73039,
+       "objects_unseen_kl": 0.007602,
+       "cifar100_1k": 0.6911,
+       "cifar100_1k_kl": 0.010687,
+       "docs_285": 0.74807,
+       "docs_285_kl": 0.01362,
+       "shifted_1k": 0.69799,
+       "shifted_1k_kl": 0.010299,
+       "foreign3": 0.71239,
+       "unseen4": 0.71689
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.76375,
+       "animals_seen_kl": 0.004461,
+       "objects_unseen": 0.72681,
+       "objects_unseen_kl": 0.007703,
+       "cifar100_1k": 0.67793,
+       "cifar100_1k_kl": 0.011143,
+       "docs_285": 0.74654,
+       "docs_285_kl": 0.013703,
+       "shifted_1k": 0.69738,
+       "shifted_1k_kl": 0.01032,
+       "foreign3": 0.70728,
+       "unseen4": 0.71216
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.77754,
+       "animals_seen_kl": 0.0042,
+       "objects_unseen": 0.72587,
+       "objects_unseen_kl": 0.007729,
+       "cifar100_1k": 0.69786,
+       "cifar100_1k_kl": 0.010453,
+       "docs_285": 0.73645,
+       "docs_285_kl": 0.014248,
+       "shifted_1k": 0.68528,
+       "shifted_1k_kl": 0.010732,
+       "foreign3": 0.70653,
+       "unseen4": 0.71137
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.80244,
+       "animals_seen_kl": 0.00373,
+       "objects_unseen": 0.75323,
+       "objects_unseen_kl": 0.006958,
+       "cifar100_1k": 0.71605,
+       "cifar100_1k_kl": 0.009824,
+       "docs_285": 0.75442,
+       "docs_285_kl": 0.013277,
+       "shifted_1k": 0.72019,
+       "shifted_1k_kl": 0.009542,
+       "foreign3": 0.73022,
+       "unseen4": 0.73597
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.81582,
+       "animals_seen_kl": 0.003478,
+       "objects_unseen": 0.76609,
+       "objects_unseen_kl": 0.006595,
+       "cifar100_1k": 0.73666,
+       "cifar100_1k_kl": 0.009111,
+       "docs_285": 0.76185,
+       "docs_285_kl": 0.012875,
+       "shifted_1k": 0.73563,
+       "shifted_1k_kl": 0.009015,
+       "foreign3": 0.74471,
+       "unseen4": 0.75006,
+       "animals_train_kl": 0.002577,
+       "animals_held_kl": 0.003684
+      }
+     ],
+     "from_P5_OptB1_4k": [
+      {
+       "step": 0,
+       "animals_seen": 0.79854,
+       "animals_seen_kl": 0.003804,
+       "objects_unseen": 0.79111,
+       "objects_unseen_kl": 0.00589,
+       "cifar100_1k": 0.73463,
+       "cifar100_1k_kl": 0.009181,
+       "docs_285": 0.82682,
+       "docs_285_kl": 0.009363,
+       "shifted_1k": 0.77509,
+       "shifted_1k_kl": 0.00767,
+       "foreign3": 0.77885,
+       "unseen4": 0.78191,
+       "animals_train_kl": 0.00408,
+       "animals_held_kl": 0.003945
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.80069,
+       "animals_seen_kl": 0.003763,
+       "objects_unseen": 0.79064,
+       "objects_unseen_kl": 0.005903,
+       "cifar100_1k": 0.73713,
+       "cifar100_1k_kl": 0.009095,
+       "docs_285": 0.82725,
+       "docs_285_kl": 0.009339,
+       "shifted_1k": 0.77571,
+       "shifted_1k_kl": 0.007649,
+       "foreign3": 0.78003,
+       "unseen4": 0.78268
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.80886,
+       "animals_seen_kl": 0.003609,
+       "objects_unseen": 0.78951,
+       "objects_unseen_kl": 0.005935,
+       "cifar100_1k": 0.73942,
+       "cifar100_1k_kl": 0.009016,
+       "docs_285": 0.82832,
+       "docs_285_kl": 0.009281,
+       "shifted_1k": 0.77513,
+       "shifted_1k_kl": 0.007668,
+       "foreign3": 0.78096,
+       "unseen4": 0.78309
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.81399,
+       "animals_seen_kl": 0.003512,
+       "objects_unseen": 0.7861,
+       "objects_unseen_kl": 0.006031,
+       "cifar100_1k": 0.74024,
+       "cifar100_1k_kl": 0.008987,
+       "docs_285": 0.82751,
+       "docs_285_kl": 0.009325,
+       "shifted_1k": 0.77234,
+       "shifted_1k_kl": 0.007764,
+       "foreign3": 0.78003,
+       "unseen4": 0.78155
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.81642,
+       "animals_seen_kl": 0.003466,
+       "objects_unseen": 0.7853,
+       "objects_unseen_kl": 0.006053,
+       "cifar100_1k": 0.73838,
+       "cifar100_1k_kl": 0.009051,
+       "docs_285": 0.82338,
+       "docs_285_kl": 0.009548,
+       "shifted_1k": 0.77189,
+       "shifted_1k_kl": 0.007779,
+       "foreign3": 0.77788,
+       "unseen4": 0.77974
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.82337,
+       "animals_seen_kl": 0.003335,
+       "objects_unseen": 0.78941,
+       "objects_unseen_kl": 0.005938,
+       "cifar100_1k": 0.74656,
+       "cifar100_1k_kl": 0.008769,
+       "docs_285": 0.82537,
+       "docs_285_kl": 0.009441,
+       "shifted_1k": 0.7722,
+       "shifted_1k_kl": 0.007768,
+       "foreign3": 0.78138,
+       "unseen4": 0.78338
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.82798,
+       "animals_seen_kl": 0.003248,
+       "objects_unseen": 0.79521,
+       "objects_unseen_kl": 0.005774,
+       "cifar100_1k": 0.75054,
+       "cifar100_1k_kl": 0.008631,
+       "docs_285": 0.82852,
+       "docs_285_kl": 0.009271,
+       "shifted_1k": 0.77722,
+       "shifted_1k_kl": 0.007597,
+       "foreign3": 0.78543,
+       "unseen4": 0.78787
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.82922,
+       "animals_seen_kl": 0.003225,
+       "objects_unseen": 0.79583,
+       "objects_unseen_kl": 0.005757,
+       "cifar100_1k": 0.75413,
+       "cifar100_1k_kl": 0.008507,
+       "docs_285": 0.82735,
+       "docs_285_kl": 0.009334,
+       "shifted_1k": 0.77668,
+       "shifted_1k_kl": 0.007616,
+       "foreign3": 0.78605,
+       "unseen4": 0.7885,
+       "animals_train_kl": 0.00228,
+       "animals_held_kl": 0.003138
+      }
+     ],
+     "from_P5_PostL41_4k": [
+      {
+       "step": 0,
+       "animals_seen": 0.78835,
+       "animals_seen_kl": 0.003996,
+       "objects_unseen": 0.7846,
+       "objects_unseen_kl": 0.006073,
+       "cifar100_1k": 0.70934,
+       "cifar100_1k_kl": 0.010056,
+       "docs_285": 0.81075,
+       "docs_285_kl": 0.010231,
+       "shifted_1k": 0.76133,
+       "shifted_1k_kl": 0.008139,
+       "foreign3": 0.76047,
+       "unseen4": 0.7665,
+       "animals_train_kl": 0.004277,
+       "animals_held_kl": 0.004143
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.78981,
+       "animals_seen_kl": 0.003969,
+       "objects_unseen": 0.7841,
+       "objects_unseen_kl": 0.006087,
+       "cifar100_1k": 0.71016,
+       "cifar100_1k_kl": 0.010028,
+       "docs_285": 0.81058,
+       "docs_285_kl": 0.01024,
+       "shifted_1k": 0.76126,
+       "shifted_1k_kl": 0.008141,
+       "foreign3": 0.76067,
+       "unseen4": 0.76653
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.79581,
+       "animals_seen_kl": 0.003855,
+       "objects_unseen": 0.78249,
+       "objects_unseen_kl": 0.006133,
+       "cifar100_1k": 0.71087,
+       "cifar100_1k_kl": 0.010003,
+       "docs_285": 0.8124,
+       "docs_285_kl": 0.010142,
+       "shifted_1k": 0.75979,
+       "shifted_1k_kl": 0.008191,
+       "foreign3": 0.76102,
+       "unseen4": 0.76639
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.80243,
+       "animals_seen_kl": 0.00373,
+       "objects_unseen": 0.77889,
+       "objects_unseen_kl": 0.006234,
+       "cifar100_1k": 0.71457,
+       "cifar100_1k_kl": 0.009875,
+       "docs_285": 0.81194,
+       "docs_285_kl": 0.010167,
+       "shifted_1k": 0.75617,
+       "shifted_1k_kl": 0.008315,
+       "foreign3": 0.76089,
+       "unseen4": 0.76539
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.80221,
+       "animals_seen_kl": 0.003735,
+       "objects_unseen": 0.7776,
+       "objects_unseen_kl": 0.006271,
+       "cifar100_1k": 0.71284,
+       "cifar100_1k_kl": 0.009935,
+       "docs_285": 0.807,
+       "docs_285_kl": 0.010434,
+       "shifted_1k": 0.75869,
+       "shifted_1k_kl": 0.008229,
+       "foreign3": 0.75951,
+       "unseen4": 0.76403
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.80727,
+       "animals_seen_kl": 0.003639,
+       "objects_unseen": 0.78185,
+       "objects_unseen_kl": 0.006151,
+       "cifar100_1k": 0.72421,
+       "cifar100_1k_kl": 0.009542,
+       "docs_285": 0.8142,
+       "docs_285_kl": 0.010045,
+       "shifted_1k": 0.75709,
+       "shifted_1k_kl": 0.008283,
+       "foreign3": 0.76517,
+       "unseen4": 0.76934
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.8141,
+       "animals_seen_kl": 0.00351,
+       "objects_unseen": 0.78931,
+       "objects_unseen_kl": 0.00594,
+       "cifar100_1k": 0.72986,
+       "cifar100_1k_kl": 0.009346,
+       "docs_285": 0.81588,
+       "docs_285_kl": 0.009954,
+       "shifted_1k": 0.76263,
+       "shifted_1k_kl": 0.008095,
+       "foreign3": 0.76946,
+       "unseen4": 0.77442
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.81761,
+       "animals_seen_kl": 0.003444,
+       "objects_unseen": 0.79023,
+       "objects_unseen_kl": 0.005914,
+       "cifar100_1k": 0.73387,
+       "cifar100_1k_kl": 0.009207,
+       "docs_285": 0.81633,
+       "docs_285_kl": 0.00993,
+       "shifted_1k": 0.76254,
+       "shifted_1k_kl": 0.008098,
+       "foreign3": 0.77091,
+       "unseen4": 0.77574,
+       "animals_train_kl": 0.002503,
+       "animals_held_kl": 0.003372
+      }
+     ],
+     "from_Real_OptB1_2k": [
+      {
+       "step": 0,
+       "animals_seen": 0.82321,
+       "animals_seen_kl": 0.003338,
+       "objects_unseen": 0.82189,
+       "objects_unseen_kl": 0.005022,
+       "cifar100_1k": 0.75106,
+       "cifar100_1k_kl": 0.008613,
+       "docs_285": 0.82929,
+       "docs_285_kl": 0.009229,
+       "shifted_1k": 0.79,
+       "shifted_1k_kl": 0.007161,
+       "foreign3": 0.79012,
+       "unseen4": 0.79806,
+       "animals_train_kl": 0.001341,
+       "animals_held_kl": 0.00353
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.82444,
+       "animals_seen_kl": 0.003315,
+       "objects_unseen": 0.82131,
+       "objects_unseen_kl": 0.005038,
+       "cifar100_1k": 0.75258,
+       "cifar100_1k_kl": 0.00856,
+       "docs_285": 0.82845,
+       "docs_285_kl": 0.009274,
+       "shifted_1k": 0.78986,
+       "shifted_1k_kl": 0.007166,
+       "foreign3": 0.7903,
+       "unseen4": 0.79805
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.82666,
+       "animals_seen_kl": 0.003273,
+       "objects_unseen": 0.81898,
+       "objects_unseen_kl": 0.005104,
+       "cifar100_1k": 0.75433,
+       "cifar100_1k_kl": 0.0085,
+       "docs_285": 0.83013,
+       "docs_285_kl": 0.009184,
+       "shifted_1k": 0.78745,
+       "shifted_1k_kl": 0.007248,
+       "foreign3": 0.79064,
+       "unseen4": 0.79772
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.82485,
+       "animals_seen_kl": 0.003307,
+       "objects_unseen": 0.81418,
+       "objects_unseen_kl": 0.005239,
+       "cifar100_1k": 0.752,
+       "cifar100_1k_kl": 0.00858,
+       "docs_285": 0.83231,
+       "docs_285_kl": 0.009066,
+       "shifted_1k": 0.78535,
+       "shifted_1k_kl": 0.00732,
+       "foreign3": 0.78989,
+       "unseen4": 0.79596
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.82841,
+       "animals_seen_kl": 0.00324,
+       "objects_unseen": 0.81385,
+       "objects_unseen_kl": 0.005249,
+       "cifar100_1k": 0.75023,
+       "cifar100_1k_kl": 0.008641,
+       "docs_285": 0.82885,
+       "docs_285_kl": 0.009253,
+       "shifted_1k": 0.78496,
+       "shifted_1k_kl": 0.007333,
+       "foreign3": 0.78801,
+       "unseen4": 0.79447
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.83587,
+       "animals_seen_kl": 0.003099,
+       "objects_unseen": 0.81538,
+       "objects_unseen_kl": 0.005205,
+       "cifar100_1k": 0.75591,
+       "cifar100_1k_kl": 0.008445,
+       "docs_285": 0.82322,
+       "docs_285_kl": 0.009557,
+       "shifted_1k": 0.78465,
+       "shifted_1k_kl": 0.007344,
+       "foreign3": 0.78793,
+       "unseen4": 0.79479
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.83766,
+       "animals_seen_kl": 0.003065,
+       "objects_unseen": 0.81535,
+       "objects_unseen_kl": 0.005206,
+       "cifar100_1k": 0.75773,
+       "cifar100_1k_kl": 0.008382,
+       "docs_285": 0.82579,
+       "docs_285_kl": 0.009418,
+       "shifted_1k": 0.78735,
+       "shifted_1k_kl": 0.007252,
+       "foreign3": 0.79029,
+       "unseen4": 0.79656
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.84058,
+       "animals_seen_kl": 0.00301,
+       "objects_unseen": 0.81442,
+       "objects_unseen_kl": 0.005232,
+       "cifar100_1k": 0.76024,
+       "cifar100_1k_kl": 0.008295,
+       "docs_285": 0.82375,
+       "docs_285_kl": 0.009528,
+       "shifted_1k": 0.78594,
+       "shifted_1k_kl": 0.0073,
+       "foreign3": 0.78998,
+       "unseen4": 0.79609,
+       "animals_train_kl": 0.001282,
+       "animals_held_kl": 0.003217
+      }
+     ]
+    },
+    "summary": {
+     "from_Z": {
+      "lr": 0.001,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.0,
+       "animals_seen_kl": 0.018881,
+       "objects_unseen": 0.0,
+       "objects_unseen_kl": 0.028195,
+       "cifar100_1k": 0.0,
+       "cifar100_1k_kl": 0.034598,
+       "docs_285": 0.0,
+       "docs_285_kl": 0.054063,
+       "shifted_1k": 0.0,
+       "shifted_1k_kl": 0.034101,
+       "foreign3": 0.0,
+       "unseen4": 0.0,
+       "animals_train_kl": 0.019986,
+       "animals_held_kl": 0.019454
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.72988,
+       "animals_seen_kl": 0.0051,
+       "objects_unseen": 0.56975,
+       "objects_unseen_kl": 0.012131,
+       "cifar100_1k": 0.60383,
+       "cifar100_1k_kl": 0.013707,
+       "docs_285": 0.58486,
+       "docs_285_kl": 0.022443,
+       "shifted_1k": 0.61715,
+       "shifted_1k_kl": 0.013056,
+       "foreign3": 0.60195,
+       "unseen4": 0.5939,
+       "animals_train_kl": 0.003638,
+       "animals_held_kl": 0.005387
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.72988,
+      "delta_obj_final": 0.56975,
+      "max_obj_climb": 0.56975,
+      "max_foreign3_climb": 0.60195,
+      "max_unseen4_climb": 0.5939,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.7299,
+        "ci95": [
+         0.6952,
+         0.7621
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.5698,
+        "ci95": [
+         0.5309,
+         0.6079
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.6038,
+        "ci95": [
+         0.582,
+         0.6261
+        ]
+       },
+       "docs_285": {
+        "diff": 0.5849,
+        "ci95": [
+         0.5503,
+         0.6178
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.6171,
+        "ci95": [
+         0.5931,
+         0.6404
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.7299,
+        "ci95": [
+         0.6952,
+         0.7621
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.5698,
+        "ci95": [
+         0.5309,
+         0.6079
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.6038,
+        "ci95": [
+         0.582,
+         0.6261
+        ]
+       },
+       "docs_285": {
+        "diff": 0.5849,
+        "ci95": [
+         0.5503,
+         0.6178
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.6171,
+        "ci95": [
+         0.5931,
+         0.6404
+        ]
+       }
+      }
+     },
+     "from_NetS1_s16": {
+      "lr": 0.001,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.70532,
+       "animals_seen_kl": 0.005564,
+       "objects_unseen": 0.73943,
+       "objects_unseen_kl": 0.007347,
+       "cifar100_1k": 0.70797,
+       "cifar100_1k_kl": 0.010104,
+       "docs_285": 0.74298,
+       "docs_285_kl": 0.013895,
+       "shifted_1k": 0.69059,
+       "shifted_1k_kl": 0.010551,
+       "foreign3": 0.71385,
+       "unseen4": 0.72024,
+       "animals_train_kl": 0.00629,
+       "animals_held_kl": 0.005813
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.81582,
+       "animals_seen_kl": 0.003478,
+       "objects_unseen": 0.76609,
+       "objects_unseen_kl": 0.006595,
+       "cifar100_1k": 0.73666,
+       "cifar100_1k_kl": 0.009111,
+       "docs_285": 0.76185,
+       "docs_285_kl": 0.012875,
+       "shifted_1k": 0.73563,
+       "shifted_1k_kl": 0.009015,
+       "foreign3": 0.74471,
+       "unseen4": 0.75006,
+       "animals_train_kl": 0.002577,
+       "animals_held_kl": 0.003684
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.1105,
+      "delta_obj_final": 0.02666,
+      "max_obj_climb": 0.02666,
+      "max_foreign3_climb": 0.03086,
+      "max_unseen4_climb": 0.02982,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.1105,
+        "ci95": [
+         0.083,
+         0.138
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0267,
+        "ci95": [
+         0.0142,
+         0.038
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0287,
+        "ci95": [
+         0.0201,
+         0.0384
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0189,
+        "ci95": [
+         0.0077,
+         0.0297
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.045,
+        "ci95": [
+         0.0324,
+         0.0575
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.1105,
+        "ci95": [
+         0.083,
+         0.138
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0267,
+        "ci95": [
+         0.0142,
+         0.038
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0287,
+        "ci95": [
+         0.0201,
+         0.0384
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0189,
+        "ci95": [
+         0.0077,
+         0.0297
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.045,
+        "ci95": [
+         0.0324,
+         0.0575
+        ]
+       }
+      }
+     },
+     "from_P5_OptB1_4k": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.79854,
+       "animals_seen_kl": 0.003804,
+       "objects_unseen": 0.79111,
+       "objects_unseen_kl": 0.00589,
+       "cifar100_1k": 0.73463,
+       "cifar100_1k_kl": 0.009181,
+       "docs_285": 0.82682,
+       "docs_285_kl": 0.009363,
+       "shifted_1k": 0.77509,
+       "shifted_1k_kl": 0.00767,
+       "foreign3": 0.77885,
+       "unseen4": 0.78191,
+       "animals_train_kl": 0.00408,
+       "animals_held_kl": 0.003945
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.82922,
+       "animals_seen_kl": 0.003225,
+       "objects_unseen": 0.79583,
+       "objects_unseen_kl": 0.005757,
+       "cifar100_1k": 0.75413,
+       "cifar100_1k_kl": 0.008507,
+       "docs_285": 0.82735,
+       "docs_285_kl": 0.009334,
+       "shifted_1k": 0.77668,
+       "shifted_1k_kl": 0.007616,
+       "foreign3": 0.78605,
+       "unseen4": 0.7885,
+       "animals_train_kl": 0.00228,
+       "animals_held_kl": 0.003138
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.03068,
+      "delta_obj_final": 0.00472,
+      "max_obj_climb": 0.00472,
+      "max_foreign3_climb": 0.0072,
+      "max_unseen4_climb": 0.00659,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0307,
+        "ci95": [
+         0.017,
+         0.0441
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0047,
+        "ci95": [
+         -0.0051,
+         0.0147
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0195,
+        "ci95": [
+         0.0142,
+         0.0255
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0005,
+        "ci95": [
+         -0.0073,
+         0.0092
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0016,
+        "ci95": [
+         -0.0046,
+         0.0071
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0307,
+        "ci95": [
+         0.017,
+         0.0441
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0047,
+        "ci95": [
+         -0.0051,
+         0.0147
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0195,
+        "ci95": [
+         0.0142,
+         0.0255
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0005,
+        "ci95": [
+         -0.0073,
+         0.0092
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0016,
+        "ci95": [
+         -0.0046,
+         0.0071
+        ]
+       }
+      }
+     },
+     "from_P5_PostL41_4k": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.78835,
+       "animals_seen_kl": 0.003996,
+       "objects_unseen": 0.7846,
+       "objects_unseen_kl": 0.006073,
+       "cifar100_1k": 0.70934,
+       "cifar100_1k_kl": 0.010056,
+       "docs_285": 0.81075,
+       "docs_285_kl": 0.010231,
+       "shifted_1k": 0.76133,
+       "shifted_1k_kl": 0.008139,
+       "foreign3": 0.76047,
+       "unseen4": 0.7665,
+       "animals_train_kl": 0.004277,
+       "animals_held_kl": 0.004143
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.81761,
+       "animals_seen_kl": 0.003444,
+       "objects_unseen": 0.79023,
+       "objects_unseen_kl": 0.005914,
+       "cifar100_1k": 0.73387,
+       "cifar100_1k_kl": 0.009207,
+       "docs_285": 0.81633,
+       "docs_285_kl": 0.00993,
+       "shifted_1k": 0.76254,
+       "shifted_1k_kl": 0.008098,
+       "foreign3": 0.77091,
+       "unseen4": 0.77574,
+       "animals_train_kl": 0.002503,
+       "animals_held_kl": 0.003372
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.02926,
+      "delta_obj_final": 0.00563,
+      "max_obj_climb": 0.00563,
+      "max_foreign3_climb": 0.01044,
+      "max_unseen4_climb": 0.00924,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0293,
+        "ci95": [
+         0.0152,
+         0.0441
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0056,
+        "ci95": [
+         -0.0024,
+         0.0147
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0245,
+        "ci95": [
+         0.0188,
+         0.0306
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0056,
+        "ci95": [
+         -0.0033,
+         0.0147
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0012,
+        "ci95": [
+         -0.0047,
+         0.0069
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0293,
+        "ci95": [
+         0.0152,
+         0.0441
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0056,
+        "ci95": [
+         -0.0024,
+         0.0147
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0245,
+        "ci95": [
+         0.0188,
+         0.0306
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0056,
+        "ci95": [
+         -0.0033,
+         0.0147
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0012,
+        "ci95": [
+         -0.0047,
+         0.0069
+        ]
+       }
+      }
+     },
+     "from_Real_OptB1_2k": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.82321,
+       "animals_seen_kl": 0.003338,
+       "objects_unseen": 0.82189,
+       "objects_unseen_kl": 0.005022,
+       "cifar100_1k": 0.75106,
+       "cifar100_1k_kl": 0.008613,
+       "docs_285": 0.82929,
+       "docs_285_kl": 0.009229,
+       "shifted_1k": 0.79,
+       "shifted_1k_kl": 0.007161,
+       "foreign3": 0.79012,
+       "unseen4": 0.79806,
+       "animals_train_kl": 0.001341,
+       "animals_held_kl": 0.00353
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.84058,
+       "animals_seen_kl": 0.00301,
+       "objects_unseen": 0.81442,
+       "objects_unseen_kl": 0.005232,
+       "cifar100_1k": 0.76024,
+       "cifar100_1k_kl": 0.008295,
+       "docs_285": 0.82375,
+       "docs_285_kl": 0.009528,
+       "shifted_1k": 0.78594,
+       "shifted_1k_kl": 0.0073,
+       "foreign3": 0.78998,
+       "unseen4": 0.79609,
+       "animals_train_kl": 0.001282,
+       "animals_held_kl": 0.003217
+      },
+      "peak_obj_step": 0,
+      "delta_seen_final": 0.01737,
+      "delta_obj_final": -0.00747,
+      "max_obj_climb": 0.0,
+      "max_foreign3_climb": 0.00052,
+      "max_unseen4_climb": 0.0,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0174,
+        "ci95": [
+         0.0054,
+         0.03
+        ]
+       },
+       "objects_unseen": {
+        "diff": -0.0075,
+        "ci95": [
+         -0.0145,
+         -0.0008
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0092,
+        "ci95": [
+         0.0036,
+         0.0146
+        ]
+       },
+       "docs_285": {
+        "diff": -0.0055,
+        "ci95": [
+         -0.0129,
+         0.0021
+        ]
+       },
+       "shifted_1k": {
+        "diff": -0.0041,
+        "ci95": [
+         -0.0096,
+         0.0018
+        ]
+       }
+      }
+     }
+    }
+   },
+   "stage4_all": {
+    "best_lr_map": {
+     "from_Z": 0.001,
+     "from_NetS1_s16": 0.0003,
+     "from_P5_OptB1_4k": 0.0003,
+     "from_P5_PostL41_4k": 0.0003,
+     "from_Real_OptB1_2k": 0.0003
+    },
+    "pilot_hkl": {
+     "from_Z": {
+      "3e-04": 0.010539,
+      "1e-03": 0.009138,
+      "3e-03": 0.014317,
+      "1e-02": 0.07129
+     },
+     "from_NetS1_s16": {
+      "3e-04": 0.004684,
+      "1e-03": 0.005248,
+      "3e-03": 0.011231,
+      "1e-02": 0.067719
+     },
+     "from_P5_OptB1_4k": {
+      "3e-04": 0.003594,
+      "1e-03": 0.004329,
+      "3e-03": 0.009398,
+      "1e-02": 0.061643
+     },
+     "from_P5_PostL41_4k": {
+      "3e-04": 0.003806,
+      "1e-03": 0.004566,
+      "3e-03": 0.009666,
+      "1e-02": 0.065335
+     },
+     "from_Real_OptB1_2k": {
+      "3e-04": 0.00362,
+      "1e-03": 0.004374,
+      "3e-03": 0.010078,
+      "1e-02": 0.061395
+     }
+    },
+    "trajs": {
+     "from_Z": [
+      {
+       "step": 0,
+       "animals_seen": 0.0,
+       "animals_seen_kl": 0.018881,
+       "objects_unseen": 0.0,
+       "objects_unseen_kl": 0.028195,
+       "cifar100_1k": 0.0,
+       "cifar100_1k_kl": 0.034598,
+       "docs_285": 0.0,
+       "docs_285_kl": 0.054063,
+       "shifted_1k": 0.0,
+       "shifted_1k_kl": 0.034101,
+       "foreign3": 0.0,
+       "unseen4": 0.0,
+       "animals_train_kl": 0.019986,
+       "animals_held_kl": 0.019454
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.23481,
+       "animals_seen_kl": 0.014448,
+       "objects_unseen": 0.11988,
+       "objects_unseen_kl": 0.024815,
+       "cifar100_1k": 0.23111,
+       "cifar100_1k_kl": 0.026602,
+       "docs_285": 0.09831,
+       "docs_285_kl": 0.048748,
+       "shifted_1k": 0.15667,
+       "shifted_1k_kl": 0.028759,
+       "foreign3": 0.16203,
+       "unseen4": 0.15149
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.41747,
+       "animals_seen_kl": 0.010999,
+       "objects_unseen": 0.25804,
+       "objects_unseen_kl": 0.02092,
+       "cifar100_1k": 0.32722,
+       "cifar100_1k_kl": 0.023277,
+       "docs_285": 0.26821,
+       "docs_285_kl": 0.039563,
+       "shifted_1k": 0.30805,
+       "shifted_1k_kl": 0.023596,
+       "foreign3": 0.30116,
+       "unseen4": 0.29038
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.55608,
+       "animals_seen_kl": 0.008382,
+       "objects_unseen": 0.39299,
+       "objects_unseen_kl": 0.017115,
+       "cifar100_1k": 0.401,
+       "cifar100_1k_kl": 0.020724,
+       "docs_285": 0.41071,
+       "docs_285_kl": 0.031859,
+       "shifted_1k": 0.43149,
+       "shifted_1k_kl": 0.019387,
+       "foreign3": 0.4144,
+       "unseen4": 0.40905
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.59499,
+       "animals_seen_kl": 0.007647,
+       "objects_unseen": 0.43509,
+       "objects_unseen_kl": 0.015928,
+       "cifar100_1k": 0.39102,
+       "cifar100_1k_kl": 0.021069,
+       "docs_285": 0.41,
+       "docs_285_kl": 0.031897,
+       "shifted_1k": 0.46196,
+       "shifted_1k_kl": 0.018348,
+       "foreign3": 0.42099,
+       "unseen4": 0.42452
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.63725,
+       "animals_seen_kl": 0.006849,
+       "objects_unseen": 0.45118,
+       "objects_unseen_kl": 0.015474,
+       "cifar100_1k": 0.43937,
+       "cifar100_1k_kl": 0.019396,
+       "docs_285": 0.49525,
+       "docs_285_kl": 0.027288,
+       "shifted_1k": 0.48385,
+       "shifted_1k_kl": 0.017601,
+       "foreign3": 0.47282,
+       "unseen4": 0.46741
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.67306,
+       "animals_seen_kl": 0.006173,
+       "objects_unseen": 0.49807,
+       "objects_unseen_kl": 0.014152,
+       "cifar100_1k": 0.51738,
+       "cifar100_1k_kl": 0.016697,
+       "docs_285": 0.47145,
+       "docs_285_kl": 0.028575,
+       "shifted_1k": 0.53366,
+       "shifted_1k_kl": 0.015903,
+       "foreign3": 0.5075,
+       "unseen4": 0.50514
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.71223,
+       "animals_seen_kl": 0.005434,
+       "objects_unseen": 0.54739,
+       "objects_unseen_kl": 0.012761,
+       "cifar100_1k": 0.58409,
+       "cifar100_1k_kl": 0.014389,
+       "docs_285": 0.56372,
+       "docs_285_kl": 0.023586,
+       "shifted_1k": 0.59247,
+       "shifted_1k_kl": 0.013897,
+       "foreign3": 0.58009,
+       "unseen4": 0.57192,
+       "animals_train_kl": 0.003699,
+       "animals_held_kl": 0.005763
+      }
+     ],
+     "from_NetS1_s16": [
+      {
+       "step": 0,
+       "animals_seen": 0.70532,
+       "animals_seen_kl": 0.005564,
+       "objects_unseen": 0.73943,
+       "objects_unseen_kl": 0.007347,
+       "cifar100_1k": 0.70797,
+       "cifar100_1k_kl": 0.010104,
+       "docs_285": 0.74298,
+       "docs_285_kl": 0.013895,
+       "shifted_1k": 0.69059,
+       "shifted_1k_kl": 0.010551,
+       "foreign3": 0.71385,
+       "unseen4": 0.72024,
+       "animals_train_kl": 0.00629,
+       "animals_held_kl": 0.005813
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.71806,
+       "animals_seen_kl": 0.005323,
+       "objects_unseen": 0.74047,
+       "objects_unseen_kl": 0.007318,
+       "cifar100_1k": 0.70846,
+       "cifar100_1k_kl": 0.010087,
+       "docs_285": 0.743,
+       "docs_285_kl": 0.013894,
+       "shifted_1k": 0.69487,
+       "shifted_1k_kl": 0.010405,
+       "foreign3": 0.71544,
+       "unseen4": 0.7217
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.74505,
+       "animals_seen_kl": 0.004814,
+       "objects_unseen": 0.74061,
+       "objects_unseen_kl": 0.007314,
+       "cifar100_1k": 0.70832,
+       "cifar100_1k_kl": 0.010092,
+       "docs_285": 0.75077,
+       "docs_285_kl": 0.013474,
+       "shifted_1k": 0.7014,
+       "shifted_1k_kl": 0.010183,
+       "foreign3": 0.72016,
+       "unseen4": 0.72528
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.75879,
+       "animals_seen_kl": 0.004554,
+       "objects_unseen": 0.74034,
+       "objects_unseen_kl": 0.007321,
+       "cifar100_1k": 0.70631,
+       "cifar100_1k_kl": 0.010161,
+       "docs_285": 0.75691,
+       "docs_285_kl": 0.013142,
+       "shifted_1k": 0.70473,
+       "shifted_1k_kl": 0.010069,
+       "foreign3": 0.72265,
+       "unseen4": 0.72707
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.77336,
+       "animals_seen_kl": 0.004279,
+       "objects_unseen": 0.74748,
+       "objects_unseen_kl": 0.00712,
+       "cifar100_1k": 0.70033,
+       "cifar100_1k_kl": 0.010368,
+       "docs_285": 0.75608,
+       "docs_285_kl": 0.013187,
+       "shifted_1k": 0.71242,
+       "shifted_1k_kl": 0.009807,
+       "foreign3": 0.72294,
+       "unseen4": 0.72908
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.78799,
+       "animals_seen_kl": 0.004003,
+       "objects_unseen": 0.75185,
+       "objects_unseen_kl": 0.006997,
+       "cifar100_1k": 0.71724,
+       "cifar100_1k_kl": 0.009783,
+       "docs_285": 0.75562,
+       "docs_285_kl": 0.013212,
+       "shifted_1k": 0.71649,
+       "shifted_1k_kl": 0.009668,
+       "foreign3": 0.72978,
+       "unseen4": 0.7353
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.79825,
+       "animals_seen_kl": 0.003809,
+       "objects_unseen": 0.76268,
+       "objects_unseen_kl": 0.006691,
+       "cifar100_1k": 0.72101,
+       "cifar100_1k_kl": 0.009652,
+       "docs_285": 0.76501,
+       "docs_285_kl": 0.012704,
+       "shifted_1k": 0.73025,
+       "shifted_1k_kl": 0.009199,
+       "foreign3": 0.73876,
+       "unseen4": 0.74474
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.80425,
+       "animals_seen_kl": 0.003696,
+       "objects_unseen": 0.76768,
+       "objects_unseen_kl": 0.00655,
+       "cifar100_1k": 0.73255,
+       "cifar100_1k_kl": 0.009253,
+       "docs_285": 0.76518,
+       "docs_285_kl": 0.012695,
+       "shifted_1k": 0.73396,
+       "shifted_1k_kl": 0.009073,
+       "foreign3": 0.7439,
+       "unseen4": 0.74984,
+       "animals_train_kl": 0.002489,
+       "animals_held_kl": 0.003772
+      }
+     ],
+     "from_P5_OptB1_4k": [
+      {
+       "step": 0,
+       "animals_seen": 0.79854,
+       "animals_seen_kl": 0.003804,
+       "objects_unseen": 0.79111,
+       "objects_unseen_kl": 0.00589,
+       "cifar100_1k": 0.73463,
+       "cifar100_1k_kl": 0.009181,
+       "docs_285": 0.82682,
+       "docs_285_kl": 0.009363,
+       "shifted_1k": 0.77509,
+       "shifted_1k_kl": 0.00767,
+       "foreign3": 0.77885,
+       "unseen4": 0.78191,
+       "animals_train_kl": 0.00408,
+       "animals_held_kl": 0.003945
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.80135,
+       "animals_seen_kl": 0.003751,
+       "objects_unseen": 0.79049,
+       "objects_unseen_kl": 0.005907,
+       "cifar100_1k": 0.73803,
+       "cifar100_1k_kl": 0.009064,
+       "docs_285": 0.8271,
+       "docs_285_kl": 0.009347,
+       "shifted_1k": 0.77569,
+       "shifted_1k_kl": 0.007649,
+       "foreign3": 0.78027,
+       "unseen4": 0.78283
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.81027,
+       "animals_seen_kl": 0.003582,
+       "objects_unseen": 0.78918,
+       "objects_unseen_kl": 0.005944,
+       "cifar100_1k": 0.73852,
+       "cifar100_1k_kl": 0.009047,
+       "docs_285": 0.82782,
+       "docs_285_kl": 0.009308,
+       "shifted_1k": 0.77351,
+       "shifted_1k_kl": 0.007724,
+       "foreign3": 0.77995,
+       "unseen4": 0.78226
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.80754,
+       "animals_seen_kl": 0.003634,
+       "objects_unseen": 0.78562,
+       "objects_unseen_kl": 0.006044,
+       "cifar100_1k": 0.73879,
+       "cifar100_1k_kl": 0.009037,
+       "docs_285": 0.82512,
+       "docs_285_kl": 0.009455,
+       "shifted_1k": 0.77005,
+       "shifted_1k_kl": 0.007842,
+       "foreign3": 0.77799,
+       "unseen4": 0.7799
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.8126,
+       "animals_seen_kl": 0.003538,
+       "objects_unseen": 0.78794,
+       "objects_unseen_kl": 0.005979,
+       "cifar100_1k": 0.73542,
+       "cifar100_1k_kl": 0.009154,
+       "docs_285": 0.82129,
+       "docs_285_kl": 0.009661,
+       "shifted_1k": 0.77178,
+       "shifted_1k_kl": 0.007783,
+       "foreign3": 0.77616,
+       "unseen4": 0.77911
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.81967,
+       "animals_seen_kl": 0.003405,
+       "objects_unseen": 0.78622,
+       "objects_unseen_kl": 0.006028,
+       "cifar100_1k": 0.74022,
+       "cifar100_1k_kl": 0.008988,
+       "docs_285": 0.82388,
+       "docs_285_kl": 0.009522,
+       "shifted_1k": 0.76853,
+       "shifted_1k_kl": 0.007893,
+       "foreign3": 0.77754,
+       "unseen4": 0.77971
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.82153,
+       "animals_seen_kl": 0.00337,
+       "objects_unseen": 0.79597,
+       "objects_unseen_kl": 0.005753,
+       "cifar100_1k": 0.74703,
+       "cifar100_1k_kl": 0.008752,
+       "docs_285": 0.82817,
+       "docs_285_kl": 0.00929,
+       "shifted_1k": 0.77498,
+       "shifted_1k_kl": 0.007674,
+       "foreign3": 0.78339,
+       "unseen4": 0.78654
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.82441,
+       "animals_seen_kl": 0.003315,
+       "objects_unseen": 0.79946,
+       "objects_unseen_kl": 0.005654,
+       "cifar100_1k": 0.7539,
+       "cifar100_1k_kl": 0.008515,
+       "docs_285": 0.82646,
+       "docs_285_kl": 0.009382,
+       "shifted_1k": 0.77841,
+       "shifted_1k_kl": 0.007557,
+       "foreign3": 0.78626,
+       "unseen4": 0.78956,
+       "animals_train_kl": 0.002151,
+       "animals_held_kl": 0.003168
+      }
+     ],
+     "from_P5_PostL41_4k": [
+      {
+       "step": 0,
+       "animals_seen": 0.78835,
+       "animals_seen_kl": 0.003996,
+       "objects_unseen": 0.7846,
+       "objects_unseen_kl": 0.006073,
+       "cifar100_1k": 0.70934,
+       "cifar100_1k_kl": 0.010056,
+       "docs_285": 0.81075,
+       "docs_285_kl": 0.010231,
+       "shifted_1k": 0.76133,
+       "shifted_1k_kl": 0.008139,
+       "foreign3": 0.76047,
+       "unseen4": 0.7665,
+       "animals_train_kl": 0.004277,
+       "animals_held_kl": 0.004143
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.7901,
+       "animals_seen_kl": 0.003963,
+       "objects_unseen": 0.78398,
+       "objects_unseen_kl": 0.006091,
+       "cifar100_1k": 0.71081,
+       "cifar100_1k_kl": 0.010005,
+       "docs_285": 0.81017,
+       "docs_285_kl": 0.010263,
+       "shifted_1k": 0.76082,
+       "shifted_1k_kl": 0.008156,
+       "foreign3": 0.7606,
+       "unseen4": 0.76645
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.79613,
+       "animals_seen_kl": 0.003849,
+       "objects_unseen": 0.78207,
+       "objects_unseen_kl": 0.006144,
+       "cifar100_1k": 0.71077,
+       "cifar100_1k_kl": 0.010007,
+       "docs_285": 0.81237,
+       "docs_285_kl": 0.010144,
+       "shifted_1k": 0.75845,
+       "shifted_1k_kl": 0.008237,
+       "foreign3": 0.76053,
+       "unseen4": 0.76592
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.7956,
+       "animals_seen_kl": 0.003859,
+       "objects_unseen": 0.78056,
+       "objects_unseen_kl": 0.006187,
+       "cifar100_1k": 0.71177,
+       "cifar100_1k_kl": 0.009972,
+       "docs_285": 0.80985,
+       "docs_285_kl": 0.01028,
+       "shifted_1k": 0.7548,
+       "shifted_1k_kl": 0.008362,
+       "foreign3": 0.75881,
+       "unseen4": 0.76424
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.79775,
+       "animals_seen_kl": 0.003819,
+       "objects_unseen": 0.78031,
+       "objects_unseen_kl": 0.006194,
+       "cifar100_1k": 0.71253,
+       "cifar100_1k_kl": 0.009946,
+       "docs_285": 0.80456,
+       "docs_285_kl": 0.010566,
+       "shifted_1k": 0.75754,
+       "shifted_1k_kl": 0.008268,
+       "foreign3": 0.75821,
+       "unseen4": 0.76374
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.80116,
+       "animals_seen_kl": 0.003754,
+       "objects_unseen": 0.78075,
+       "objects_unseen_kl": 0.006182,
+       "cifar100_1k": 0.71866,
+       "cifar100_1k_kl": 0.009734,
+       "docs_285": 0.80981,
+       "docs_285_kl": 0.010282,
+       "shifted_1k": 0.75393,
+       "shifted_1k_kl": 0.008391,
+       "foreign3": 0.7608,
+       "unseen4": 0.76579
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.80659,
+       "animals_seen_kl": 0.003652,
+       "objects_unseen": 0.79061,
+       "objects_unseen_kl": 0.005904,
+       "cifar100_1k": 0.72365,
+       "cifar100_1k_kl": 0.009561,
+       "docs_285": 0.81484,
+       "docs_285_kl": 0.01001,
+       "shifted_1k": 0.75912,
+       "shifted_1k_kl": 0.008214,
+       "foreign3": 0.76587,
+       "unseen4": 0.77206
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.81034,
+       "animals_seen_kl": 0.003581,
+       "objects_unseen": 0.79324,
+       "objects_unseen_kl": 0.00583,
+       "cifar100_1k": 0.73129,
+       "cifar100_1k_kl": 0.009297,
+       "docs_285": 0.81503,
+       "docs_285_kl": 0.01,
+       "shifted_1k": 0.76236,
+       "shifted_1k_kl": 0.008104,
+       "foreign3": 0.76956,
+       "unseen4": 0.77548,
+       "animals_train_kl": 0.002326,
+       "animals_held_kl": 0.00336
+      }
+     ],
+     "from_Real_OptB1_2k": [
+      {
+       "step": 0,
+       "animals_seen": 0.82321,
+       "animals_seen_kl": 0.003338,
+       "objects_unseen": 0.82189,
+       "objects_unseen_kl": 0.005022,
+       "cifar100_1k": 0.75106,
+       "cifar100_1k_kl": 0.008613,
+       "docs_285": 0.82929,
+       "docs_285_kl": 0.009229,
+       "shifted_1k": 0.79,
+       "shifted_1k_kl": 0.007161,
+       "foreign3": 0.79012,
+       "unseen4": 0.79806,
+       "animals_train_kl": 0.001341,
+       "animals_held_kl": 0.00353
+      },
+      {
+       "step": 25,
+       "animals_seen": 0.82485,
+       "animals_seen_kl": 0.003307,
+       "objects_unseen": 0.82118,
+       "objects_unseen_kl": 0.005042,
+       "cifar100_1k": 0.75235,
+       "cifar100_1k_kl": 0.008568,
+       "docs_285": 0.82811,
+       "docs_285_kl": 0.009293,
+       "shifted_1k": 0.78954,
+       "shifted_1k_kl": 0.007177,
+       "foreign3": 0.79,
+       "unseen4": 0.7978
+      },
+      {
+       "step": 50,
+       "animals_seen": 0.82735,
+       "animals_seen_kl": 0.00326,
+       "objects_unseen": 0.81803,
+       "objects_unseen_kl": 0.005131,
+       "cifar100_1k": 0.7528,
+       "cifar100_1k_kl": 0.008553,
+       "docs_285": 0.83076,
+       "docs_285_kl": 0.00915,
+       "shifted_1k": 0.78601,
+       "shifted_1k_kl": 0.007297,
+       "foreign3": 0.78986,
+       "unseen4": 0.7969
+      },
+      {
+       "step": 100,
+       "animals_seen": 0.82252,
+       "animals_seen_kl": 0.003351,
+       "objects_unseen": 0.81316,
+       "objects_unseen_kl": 0.005268,
+       "cifar100_1k": 0.74754,
+       "cifar100_1k_kl": 0.008735,
+       "docs_285": 0.83117,
+       "docs_285_kl": 0.009128,
+       "shifted_1k": 0.7831,
+       "shifted_1k_kl": 0.007396,
+       "foreign3": 0.78727,
+       "unseen4": 0.79374
+      },
+      {
+       "step": 200,
+       "animals_seen": 0.82585,
+       "animals_seen_kl": 0.003288,
+       "objects_unseen": 0.81145,
+       "objects_unseen_kl": 0.005316,
+       "cifar100_1k": 0.74483,
+       "cifar100_1k_kl": 0.008828,
+       "docs_285": 0.82724,
+       "docs_285_kl": 0.00934,
+       "shifted_1k": 0.78613,
+       "shifted_1k_kl": 0.007293,
+       "foreign3": 0.78607,
+       "unseen4": 0.79241
+      },
+      {
+       "step": 400,
+       "animals_seen": 0.83012,
+       "animals_seen_kl": 0.003208,
+       "objects_unseen": 0.80729,
+       "objects_unseen_kl": 0.005434,
+       "cifar100_1k": 0.75048,
+       "cifar100_1k_kl": 0.008633,
+       "docs_285": 0.82062,
+       "docs_285_kl": 0.009698,
+       "shifted_1k": 0.77849,
+       "shifted_1k_kl": 0.007554,
+       "foreign3": 0.7832,
+       "unseen4": 0.78922
+      },
+      {
+       "step": 800,
+       "animals_seen": 0.83135,
+       "animals_seen_kl": 0.003184,
+       "objects_unseen": 0.81473,
+       "objects_unseen_kl": 0.005224,
+       "cifar100_1k": 0.75463,
+       "cifar100_1k_kl": 0.008489,
+       "docs_285": 0.8286,
+       "docs_285_kl": 0.009266,
+       "shifted_1k": 0.78454,
+       "shifted_1k_kl": 0.007347,
+       "foreign3": 0.78926,
+       "unseen4": 0.79563
+      },
+      {
+       "step": 1600,
+       "animals_seen": 0.8354,
+       "animals_seen_kl": 0.003108,
+       "objects_unseen": 0.81461,
+       "objects_unseen_kl": 0.005227,
+       "cifar100_1k": 0.75718,
+       "cifar100_1k_kl": 0.008401,
+       "docs_285": 0.82634,
+       "docs_285_kl": 0.009388,
+       "shifted_1k": 0.78636,
+       "shifted_1k_kl": 0.007285,
+       "foreign3": 0.78996,
+       "unseen4": 0.79612,
+       "animals_train_kl": 0.001281,
+       "animals_held_kl": 0.003206
+      }
+     ]
+    },
+    "summary": {
+     "from_Z": {
+      "lr": 0.001,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.0,
+       "animals_seen_kl": 0.018881,
+       "objects_unseen": 0.0,
+       "objects_unseen_kl": 0.028195,
+       "cifar100_1k": 0.0,
+       "cifar100_1k_kl": 0.034598,
+       "docs_285": 0.0,
+       "docs_285_kl": 0.054063,
+       "shifted_1k": 0.0,
+       "shifted_1k_kl": 0.034101,
+       "foreign3": 0.0,
+       "unseen4": 0.0,
+       "animals_train_kl": 0.019986,
+       "animals_held_kl": 0.019454
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.71223,
+       "animals_seen_kl": 0.005434,
+       "objects_unseen": 0.54739,
+       "objects_unseen_kl": 0.012761,
+       "cifar100_1k": 0.58409,
+       "cifar100_1k_kl": 0.014389,
+       "docs_285": 0.56372,
+       "docs_285_kl": 0.023586,
+       "shifted_1k": 0.59247,
+       "shifted_1k_kl": 0.013897,
+       "foreign3": 0.58009,
+       "unseen4": 0.57192,
+       "animals_train_kl": 0.003699,
+       "animals_held_kl": 0.005763
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.71223,
+      "delta_obj_final": 0.54739,
+      "max_obj_climb": 0.54739,
+      "max_foreign3_climb": 0.58009,
+      "max_unseen4_climb": 0.57192,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.7122,
+        "ci95": [
+         0.6751,
+         0.7477
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.5474,
+        "ci95": [
+         0.5112,
+         0.5821
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.5841,
+        "ci95": [
+         0.5613,
+         0.6088
+        ]
+       },
+       "docs_285": {
+        "diff": 0.5637,
+        "ci95": [
+         0.5295,
+         0.5953
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.5925,
+        "ci95": [
+         0.5686,
+         0.6152
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.7122,
+        "ci95": [
+         0.6751,
+         0.7477
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.5474,
+        "ci95": [
+         0.5112,
+         0.5821
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.5841,
+        "ci95": [
+         0.5613,
+         0.6088
+        ]
+       },
+       "docs_285": {
+        "diff": 0.5637,
+        "ci95": [
+         0.5295,
+         0.5953
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.5925,
+        "ci95": [
+         0.5686,
+         0.6152
+        ]
+       }
+      }
+     },
+     "from_NetS1_s16": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.70532,
+       "animals_seen_kl": 0.005564,
+       "objects_unseen": 0.73943,
+       "objects_unseen_kl": 0.007347,
+       "cifar100_1k": 0.70797,
+       "cifar100_1k_kl": 0.010104,
+       "docs_285": 0.74298,
+       "docs_285_kl": 0.013895,
+       "shifted_1k": 0.69059,
+       "shifted_1k_kl": 0.010551,
+       "foreign3": 0.71385,
+       "unseen4": 0.72024,
+       "animals_train_kl": 0.00629,
+       "animals_held_kl": 0.005813
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.80425,
+       "animals_seen_kl": 0.003696,
+       "objects_unseen": 0.76768,
+       "objects_unseen_kl": 0.00655,
+       "cifar100_1k": 0.73255,
+       "cifar100_1k_kl": 0.009253,
+       "docs_285": 0.76518,
+       "docs_285_kl": 0.012695,
+       "shifted_1k": 0.73396,
+       "shifted_1k_kl": 0.009073,
+       "foreign3": 0.7439,
+       "unseen4": 0.74984,
+       "animals_train_kl": 0.002489,
+       "animals_held_kl": 0.003772
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.09893,
+      "delta_obj_final": 0.02825,
+      "max_obj_climb": 0.02825,
+      "max_foreign3_climb": 0.03005,
+      "max_unseen4_climb": 0.0296,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0989,
+        "ci95": [
+         0.0718,
+         0.125
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0282,
+        "ci95": [
+         0.0159,
+         0.0396
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0246,
+        "ci95": [
+         0.0166,
+         0.0335
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0222,
+        "ci95": [
+         0.0134,
+         0.0304
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0434,
+        "ci95": [
+         0.0327,
+         0.054
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0989,
+        "ci95": [
+         0.0718,
+         0.125
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0282,
+        "ci95": [
+         0.0159,
+         0.0396
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0246,
+        "ci95": [
+         0.0166,
+         0.0335
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0222,
+        "ci95": [
+         0.0134,
+         0.0304
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0434,
+        "ci95": [
+         0.0327,
+         0.054
+        ]
+       }
+      }
+     },
+     "from_P5_OptB1_4k": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.79854,
+       "animals_seen_kl": 0.003804,
+       "objects_unseen": 0.79111,
+       "objects_unseen_kl": 0.00589,
+       "cifar100_1k": 0.73463,
+       "cifar100_1k_kl": 0.009181,
+       "docs_285": 0.82682,
+       "docs_285_kl": 0.009363,
+       "shifted_1k": 0.77509,
+       "shifted_1k_kl": 0.00767,
+       "foreign3": 0.77885,
+       "unseen4": 0.78191,
+       "animals_train_kl": 0.00408,
+       "animals_held_kl": 0.003945
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.82441,
+       "animals_seen_kl": 0.003315,
+       "objects_unseen": 0.79946,
+       "objects_unseen_kl": 0.005654,
+       "cifar100_1k": 0.7539,
+       "cifar100_1k_kl": 0.008515,
+       "docs_285": 0.82646,
+       "docs_285_kl": 0.009382,
+       "shifted_1k": 0.77841,
+       "shifted_1k_kl": 0.007557,
+       "foreign3": 0.78626,
+       "unseen4": 0.78956,
+       "animals_train_kl": 0.002151,
+       "animals_held_kl": 0.003168
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.02587,
+      "delta_obj_final": 0.00835,
+      "max_obj_climb": 0.00835,
+      "max_foreign3_climb": 0.00741,
+      "max_unseen4_climb": 0.00765,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0259,
+        "ci95": [
+         0.0111,
+         0.0402
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0084,
+        "ci95": [
+         -0.0001,
+         0.0184
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0193,
+        "ci95": [
+         0.0141,
+         0.0251
+        ]
+       },
+       "docs_285": {
+        "diff": -0.0004,
+        "ci95": [
+         -0.0072,
+         0.0076
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0033,
+        "ci95": [
+         -0.0027,
+         0.0093
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0259,
+        "ci95": [
+         0.0111,
+         0.0402
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0084,
+        "ci95": [
+         -0.0001,
+         0.0184
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0193,
+        "ci95": [
+         0.0141,
+         0.0251
+        ]
+       },
+       "docs_285": {
+        "diff": -0.0004,
+        "ci95": [
+         -0.0072,
+         0.0076
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0033,
+        "ci95": [
+         -0.0027,
+         0.0093
+        ]
+       }
+      }
+     },
+     "from_P5_PostL41_4k": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.78835,
+       "animals_seen_kl": 0.003996,
+       "objects_unseen": 0.7846,
+       "objects_unseen_kl": 0.006073,
+       "cifar100_1k": 0.70934,
+       "cifar100_1k_kl": 0.010056,
+       "docs_285": 0.81075,
+       "docs_285_kl": 0.010231,
+       "shifted_1k": 0.76133,
+       "shifted_1k_kl": 0.008139,
+       "foreign3": 0.76047,
+       "unseen4": 0.7665,
+       "animals_train_kl": 0.004277,
+       "animals_held_kl": 0.004143
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.81034,
+       "animals_seen_kl": 0.003581,
+       "objects_unseen": 0.79324,
+       "objects_unseen_kl": 0.00583,
+       "cifar100_1k": 0.73129,
+       "cifar100_1k_kl": 0.009297,
+       "docs_285": 0.81503,
+       "docs_285_kl": 0.01,
+       "shifted_1k": 0.76236,
+       "shifted_1k_kl": 0.008104,
+       "foreign3": 0.76956,
+       "unseen4": 0.77548,
+       "animals_train_kl": 0.002326,
+       "animals_held_kl": 0.00336
+      },
+      "peak_obj_step": 1600,
+      "delta_seen_final": 0.02199,
+      "delta_obj_final": 0.00864,
+      "max_obj_climb": 0.00864,
+      "max_foreign3_climb": 0.00909,
+      "max_unseen4_climb": 0.00898,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.022,
+        "ci95": [
+         0.0069,
+         0.0369
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0086,
+        "ci95": [
+         0.0006,
+         0.018
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.022,
+        "ci95": [
+         0.0167,
+         0.0277
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0043,
+        "ci95": [
+         -0.0035,
+         0.0127
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.001,
+        "ci95": [
+         -0.005,
+         0.0074
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.022,
+        "ci95": [
+         0.0069,
+         0.0369
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0086,
+        "ci95": [
+         0.0006,
+         0.018
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.022,
+        "ci95": [
+         0.0167,
+         0.0277
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0043,
+        "ci95": [
+         -0.0035,
+         0.0127
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.001,
+        "ci95": [
+         -0.005,
+         0.0074
+        ]
+       }
+      }
+     },
+     "from_Real_OptB1_2k": {
+      "lr": 0.0003,
+      "step0": {
+       "step": 0,
+       "animals_seen": 0.82321,
+       "animals_seen_kl": 0.003338,
+       "objects_unseen": 0.82189,
+       "objects_unseen_kl": 0.005022,
+       "cifar100_1k": 0.75106,
+       "cifar100_1k_kl": 0.008613,
+       "docs_285": 0.82929,
+       "docs_285_kl": 0.009229,
+       "shifted_1k": 0.79,
+       "shifted_1k_kl": 0.007161,
+       "foreign3": 0.79012,
+       "unseen4": 0.79806,
+       "animals_train_kl": 0.001341,
+       "animals_held_kl": 0.00353
+      },
+      "final": {
+       "step": 1600,
+       "animals_seen": 0.8354,
+       "animals_seen_kl": 0.003108,
+       "objects_unseen": 0.81461,
+       "objects_unseen_kl": 0.005227,
+       "cifar100_1k": 0.75718,
+       "cifar100_1k_kl": 0.008401,
+       "docs_285": 0.82634,
+       "docs_285_kl": 0.009388,
+       "shifted_1k": 0.78636,
+       "shifted_1k_kl": 0.007285,
+       "foreign3": 0.78996,
+       "unseen4": 0.79612,
+       "animals_train_kl": 0.001281,
+       "animals_held_kl": 0.003206
+      },
+      "peak_obj_step": 0,
+      "delta_seen_final": 0.01219,
+      "delta_obj_final": -0.00728,
+      "max_obj_climb": 0.0,
+      "max_foreign3_climb": 0.0,
+      "max_unseen4_climb": 0.0,
+      "boot_peak_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "objects_unseen": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "docs_285": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "shifted_1k": {
+        "diff": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "boot_final_vs_s0": {
+       "animals_seen": {
+        "diff": 0.0122,
+        "ci95": [
+         -0.0005,
+         0.0252
+        ]
+       },
+       "objects_unseen": {
+        "diff": -0.0073,
+        "ci95": [
+         -0.0146,
+         -0.0008
+        ]
+       },
+       "cifar100_1k": {
+        "diff": 0.0061,
+        "ci95": [
+         0.0008,
+         0.0111
+        ]
+       },
+       "docs_285": {
+        "diff": -0.0029,
+        "ci95": [
+         -0.0097,
+         0.0038
+        ]
+       },
+       "shifted_1k": {
+        "diff": -0.0036,
+        "ci95": [
+         -0.0092,
+         0.0022
+        ]
+       }
+      }
+     }
+    }
+   },
+   "sec": 187.5
+  }
+ },
+ "elapsed_sec": 225.2
+}

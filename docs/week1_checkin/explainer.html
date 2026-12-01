@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cale — Week 1 Check-In Explainer (Spacious 9-Beat Edition)</title>
+<style>
+  :root {
+    --cream: #fff1d6;
+    --paper: #fffaf0;
+    --carrot: #f58a1f;
+    --brown: #3b2314;
+    --font-ui: "SF Pro Rounded", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "SF Mono", "Menlo", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #23160f;
+    font-family: var(--font-ui);
+    color: var(--brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  body.render-mode { background: var(--cream); display: block; min-height: 0; }
+  #stage-wrap {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--cream); box-shadow: 0 24px 60px rgba(0,0,0,0.45); border-radius: 14px;
+  }
+  body.render-mode #stage-wrap { box-shadow: none; border-radius: 0; }
+  svg#stage { width: 1280px; height: 720px; display: block; }
+  #controls {
+    margin-top: 16px; display: flex; align-items: center; gap: 14px;
+    background: var(--paper); border: 3px solid var(--brown); border-radius: 999px;
+    padding: 8px 20px; box-shadow: 4px 4px 0 var(--brown); font-weight: 700; font-size: 15px;
+  }
+  body.render-mode #controls { display: none; }
+  #controls button {
+    background: var(--carrot); color: var(--brown); border: 2.5px solid var(--brown);
+    border-radius: 999px; padding: 6px 18px; font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  #controls input[type="range"] { width: 380px; accent-color: var(--carrot); }
+  #time-label { font-family: var(--font-mono); font-size: 13px; min-width: 96px; text-align: right; }
+</style>
+</head>
+<body>
+
+<div id="stage-wrap">
+  <svg id="stage" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+        <circle cx="14" cy="14" r="1.6" fill="#e6cfa9" opacity="0.65"/>
+      </pattern>
+
+      <!-- Official Cale Carrot Mascot (from cale/brand/carrot.svg) -->
+      <g id="cale-carrot">
+        <g stroke="#3b2314" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M256 160 C228 110 226 52 256 22 C286 52 284 110 256 160 Z" fill="#5db85c"/>
+          <path d="M256 160 C228 110 226 52 256 22 C286 52 284 110 256 160 Z" fill="#4aa34f" transform="rotate(-32 256 160)"/>
+          <path d="M256 160 C228 110 226 52 256 22 C286 52 284 110 256 160 Z" fill="#4aa34f" transform="rotate(32 256 160)"/>
+          <path d="M160 215 C160 150 352 150 352 215 C352 318 298 428 256 492 C214 428 160 318 160 215 Z" fill="#f58a1f"/>
+        </g>
+        <path d="M190 232 C192 290 214 352 236 410" fill="none" stroke="#ffb45a" stroke-width="14" stroke-linecap="round"/>
+        <g stroke="#d96a0c" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M282 342 L306 337"/><path d="M268 392 L288 388"/><path d="M296 296 L320 292"/>
+        </g>
+        <g stroke="#1b1722" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M168 216 L190 222" fill="none"/><path d="M344 216 L322 222" fill="none"/>
+          <path d="M180 224 H250 V252 C250 276 234 288 214 288 C192 288 180 274 180 252 Z" fill="#1b1722"/>
+          <path d="M262 224 H332 V252 C332 274 320 288 298 288 C278 288 262 276 262 252 Z" fill="#1b1722"/>
+          <path d="M250 232 Q256 226 262 232" fill="none"/>
+        </g>
+        <path d="M192 236 L214 236 L198 262 L192 262 Z" fill="#ffffff" opacity="0.6"/>
+        <path d="M274 236 L296 236 L280 262 L274 262 Z" fill="#ffffff" opacity="0.6"/>
+        <circle cx="190" cy="314" r="13" fill="#ff7a70" opacity="0.65"/>
+        <circle cx="322" cy="314" r="13" fill="#ff7a70" opacity="0.65"/>
+        <path d="M222 316 Q256 350 290 316" fill="none" stroke="#3b2314" stroke-width="10" stroke-linecap="round"/>
+      </g>
+
+      <!-- Cute Cartoon Yellow Taxi -->
+      <g id="icon-taxi">
+        <rect x="-12" y="-26" width="24" height="8" rx="3" fill="#fffaf0" stroke="#3b2314" stroke-width="2.5"/>
+        <path d="M -26 -4 L -17 -19 L 17 -19 L 26 -4 Z" fill="#ffcb3d" stroke="#3b2314" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M -20 -5 L -14 -15 L -2 -15 L -2 -5 Z" fill="#bfe7fa" stroke="#3b2314" stroke-width="2"/>
+        <path d="M 2 -5 L 2 -15 L 14 -15 L 20 -5 Z" fill="#bfe7fa" stroke="#3b2314" stroke-width="2"/>
+        <rect x="-40" y="-5" width="80" height="20" rx="8" fill="#ffcb3d" stroke="#3b2314" stroke-width="3"/>
+        <rect x="-22" y="2" width="6" height="5" fill="#3b2314"/>
+        <rect x="-10" y="2" width="6" height="5" fill="#3b2314"/>
+        <rect x="2" y="2" width="6" height="5" fill="#3b2314"/>
+        <rect x="14" y="2" width="6" height="5" fill="#3b2314"/>
+        <circle cx="36" cy="4" r="3" fill="#fffaf0" stroke="#3b2314" stroke-width="1.5"/>
+        <circle cx="-22" cy="15" r="9" fill="#3b2314"/><circle cx="-22" cy="15" r="4" fill="#fff1d6"/>
+        <circle cx="22" cy="15" r="9" fill="#3b2314"/><circle cx="22" cy="15" r="4" fill="#fff1d6"/>
+      </g>
+
+      <!-- Cute Cartoon Ambulance -->
+      <g id="icon-ambulance">
+        <rect x="-4" y="-27" width="14" height="7" rx="3.5" fill="#e4574f" stroke="#3b2314" stroke-width="2.5"/>
+        <path d="M -40 15 L -40 -14 Q -40 -21 -33 -21 L 12 -21 Q 18 -21 21 -15 L 28 -4 L 38 -2 Q 42 -1 42 5 L 42 15 Z" fill="#fffaf0" stroke="#3b2314" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="-38" y="3" width="78" height="6" fill="#8fd3f4"/>
+        <path d="M 14 -16 L 23 -5 L 14 -5 Z" fill="#bfe7fa" stroke="#3b2314" stroke-width="2"/>
+        <rect x="-21" y="-14" width="14" height="5" rx="1.5" fill="#e4574f"/>
+        <rect x="-16.5" y="-18.5" width="5" height="14" rx="1.5" fill="#e4574f"/>
+        <circle cx="-22" cy="15" r="9" fill="#3b2314"/><circle cx="-22" cy="15" r="4" fill="#fff1d6"/>
+        <circle cx="23" cy="15" r="9" fill="#3b2314"/><circle cx="23" cy="15" r="4" fill="#fff1d6"/>
+      </g>
+
+      <!-- Comic POOF Starburst -->
+      <g id="poof-star">
+        <path d="M 0 -46 L 12 -22 L 38 -34 L 24 -10 L 50 0 L 24 10 L 38 34 L 12 22 L 0 46 L -12 22 L -38 34 L -24 10 L -50 0 L -24 -10 L -38 -34 L -12 -22 Z" fill="#ffcb3d" stroke="#3b2314" stroke-width="3.5" stroke-linejoin="round"/>
+        <text x="0" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#3b2314">POOF!</text>
+      </g>
+
+      <filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+
+      <linearGradient id="fit-spectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4aa34f"/>
+        <stop offset="45%" stop-color="#8fd3f4"/>
+        <stop offset="72%" stop-color="#f58a1f"/>
+        <stop offset="100%" stop-color="#e4574f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Warm Cream Background -->
+    <rect width="1280" height="720" fill="#fff1d6"/>
+    <rect width="1280" height="720" fill="url(#dots)"/>
+
+    <!-- ==================== BEAT 1: THE HOOK (0.0 - 7.5s) ==================== -->
+    <g id="beat1" opacity="0" visibility="hidden">
+      <g transform="translate(80, 56)">
+        <rect x="4" y="4" width="336" height="44" rx="22" fill="#3b2314"/>
+        <rect width="336" height="44" rx="22" fill="#8fd3f4" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="168" y="29" text-anchor="middle" font-size="18" font-weight="800" fill="#3b2314" letter-spacing="0.6">SIDEQUEST SUNDAYS · WEEK 1</text>
+      </g>
+
+      <g id="b1-text" transform="translate(80, 162)">
+        <text x="0" y="0" font-size="56" font-weight="900" fill="#3b2314" letter-spacing="-1">Can an AI shrink</text>
+        <text x="0" y="68" font-size="56" font-weight="900" fill="#3b2314" letter-spacing="-1">on the fly —</text>
+        <text x="0" y="136" font-size="56" font-weight="900" fill="#f58a1f" stroke="#3b2314" stroke-width="2" paint-order="stroke" letter-spacing="-1">without retraining?</text>
+
+        <text x="0" y="206" font-size="25" font-weight="800" fill="#6e4b34">Nov 22: An untested hunch.</text>
+        <text x="0" y="242" font-size="25" font-weight="900" fill="#4aa34f">Nov 29: A working theory of shrinking!</text>
+      </g>
+
+      <g id="b1-mascot" transform="translate(84, 466)">
+        <circle cx="56" cy="56" r="54" fill="#8fd3f4" stroke="#3b2314" stroke-width="4"/>
+        <use href="#cale-carrot" transform="translate(11, 8) scale(0.175)"/>
+        <path id="b1-glint" d="M 48 44 L 51 51 L 58 54 L 51 57 L 48 64 L 45 57 L 38 54 L 45 51 Z" fill="#ffffff" opacity="0"/>
+        <text x="132" y="48" font-size="30" font-weight="900" fill="#3b2314">Cale</text>
+        <text x="132" y="78" font-size="20" font-weight="700" fill="#6e4b34">One local AI for any laptop</text>
+      </g>
+
+      <!-- Cartoon Laptop with Coarsening Tree -->
+      <g transform="translate(650, 86)">
+        <rect x="8" y="8" width="550" height="476" rx="28" fill="#3b2314"/>
+        <rect width="550" height="476" rx="28" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <rect x="36" y="32" width="478" height="292" rx="18" fill="#fff1d6" stroke="#3b2314" stroke-width="4"/>
+        <rect x="16" y="324" width="518" height="22" rx="10" fill="#e6cfa9" stroke="#3b2314" stroke-width="4"/>
+        <rect x="215" y="324" width="120" height="9" rx="4.5" fill="#c7ab82"/>
+
+        <g id="b1-tree" transform="translate(275, 178)">
+          <g id="b1-edges"></g>
+          <g id="b1-packets"></g>
+          <g id="b1-nodes"></g>
+        </g>
+
+        <g transform="translate(358, 46)">
+          <rect width="142" height="38" rx="19" fill="#3b2314"/>
+          <text id="b1-pct" x="71" y="25" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="800" fill="#fff1d6">100% SIZE</text>
+        </g>
+
+        <text x="44" y="390" font-size="21" font-weight="900" fill="#3b2314">Instant Size Dial</text>
+        <text id="b1-mode" x="506" y="390" text-anchor="end" font-size="18" font-weight="800" fill="#4aa34f">Fine Specialists</text>
+
+        <rect x="44" y="408" width="462" height="22" rx="11" fill="#ffe0b5" stroke="#3b2314" stroke-width="3.5"/>
+        <rect id="b1-slider-fill" x="44" y="408" width="462" height="22" rx="11" fill="#f58a1f" stroke="#3b2314" stroke-width="3.5"/>
+        <g id="b1-slider-knob" transform="translate(506, 419)">
+          <circle r="20" fill="#fffaf0" stroke="#3b2314" stroke-width="4.5"/>
+          <circle r="8" fill="#f58a1f"/>
+        </g>
+        <text x="44" y="456" font-size="15" font-weight="700" fill="#6e4b34">Old Laptop</text>
+        <text x="506" y="456" text-anchor="end" font-size="15" font-weight="700" fill="#6e4b34">New Mac</text>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 2: ONE-SIDED RELU GATE (7.5 - 16.5s) ==================== -->
+    <g id="beat2" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="46" font-weight="900" fill="#3b2314">First: Every Neuron Is a One-Sided Gate</text>
+      <text x="640" y="156" text-anchor="middle" font-size="23" font-weight="700" fill="#6e4b34">It only opens when its trigger arrives — and sends a <tspan fill="#f58a1f" font-weight="900">Write</tspan> message forward.</text>
+
+      <!-- ONE BIG CENTERED SPACIOUS STAGE -->
+      <g transform="translate(150, 188)">
+        <rect x="8" y="8" width="980" height="414" rx="30" fill="#3b2314"/>
+        <rect width="980" height="414" rx="30" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+
+        <!-- Input Road (Top) -->
+        <rect x="44" y="34" width="892" height="92" rx="24" fill="#fff1d6" stroke="#3b2314" stroke-width="3.5"/>
+        <line x1="74" y1="104" x2="906" y2="104" stroke="#d9c09c" stroke-width="3" stroke-dasharray="16 12"/>
+        <text x="72" y="66" font-size="16" font-weight="900" fill="#6e4b34">INPUT ARRIVES</text>
+
+        <g id="b2-taxi" transform="translate(490, 82) scale(1.05)"><use href="#icon-taxi"/></g>
+        <g id="b2-amb" transform="translate(490, 82) scale(1.05)" opacity="0"><use href="#icon-ambulance"/></g>
+
+        <rect id="b2-in-pill" x="724" y="58" width="186" height="44" rx="22" fill="#ffe0b5" stroke="#3b2314" stroke-width="3"/>
+        <text id="b2-in-lbl" x="817" y="87" text-anchor="middle" font-size="19" font-weight="900" fill="#3b2314">Yellow Taxi!</text>
+
+        <!-- Big Hinged Gate Chamber (Bottom) -->
+        <rect x="44" y="154" width="892" height="222" rx="26" fill="#f7ecda" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="76" y="194" font-size="18" font-weight="900" fill="#6e4b34">TAXI NEURON (READ GATE)</text>
+
+        <!-- Gate status pill (Left) -->
+        <g id="b2-badge" transform="translate(76, 232)">
+          <rect x="4" y="4" width="220" height="76" rx="22" fill="#3b2314"/>
+          <rect width="220" height="76" rx="22" fill="#4aa34f" stroke="#3b2314" stroke-width="3.5"/>
+          <text id="b2-badge-txt" x="110" y="48" text-anchor="middle" font-size="28" font-weight="900" fill="#fffaf0">OPEN ✓</text>
+        </g>
+
+        <!-- Big Hinged Gate Door (Center) -->
+        <rect x="424" y="192" width="18" height="48" rx="6" fill="#3b2314"/>
+        <rect x="424" y="320" width="18" height="36" rx="6" fill="#3b2314"/>
+        <g id="b2-door" transform="translate(433, 240) rotate(-65)">
+          <rect x="-8" y="0" width="16" height="84" rx="8" fill="#4aa34f" stroke="#3b2314" stroke-width="3.5"/>
+        </g>
+        <circle cx="433" cy="240" r="9" fill="#fffaf0" stroke="#3b2314" stroke-width="3.5"/>
+
+        <!-- Outgoing WRITE packet (Right) -->
+        <g id="b2-write" transform="translate(560, 220)">
+          <rect x="4" y="4" width="330" height="100" rx="24" fill="#3b2314"/>
+          <rect width="330" height="100" rx="24" fill="#f58a1f" stroke="#3b2314" stroke-width="3.5"/>
+          <text x="165" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#3b2314" letter-spacing="1.2">SENDS WRITE</text>
+          <text x="165" y="76" text-anchor="middle" font-size="30" font-weight="900" fill="#3b2314">"It's a Taxi!"</text>
+        </g>
+        <g id="b2-zero" transform="translate(570, 234)" opacity="0">
+          <rect width="310" height="74" rx="22" fill="#e6cfa9" stroke="#8a7660" stroke-width="3.5" stroke-dasharray="10 8"/>
+          <text x="155" y="47" text-anchor="middle" font-size="28" font-weight="900" fill="#6e4b34">Output = 0</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 3: THE TREE & THE CUT (16.5 - 25.0s) ==================== -->
+    <g id="beat3" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="46" font-weight="900" fill="#3b2314">Inside an AI: The Neuron Family Tree</text>
+      <text x="640" y="156" text-anchor="middle" font-size="23" font-weight="700" fill="#6e4b34">General parents branch into specialized children — until we cut one to shrink the AI.</text>
+
+      <!-- ONE BIG CENTERED TREE CARD -->
+      <rect x="116" y="190" width="1056" height="416" rx="30" fill="#3b2314"/>
+      <rect x="110" y="184" width="1056" height="416" rx="30" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+
+      <!-- Curved Branches -->
+      <path id="b3-el" d="M 640 296 C 640 364, 330 344, 330 412" fill="none" stroke="#3b2314" stroke-width="6.5" stroke-linecap="round"/>
+      <path id="b3-em" d="M 640 296 L 640 412" fill="none" stroke="#3b2314" stroke-width="6.5" stroke-linecap="round"/>
+      <path id="b3-er" d="M 640 296 C 640 364, 950 344, 950 412" fill="none" stroke="#3b2314" stroke-width="6.5" stroke-linecap="round"/>
+
+      <!-- Parent: CAR -->
+      <g transform="translate(640, 254)">
+        <rect x="-126" y="-42" width="252" height="84" rx="42" fill="#3b2314" transform="translate(4,4)"/>
+        <rect x="-126" y="-42" width="252" height="84" rx="42" fill="#f58a1f" stroke="#3b2314" stroke-width="4"/>
+        <text x="0" y="-6" text-anchor="middle" font-size="14" font-weight="900" fill="#3b2314" letter-spacing="1.4">PARENT</text>
+        <text x="0" y="25" text-anchor="middle" font-size="32" font-weight="900" fill="#3b2314">CAR</text>
+      </g>
+
+      <!-- Child L: CITY CAB -->
+      <g transform="translate(330, 456)">
+        <rect x="-118" y="-44" width="236" height="88" rx="24" fill="#3b2314" transform="translate(4,4)"/>
+        <rect x="-118" y="-44" width="236" height="88" rx="24" fill="#dff4e0" stroke="#3b2314" stroke-width="4"/>
+        <text x="0" y="-8" text-anchor="middle" font-size="14" font-weight="800" fill="#2c7a30">SIMILAR SIBLING</text>
+        <text x="0" y="26" text-anchor="middle" font-size="29" font-weight="900" fill="#3b2314">CITY CAB</text>
+        <g id="b3-tag-l" opacity="0" transform="translate(0, 74)">
+          <rect x="-98" y="-18" width="196" height="36" rx="18" fill="#4aa34f" stroke="#3b2314" stroke-width="3"/>
+          <text x="0" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#fffaf0">TWIN · fires WITH</text>
+        </g>
+      </g>
+
+      <!-- Child M: TAXI -->
+      <g transform="translate(640, 456)">
+        <g id="b3-taxi-alive">
+          <rect x="-112" y="-44" width="224" height="88" rx="24" fill="#3b2314" transform="translate(4,4)"/>
+          <rect x="-112" y="-44" width="224" height="88" rx="24" fill="#ffe0b5" stroke="#3b2314" stroke-width="4"/>
+          <text x="0" y="-8" text-anchor="middle" font-size="14" font-weight="800" fill="#8a4c09">SPECIALIST</text>
+          <text x="0" y="26" text-anchor="middle" font-size="29" font-weight="900" fill="#3b2314">TAXI</text>
+        </g>
+        <g id="b3-taxi-dead" opacity="0">
+          <rect x="-112" y="-44" width="224" height="88" rx="24" fill="#f2e6d5" stroke="#b09b82" stroke-width="4" stroke-dasharray="10 8"/>
+          <text x="0" y="-6" text-anchor="middle" font-size="14" font-weight="800" fill="#9a856c">DELETED!</text>
+          <text x="0" y="26" text-anchor="middle" font-size="29" font-weight="900" fill="#9a856c" text-decoration="line-through">TAXI</text>
+        </g>
+        <g id="b3-cut-q" opacity="0" transform="translate(0, 74)">
+          <rect x="-114" y="-18" width="228" height="36" rx="18" fill="#e4574f" stroke="#3b2314" stroke-width="3"/>
+          <text x="0" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#fffaf0">CUT! Who covers it?</text>
+        </g>
+      </g>
+
+      <!-- Child R: AMBULANCE -->
+      <g transform="translate(950, 456)">
+        <rect x="-124" y="-44" width="248" height="88" rx="24" fill="#3b2314" transform="translate(4,4)"/>
+        <rect x="-124" y="-44" width="248" height="88" rx="24" fill="#e2f4fd" stroke="#3b2314" stroke-width="4"/>
+        <text x="0" y="-8" text-anchor="middle" font-size="14" font-weight="800" fill="#247ba0">OPPOSING SIBLING</text>
+        <text x="0" y="26" text-anchor="middle" font-size="28" font-weight="900" fill="#3b2314">AMBULANCE</text>
+        <g id="b3-tag-r" opacity="0" transform="translate(0, 74)">
+          <rect x="-118" y="-18" width="236" height="36" rx="18" fill="#247ba0" stroke="#3b2314" stroke-width="3"/>
+          <text x="0" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#fffaf0">RIVAL · fires AGAINST</text>
+        </g>
+      </g>
+
+      <!-- Animated Scissors & Sparkles -->
+      <g id="b3-scissors" opacity="0" transform="translate(560, 356)">
+        <g id="b3-bt" transform="rotate(-26)">
+          <path d="M 0 0 L 56 -9 L 60 0 L 0 5 Z" fill="#d9e2ec" stroke="#3b2314" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="-14" cy="-10" r="12" fill="none" stroke="#e4574f" stroke-width="5.5"/>
+        </g>
+        <g id="b3-bb" transform="rotate(26)">
+          <path d="M 0 0 L 56 9 L 60 0 L 0 -5 Z" fill="#bcccdc" stroke="#3b2314" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="-14" cy="10" r="12" fill="none" stroke="#e4574f" stroke-width="5.5"/>
+        </g>
+        <circle cx="0" cy="0" r="4" fill="#3b2314"/>
+      </g>
+      <g id="b3-sparks" opacity="0" transform="translate(640, 356)">
+        <line x1="-26" y1="-18" x2="-42" y2="-30" stroke="#e4574f" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="26" y1="-18" x2="42" y2="-30" stroke="#f58a1f" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="-28" y1="18" x2="-44" y2="28" stroke="#f58a1f" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="28" y1="18" x2="44" y2="28" stroke="#e4574f" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 4: CASE 1 — TWIN SIBLING (25.0 - 34.0s) ==================== -->
+    <g id="beat4" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#3b2314">Case 1: A Similar Sibling ("Twin") Survives</text>
+      <text x="640" y="154" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7a30">The best case — City Cab fires at the same times, so it simply adds Taxi's Write!</text>
+
+      <rect x="106" y="184" width="1076" height="424" rx="30" fill="#3b2314"/>
+      <rect x="100" y="178" width="1076" height="424" rx="30" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+
+      <!-- Input Road -->
+      <rect x="140" y="210" width="996" height="82" rx="22" fill="#fff1d6" stroke="#3b2314" stroke-width="3.5"/>
+      <line x1="168" y1="272" x2="1108" y2="272" stroke="#d9c09c" stroke-width="3" stroke-dasharray="16 12"/>
+      <text x="166" y="240" font-size="15" font-weight="900" fill="#6e4b34">INPUT: YELLOW TAXI</text>
+      <g id="b4-taxi" transform="translate(400, 254) scale(0.95)"><use href="#icon-taxi"/></g>
+
+      <!-- Left calm Parent Pill -->
+      <g transform="translate(148, 326)">
+        <rect x="4" y="4" width="380" height="142" rx="24" fill="#3b2314"/>
+        <rect width="380" height="142" rx="24" fill="#ffe0b5" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="26" y="36" font-size="15" font-weight="900" fill="#8a4c09">PARENT · CAR</text>
+        <rect x="260" y="15" width="98" height="28" rx="14" fill="#4aa34f" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="309" y="34" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fffaf0">GATE ON</text>
+        <text x="26" y="78" font-size="25" font-weight="900" fill="#3b2314">Stays Clean!</text>
+        <text x="26" y="112" font-size="17" font-weight="700" fill="#6e4b34">Keeps its original Car Write.</text>
+      </g>
+
+      <!-- Right Hero Twin Card -->
+      <g transform="translate(568, 326)">
+        <rect x="4" y="4" width="560" height="142" rx="24" fill="#3b2314"/>
+        <rect width="560" height="142" rx="24" fill="#dff4e0" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="26" y="36" font-size="15" font-weight="900" fill="#2c7a30">TWIN SIBLING · CITY CAB</text>
+        <rect x="418" y="15" width="118" height="28" rx="14" fill="#4aa34f" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="477" y="34" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fffaf0">GATE ON ✓</text>
+        <text x="26" y="78" font-size="26" font-weight="900" fill="#3b2314">Adds Taxi's Write (+)</text>
+        <text x="26" y="112" font-size="17.5" font-weight="700" fill="#2c7a30">Fires at Taxi times → drops +Taxi right into the equation!</text>
+      </g>
+
+      <!-- Persistent Equation Tray (Beat 4) -->
+      <g transform="translate(148, 506)">
+        <rect x="4" y="4" width="980" height="72" rx="24" fill="#3b2314"/>
+        <rect width="980" height="72" rx="24" fill="#fff1d6" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="32" y="43" font-size="16" font-weight="900" fill="#6e4b34" letter-spacing="1">OUTPUT =</text>
+        <!-- Dashed placeholder slots so viewer sees the persistent equation structure -->
+        <rect x="148" y="14" width="120" height="44" rx="16" fill="none" stroke="#d9c09c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <rect x="288" y="14" width="194" height="44" rx="16" fill="none" stroke="#d9c09c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <rect x="502" y="14" width="166" height="44" rx="16" fill="none" stroke="#d9c09c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <!-- Checkmark badge once equation is complete -->
+        <g id="b4-check" opacity="0" transform="translate(700, 14)">
+          <rect width="248" height="44" rx="22" fill="#dff4e0" stroke="#4aa34f" stroke-width="3"/>
+          <text x="124" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#2c7a30">✓ Taxi covered cleanly!</text>
+        </g>
+      </g>
+
+      <!-- Persistent Animated Tiles for Beat 4 (fly from neurons and STAY inside Output Tray!) -->
+      <g id="b4-tile-car" opacity="0" transform="translate(356, 542)">
+        <rect x="-60" y="-22" width="120" height="44" rx="16" fill="#f58a1f" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#3b2314">Car</text>
+      </g>
+      <g id="b4-tile-cab" opacity="0" transform="translate(533, 542)">
+        <rect x="-97" y="-22" width="194" height="44" rx="16" fill="#dff4e0" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#2c7a30">+ City Cab</text>
+      </g>
+      <g id="b4-tile-taxi" opacity="0" transform="translate(733, 542)">
+        <rect x="-83" y="-22" width="166" height="44" rx="16" fill="#4aa34f" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fffaf0">+ Taxi</text>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 5: CASE 2 — RIVAL GATE LOGIC (34.0 - 49.0s) ==================== -->
+    <g id="beat5" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#3b2314">Case 2: Only a Rival ("Ambulance") Survives</text>
+      <text id="b5-sub" x="640" y="154" text-anchor="middle" font-size="22" font-weight="700" fill="#247ba0">No twin left — so Car broadcasts broadly, and Ambulance subtracts ONLY when it fires!</text>
+
+      <rect x="106" y="184" width="1076" height="424" rx="30" fill="#3b2314"/>
+      <rect x="100" y="178" width="1076" height="424" rx="30" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+
+      <!-- Step indicator pill + Road -->
+      <rect x="140" y="204" width="996" height="78" rx="22" fill="#fff1d6" stroke="#3b2314" stroke-width="3.5"/>
+      <line x1="168" y1="264" x2="1108" y2="264" stroke="#d9c09c" stroke-width="3" stroke-dasharray="16 12"/>
+      <rect id="b5-step-bg" x="160" y="218" width="286" height="36" rx="18" fill="#ffe0b5" stroke="#3b2314" stroke-width="2.5"/>
+      <text id="b5-step-lbl" x="303" y="242" text-anchor="middle" font-size="16" font-weight="900" fill="#3b2314">SETUP: Car Broadcasts Both</text>
+
+      <g id="b5-taxi" transform="translate(640, 246) scale(0.92)" opacity="0"><use href="#icon-taxi"/></g>
+      <g id="b5-amb" transform="translate(640, 246) scale(0.92)" opacity="0">
+        <use href="#icon-ambulance"/>
+        <circle id="b5-beacon" cx="3" cy="-24" r="11" fill="#ff5a52" opacity="0.7" filter="url(#soft-glow)"/>
+      </g>
+
+      <!-- Parent: CAR broadcasts [Car] + [+ Taxi] -->
+      <g transform="translate(140, 308)">
+        <rect x="4" y="4" width="460" height="148" rx="24" fill="#3b2314"/>
+        <rect width="460" height="148" rx="24" fill="#ffe0b5" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="24" y="34" font-size="15" font-weight="900" fill="#8a4c09">PARENT · CAR</text>
+        <rect id="b5-ppill" x="334" y="14" width="106" height="28" rx="14" fill="#4aa34f" stroke="#3b2314" stroke-width="2.5"/>
+        <text id="b5-ppill-txt" x="387" y="33" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fffaf0">GATE ON</text>
+        <text x="24" y="72" font-size="18" font-weight="800" fill="#6e4b34">Always writes both pieces:</text>
+        <!-- Persistent preview tiles inside Parent card -->
+        <rect x="24" y="88" width="112" height="40" rx="14" fill="#f58a1f" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="80" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="#3b2314">Car</text>
+        <rect x="148" y="88" width="128" height="40" rx="14" fill="#ffcb3d" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="212" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="#3b2314">+ Taxi</text>
+      </g>
+
+      <!-- Rival: AMBULANCE -->
+      <g transform="translate(636, 308)">
+        <rect x="4" y="4" width="500" height="148" rx="24" fill="#3b2314"/>
+        <rect id="b5-rcard" width="500" height="148" rx="24" fill="#f2ece1" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="24" y="34" font-size="15" font-weight="900" fill="#247ba0">RIVAL · AMBULANCE</text>
+        <rect id="b5-rpill" x="348" y="14" width="132" height="28" rx="14" fill="#cbb9a0" stroke="#3b2314" stroke-width="2.5"/>
+        <text id="b5-rpill-txt" x="414" y="33" text-anchor="middle" font-size="13.5" font-weight="900" fill="#3b2314">GATE OFF (0)</text>
+        <text id="b5-rh" x="24" y="72" font-size="18" font-weight="900" fill="#8a7660">Quiet (outputs 0)</text>
+        <text id="b5-rp" x="24" y="102" font-size="16" font-weight="700" fill="#6e4b34">Waits until an Ambulance arrives.</text>
+        <!-- Active Rival preview tiles (shown when GATE ON) -->
+        <g id="b5-rtiles" opacity="0" transform="translate(24, 92)">
+          <rect x="0" y="0" width="194" height="38" rx="14" fill="#8fd3f4" stroke="#3b2314" stroke-width="2.5"/>
+          <text x="97" y="25" text-anchor="middle" font-size="17" font-weight="900" fill="#3b2314">+ Ambulance</text>
+          <rect x="206" y="0" width="128" height="38" rx="14" fill="#247ba0" stroke="#3b2314" stroke-width="2.5"/>
+          <text x="270" y="25" text-anchor="middle" font-size="17" font-weight="900" fill="#fffaf0">− Taxi</text>
+        </g>
+        <g id="b5-aha" opacity="0" transform="translate(-14, -14)">
+          <circle r="24" fill="#ffcb3d" stroke="#3b2314" stroke-width="3.5"/>
+          <text x="0" y="9" text-anchor="middle" font-size="28" font-weight="900" fill="#3b2314">!</text>
+        </g>
+      </g>
+
+      <!-- Persistent Equation Tray (Beat 5 — NEVER swaps to prose; tiles live & cancel IN-PLACE!) -->
+      <g transform="translate(140, 502)">
+        <rect x="4" y="4" width="996" height="74" rx="24" fill="#3b2314"/>
+        <rect width="996" height="74" rx="24" fill="#fff1d6" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="30" y="44" font-size="16" font-weight="900" fill="#6e4b34" letter-spacing="1">OUTPUT =</text>
+        <!-- Persistent dashed slot outlines -->
+        <rect x="148" y="15" width="118" height="44" rx="16" fill="none" stroke="#d9c09c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <rect x="284" y="15" width="136" height="44" rx="16" fill="none" stroke="#d9c09c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <!-- Outcome badge on far right of tray -->
+        <g id="b5-badge" opacity="0" transform="translate(706, 15)">
+          <rect width="264" height="44" rx="22" fill="#dff4e0" stroke="#4aa34f" stroke-width="3"/>
+          <text id="b5-badge-txt" x="132" y="28" text-anchor="middle" font-size="16.5" font-weight="900" fill="#2c7a30">✓ Taxi covered!</text>
+        </g>
+      </g>
+
+      <!-- Persistent Animated Equation Tiles (Beat 5) -->
+      <!-- Slot 1 center: x=347, y=539 | Slot 2 center: x=492, y=539 | Slot 3 center: x=686, y=539 -->
+      <g id="b5-t-car" opacity="0" transform="translate(347, 539)">
+        <rect x="-59" y="-22" width="118" height="44" rx="16" fill="#f58a1f" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#3b2314">Car</text>
+      </g>
+      <g id="b5-t-ptaxi" opacity="0" transform="translate(492, 539)">
+        <rect x="-68" y="-22" width="136" height="44" rx="16" fill="#ffcb3d" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#3b2314">+ Taxi</text>
+      </g>
+      <g id="b5-t-amb" opacity="0" transform="translate(686, 539)">
+        <rect x="-102" y="-22" width="204" height="44" rx="16" fill="#8fd3f4" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#3b2314">+ Ambulance</text>
+      </g>
+      <!-- Subtracting tile: flies directly ONTO Slot 2 (+Taxi) inside the Output Tray! -->
+      <g id="b5-t-mtaxi" opacity="0" transform="translate(930, 418)">
+        <rect x="-68" y="-22" width="136" height="44" rx="16" fill="#247ba0" stroke="#3b2314" stroke-width="3"/>
+        <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fffaf0">− Taxi</text>
+      </g>
+      <!-- In-place POOF right over Slot 2 (x=492, y=539)! -->
+      <g id="b5-poof" opacity="0" transform="translate(492, 539) scale(0.1)">
+        <use href="#poof-star"/>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 6: UNIFIED GRADIENT THEORY (49.0 - 59.5s) ==================== -->
+    <g id="beat6" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#3b2314">Putting It Together: Unified Gradient Theory</text>
+      <text x="640" y="154" text-anchor="middle" font-size="22" font-weight="700" fill="#6e4b34">Real cuts blend Twins, Rivals &amp; Parents — one linear-algebra solve balances them smoothly.</text>
+
+      <!-- Left: Rising Cut-Line Tree -->
+      <g transform="translate(88, 184)">
+        <rect x="6" y="6" width="494" height="420" rx="28" fill="#3b2314"/>
+        <rect width="494" height="420" rx="28" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <text x="28" y="42" font-size="20" font-weight="900" fill="#3b2314">Rising Cut Line</text>
+        <g transform="translate(346, 18)">
+          <rect width="122" height="34" rx="17" fill="#3b2314"/>
+          <text id="b6-pct" x="61" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="900" fill="#ffe0b5">10% CUT</text>
+        </g>
+        <g id="b6-edges"></g>
+        <g id="b6-nodes"></g>
+        <g id="b6-line" transform="translate(0, 344)">
+          <line x1="26" y1="0" x2="468" y2="0" stroke="#e4574f" stroke-width="4" stroke-dasharray="10 7"/>
+          <rect x="342" y="-15" width="126" height="30" rx="15" fill="#e4574f" stroke="#3b2314" stroke-width="2.5"/>
+          <text x="405" y="5" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fffaf0">✂ CUT LINE</text>
+        </g>
+      </g>
+
+      <!-- Right: 3 Clean Chunky Balance Bars -->
+      <g transform="translate(612, 184)">
+        <rect x="6" y="6" width="580" height="420" rx="28" fill="#3b2314"/>
+        <rect width="580" height="420" rx="28" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <text x="32" y="46" font-size="22" font-weight="900" fill="#3b2314">Live Share of Responsibility</text>
+
+        <g transform="translate(32, 86)">
+          <text x="0" y="20" font-size="19" font-weight="900" fill="#2c7a30">Twin Siblings (+)</text>
+          <text id="b6-v1" x="516" y="20" text-anchor="end" font-family="var(--font-mono)" font-size="20" font-weight="900" fill="#2c7a30">75%</text>
+          <rect x="0" y="32" width="516" height="38" rx="13" fill="#f3e7d3"/>
+          <rect id="b6-m1" x="0" y="32" width="380" height="38" rx="13" fill="#4aa34f" stroke="#3b2314" stroke-width="3"/>
+        </g>
+
+        <g transform="translate(32, 178)">
+          <text x="0" y="20" font-size="19" font-weight="900" fill="#247ba0">Rival Gate Logic (−)</text>
+          <text id="b6-v2" x="516" y="20" text-anchor="end" font-family="var(--font-mono)" font-size="20" font-weight="900" fill="#247ba0">15%</text>
+          <rect x="0" y="32" width="516" height="38" rx="13" fill="#f3e7d3"/>
+          <rect id="b6-m2" x="0" y="32" width="80" height="38" rx="13" fill="#8fd3f4" stroke="#3b2314" stroke-width="3"/>
+        </g>
+
+        <g transform="translate(32, 270)">
+          <text x="0" y="20" font-size="19" font-weight="900" fill="#c76008">Parents &amp; Grandparents (Credit-Split)</text>
+          <text id="b6-v3" x="516" y="20" text-anchor="end" font-family="var(--font-mono)" font-size="20" font-weight="900" fill="#c76008">10%</text>
+          <rect x="0" y="32" width="516" height="38" rx="13" fill="#f3e7d3"/>
+          <rect id="b6-m3" x="0" y="32" width="50" height="38" rx="13" fill="#f58a1f" stroke="#3b2314" stroke-width="3"/>
+        </g>
+
+        <text x="290" y="390" text-anchor="middle" font-size="17.5" font-weight="900" fill="#4aa34f">✓ Credit sums to 100% · 0.00% kept-neuron drift</text>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 7: 2-PART THEORY OF DISTILLATION (59.5 - 70.0s) ==================== -->
+    <g id="beat7" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#3b2314">Why It's Big: A 2-Part Theory of Distillation</text>
+      <text x="640" y="154" text-anchor="middle" font-size="22" font-weight="700" fill="#6e4b34">Shrinking + retraining isn't magic — it splits cleanly into Structure vs. Fitting.</text>
+
+      <!-- Two Clean, Low-Text Upper Cards -->
+      <g transform="translate(88, 184)">
+        <rect x="6" y="6" width="530" height="278" rx="26" fill="#3b2314"/>
+        <rect width="530" height="278" rx="26" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <path d="M 2 24 Q 2 2 24 2 L 506 2 Q 528 2 528 24 L 528 72 L 2 72 Z" fill="#f58a1f"/>
+        <rect width="530" height="278" rx="26" fill="none" stroke="#3b2314" stroke-width="4"/>
+        <line x1="2" y1="72" x2="528" y2="72" stroke="#3b2314" stroke-width="4"/>
+        <text x="265" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="#3b2314">PART 1 · STRUCTURE</text>
+
+        <text x="265" y="130" text-anchor="middle" font-size="24" font-weight="900" fill="#3b2314">Pure Wiring Geometry</text>
+        <text x="265" y="166" text-anchor="middle" font-size="19" font-weight="700" fill="#6e4b34">Zero images · Unbiased across skills</text>
+
+        <rect x="65" y="198" width="400" height="50" rx="25" fill="#4aa34f" stroke="#3b2314" stroke-width="3"/>
+        <text x="265" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#fffaf0">✓ Solved directly from weights!</text>
+      </g>
+
+      <g transform="translate(662, 184)">
+        <rect x="6" y="6" width="530" height="278" rx="26" fill="#3b2314"/>
+        <rect width="530" height="278" rx="26" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <path d="M 2 24 Q 2 2 24 2 L 506 2 Q 528 2 528 24 L 528 72 L 2 72 Z" fill="#8fd3f4"/>
+        <rect width="530" height="278" rx="26" fill="none" stroke="#3b2314" stroke-width="4"/>
+        <line x1="2" y1="72" x2="528" y2="72" stroke="#3b2314" stroke-width="4"/>
+        <text x="265" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="#3b2314">PART 2 · FITTING</text>
+
+        <text x="36" y="114" font-size="16" font-weight="900" fill="#2c7a30">Frequency Knobs (47–70%)</text>
+        <text x="494" y="114" text-anchor="end" font-size="16" font-weight="900" fill="#e4574f">Overfitting</text>
+        <rect x="36" y="128" width="458" height="28" rx="14" fill="url(#fit-spectrum)" stroke="#3b2314" stroke-width="3"/>
+        <g id="b7-knob" transform="translate(150, 142)">
+          <circle r="18" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+          <circle r="7" fill="#3b2314"/>
+        </g>
+
+        <text x="265" y="204" text-anchor="middle" font-size="21" font-weight="900" fill="#3b2314">Turns up common words &amp; skills</text>
+        <text x="265" y="238" text-anchor="middle" font-size="18" font-weight="700" fill="#6e4b34">Push past the sweet spot → memorizes</text>
+      </g>
+
+      <!-- Minimalist Bottom 200-Step Race -->
+      <g transform="translate(88, 488)">
+        <rect x="5" y="5" width="1104" height="118" rx="24" fill="#3b2314"/>
+        <rect width="1104" height="118" rx="24" fill="#fffaf0" stroke="#3b2314" stroke-width="3.5"/>
+        <text x="30" y="36" font-size="19" font-weight="900" fill="#3b2314">200-Step Fine-Tuning Race:</text>
+        <rect x="318" y="12" width="474" height="32" rx="16" fill="#dff4e0" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="555" y="33" text-anchor="middle" font-size="15" font-weight="900" fill="#2c7a30">Starting from our formula jumps +7 to +14 pts ahead!</text>
+
+        <text x="30" y="72" font-size="16.5" font-weight="900" fill="#c76008">From Formula</text>
+        <rect x="172" y="54" width="820" height="22" rx="11" fill="#f3e7d3"/>
+        <rect id="b7-r1" x="172" y="54" width="320" height="22" rx="11" fill="#f58a1f" stroke="#3b2314" stroke-width="2.5"/>
+        <text id="b7-t1" x="1008" y="72" font-family="var(--font-mono)" font-size="17" font-weight="900" fill="#c76008">79%</text>
+
+        <text x="30" y="102" font-size="16.5" font-weight="800" fill="#6e4b34">From Plain Cut</text>
+        <rect x="172" y="84" width="820" height="22" rx="11" fill="#f3e7d3"/>
+        <rect id="b7-r2" x="172" y="84" width="40" height="22" rx="11" fill="#b8a58d" stroke="#3b2314" stroke-width="2.5"/>
+        <text id="b7-t2" x="1008" y="102" font-family="var(--font-mono)" font-size="17" font-weight="800" fill="#6e4b34">72%</text>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 8: HONEST MILESTONE 1 SCOREBOARD (70.0 - 80.5s) ==================== -->
+    <g id="beat8" opacity="0" visibility="hidden">
+      <text x="640" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#3b2314">Milestone 1: Honest Scoreboard &amp; Exact Gap</text>
+      <text x="640" y="154" text-anchor="middle" font-size="22" font-weight="700" fill="#6e4b34">ResNet-18 (Parent → Children, 1,000 test photos, 0.00% kept-neuron drift)</text>
+
+      <!-- ONE SPACIOUS CENTERED SCOREBOARD CARD -->
+      <g transform="translate(110, 182)">
+        <rect x="6" y="6" width="1060" height="426" rx="28" fill="#3b2314"/>
+        <rect width="1060" height="426" rx="28" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+
+        <!-- Bar 1: Old Pure-Weight -->
+        <text x="40" y="54" font-size="18" font-weight="800" fill="#6e4b34">Old Pure-Weight Formula</text>
+        <rect x="40" y="64" width="840" height="32" rx="10" fill="#f3e7d3"/>
+        <rect id="b8-b1" x="40" y="64" width="0" height="32" rx="10" fill="#cbb9a0" stroke="#3b2314" stroke-width="2.5"/>
+        <text id="b8-v1" x="290" y="87" font-family="var(--font-mono)" font-size="18" font-weight="800" fill="#6e4b34" opacity="0">25%</text>
+
+        <!-- Bar 2: Our Pure-Weight Today -->
+        <text x="40" y="128" font-size="20" font-weight="900" fill="#c76008">Our Pure-Weight Formula Today (0 data · 0 training · 0% drift)</text>
+        <rect x="40" y="138" width="840" height="40" rx="12" fill="#f3e7d3"/>
+        <rect id="b8-b2" x="40" y="138" width="0" height="40" rx="12" fill="#f58a1f" stroke="#3b2314" stroke-width="3.5"/>
+        <text id="b8-v2" x="646" y="166" font-family="var(--font-mono)" font-size="21" font-weight="900" fill="#3b2314" opacity="0">59–65%</text>
+
+        <!-- Exact Gap Pill -->
+        <g id="b8-gap" opacity="0" transform="translate(744, 141)">
+          <rect width="286" height="34" rx="17" fill="#fde2e0" stroke="#e4574f" stroke-width="2.5"/>
+          <text x="143" y="23" text-anchor="middle" font-size="15" font-weight="900" fill="#b9322b">~15–19 pts left to close M1</text>
+        </g>
+
+        <!-- Bar 3: Zero-Training Linear Benchmark (with real photos) -->
+        <text x="40" y="212" font-size="20" font-weight="900" fill="#2c7a30">Zero-Training 3×3 Math (with real photos — linear benchmark)</text>
+        <rect x="40" y="222" width="840" height="40" rx="12" fill="#f3e7d3"/>
+        <rect id="b8-b3" x="40" y="222" width="0" height="40" rx="12" fill="#4aa34f" stroke="#3b2314" stroke-width="3.5"/>
+        <text id="b8-v3" x="794" y="250" font-family="var(--font-mono)" font-size="21" font-weight="900" fill="#2c7a30" opacity="0">77–80%</text>
+
+        <!-- Bar 4: 4,000-Step Write Retraining -->
+        <text x="40" y="294" font-size="18" font-weight="800" fill="#247ba0">Full 4,000-Step Write Retraining (Answer Key)</text>
+        <rect x="40" y="304" width="840" height="32" rx="10" fill="#f3e7d3"/>
+        <rect id="b8-b4" x="40" y="304" width="0" height="32" rx="10" fill="#8fd3f4" stroke="#3b2314" stroke-width="2.5"/>
+        <text id="b8-v4" x="844" y="327" font-family="var(--font-mono)" font-size="18" font-weight="800" fill="#247ba0" opacity="0">75–87%</text>
+
+        <!-- Clean 2 Fixes Strip at Bottom of Card -->
+        <g id="b8-fixes" opacity="0" transform="translate(40, 356)">
+          <rect width="480" height="48" rx="24" fill="#ffe0b5" stroke="#3b2314" stroke-width="3"/>
+          <text x="240" y="31" text-anchor="middle" font-size="17" font-weight="900" fill="#3b2314">Fix 1: Earlier-layer stats (+8 to +14 pts)</text>
+
+          <rect x="500" width="480" height="48" rx="24" fill="#e2f4fd" stroke="#3b2314" stroke-width="3"/>
+          <text x="740" y="31" text-anchor="middle" font-size="17" font-weight="900" fill="#247ba0">Fix 2: Pure-weight 3×3 neighbors (+5 to +9 pts)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== BEAT 9: M1 -> M2 (GRANDCHILDREN+) -> DEC 20 (80.5 - 90.0s) ==================== -->
+    <g id="beat9" opacity="0" visibility="hidden">
+      <text x="640" y="112" text-anchor="middle" font-size="44" font-weight="900" fill="#3b2314">Next: Milestone 1 → Milestone 2 → Dec 20</text>
+      <text x="640" y="152" text-anchor="middle" font-size="22" font-weight="700" fill="#6e4b34">Once Milestone 1 closes, the same rules cascade across generations into Qwen3.5-2B!</text>
+
+      <!-- 3 Crisp Spacious Milestone Cards -->
+      <g id="b9-c1" opacity="0" transform="translate(80, 182)">
+        <rect x="5" y="5" width="336" height="236" rx="24" fill="#3b2314"/>
+        <rect width="336" height="236" rx="24" fill="#ffe0b5" stroke="#3b2314" stroke-width="4"/>
+        <rect x="22" y="20" width="218" height="32" rx="16" fill="#f58a1f" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="131" y="41" text-anchor="middle" font-size="14" font-weight="900" fill="#3b2314">MILESTONE 1 · NOW</text>
+        <text x="22" y="88" font-size="24" font-weight="900" fill="#3b2314">Parent → Children</text>
+        <text x="22" y="124" font-size="17.5" font-weight="700" fill="#3b2314">Close the last ~15–19 pts</text>
+        <text x="22" y="152" font-size="17.5" font-weight="700" fill="#3b2314">with our 2 exact fixes.</text>
+        <text x="22" y="200" font-size="16" font-weight="900" fill="#2c7a30">+ Skill-dial pilot: 95.2% kept</text>
+      </g>
+
+      <g id="b9-c2" opacity="0" transform="translate(448, 182)">
+        <rect x="5" y="5" width="398" height="236" rx="24" fill="#3b2314"/>
+        <rect width="398" height="236" rx="24" fill="#dff4e0" stroke="#3b2314" stroke-width="4"/>
+        <rect x="22" y="20" width="196" height="32" rx="16" fill="#4aa34f" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="120" y="41" text-anchor="middle" font-size="14" font-weight="900" fill="#fffaf0">MILESTONE 2 · NEXT →</text>
+        <text x="22" y="88" font-size="23" font-weight="900" fill="#3b2314">Grandchildren &amp; Depth</text>
+
+        <!-- Animated 4-generation tree ripple -->
+        <g transform="translate(320, 74)">
+          <line x1="0" y1="14" x2="-24" y2="52" stroke="#3b2314" stroke-width="2.5"/>
+          <line x1="0" y1="14" x2="24" y2="52" stroke="#3b2314" stroke-width="2.5"/>
+          <line x1="-24" y1="52" x2="-38" y2="92" stroke="#3b2314" stroke-width="2.5"/>
+          <line x1="-24" y1="52" x2="-6" y2="92" stroke="#3b2314" stroke-width="2.5"/>
+          <line x1="24" y1="52" x2="36" y2="92" stroke="#3b2314" stroke-width="2.5"/>
+          <line x1="-38" y1="92" x2="-46" y2="128" stroke="#3b2314" stroke-width="2"/>
+          <line x1="-6" y1="92" x2="4" y2="128" stroke="#3b2314" stroke-width="2"/>
+          <line x1="36" y1="92" x2="44" y2="128" stroke="#3b2314" stroke-width="2"/>
+          <circle id="b9-g0" cx="0" cy="14" r="11" fill="#f58a1f" stroke="#3b2314" stroke-width="2.5"/>
+          <circle id="b9-g1a" cx="-24" cy="52" r="9.5" fill="#8fd3f4" stroke="#3b2314" stroke-width="2.5"/>
+          <circle id="b9-g1b" cx="24" cy="52" r="9.5" fill="#8fd3f4" stroke="#3b2314" stroke-width="2.5"/>
+          <circle id="b9-g2a" cx="-38" cy="92" r="8" fill="#4aa34f" stroke="#3b2314" stroke-width="2"/>
+          <circle id="b9-g2b" cx="-6" cy="92" r="8" fill="#4aa34f" stroke="#3b2314" stroke-width="2"/>
+          <circle id="b9-g2c" cx="36" cy="92" r="8" fill="#4aa34f" stroke="#3b2314" stroke-width="2"/>
+          <circle id="b9-g3a" cx="-46" cy="128" r="6.5" fill="#ffe0b5" stroke="#3b2314" stroke-width="2"/>
+          <circle id="b9-g3b" cx="4" cy="128" r="6.5" fill="#ffe0b5" stroke="#3b2314" stroke-width="2"/>
+          <circle id="b9-g3c" cx="44" cy="128" r="6.5" fill="#ffe0b5" stroke="#3b2314" stroke-width="2"/>
+        </g>
+
+        <text x="22" y="122" font-size="16.5" font-weight="800" fill="#3b2314">Grandchildren &amp; great-</text>
+        <text x="22" y="144" font-size="16.5" font-weight="800" fill="#3b2314">grandchildren cascades</text>
+        <text x="22" y="176" font-size="16" font-weight="900" fill="#2c7a30">CLIP ViT already +27.2%!</text>
+        <text x="22" y="206" font-size="16.5" font-weight="900" fill="#3b2314">→ Transfer to Qwen3.5-2B</text>
+      </g>
+
+      <g id="b9-c3" opacity="0" transform="translate(878, 182)">
+        <rect x="5" y="5" width="322" height="236" rx="24" fill="#3b2314"/>
+        <rect width="322" height="236" rx="24" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <rect x="22" y="20" width="176" height="32" rx="16" fill="#8fd3f4" stroke="#3b2314" stroke-width="2.5"/>
+        <text x="110" y="41" text-anchor="middle" font-size="14" font-weight="900" fill="#3b2314">DEMO DAY · DEC 20</text>
+        <text x="22" y="88" font-size="24" font-weight="900" fill="#3b2314">Live Elastic Cale</text>
+        <text x="22" y="124" font-size="17" font-weight="700" fill="#3b2314">One elastic Qwen3.5-2B</text>
+        <text x="22" y="152" font-size="17" font-weight="700" fill="#3b2314">on a new Mac &amp; old laptop.</text>
+        <text x="22" y="200" font-size="17" font-weight="900" fill="#c76008">Instant per-device size!</text>
+      </g>
+
+      <!-- Closing Carrot Brand Card -->
+      <g id="b9-outro" opacity="0" transform="translate(150, 448)">
+        <rect x="6" y="6" width="980" height="150" rx="28" fill="#3b2314"/>
+        <rect width="980" height="150" rx="28" fill="#fffaf0" stroke="#3b2314" stroke-width="4"/>
+        <g id="b9-carrot" transform="translate(30, 19)">
+          <circle cx="56" cy="56" r="54" fill="#8fd3f4" stroke="#3b2314" stroke-width="4"/>
+          <use href="#cale-carrot" transform="translate(11, 8) scale(0.175)"/>
+          <path id="b9-glint" d="M 48 44 L 51 51 L 58 54 L 51 57 L 48 64 L 45 57 L 38 54 L 45 51 Z" fill="#ffffff" opacity="0"/>
+        </g>
+        <text x="168" y="60" font-size="34" font-weight="900" fill="#3b2314">Cale · SideQuest Sundays Week 1</text>
+        <text x="168" y="94" font-size="18.5" font-weight="700" fill="#6e4b34">Inspired by "Neural Networks Are Already Clean" (Nick Cammarata / Goodfire)</text>
+        <text x="168" y="124" font-size="16" font-weight="700" fill="#8a6a50">Built with Claude Code &amp; Gemini / Antigravity</text>
+      </g>
+    </g>
+
+    <!-- ==================== PERSISTENT CHROME ==================== -->
+    <g id="top-chrome" opacity="0" visibility="hidden">
+      <g transform="translate(40, 20)">
+        <rect width="234" height="40" rx="20" fill="#fffaf0" stroke="#3b2314" stroke-width="3"/>
+        <use href="#cale-carrot" transform="translate(8, 3) scale(0.068)"/>
+        <text x="48" y="26" font-size="16" font-weight="900" fill="#3b2314">CALE · WEEK 1</text>
+      </g>
+      <g transform="translate(954, 20)">
+        <rect width="286" height="40" rx="20" fill="#3b2314"/>
+        <text id="chapter-label" x="143" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="14.5" font-weight="800" fill="#fff1d6">02 / 09 · ONE-SIDED GATES</text>
+      </g>
+    </g>
+
+    <!-- Calm Bottom Caption Banner -->
+    <g id="caption-bar" transform="translate(76, 636)">
+      <rect x="4" y="4" width="1128" height="52" rx="26" fill="#3b2314"/>
+      <rect width="1128" height="52" rx="26" fill="#fffaf0" stroke="#3b2314" stroke-width="3.5"/>
+      <text id="caption-text" x="564" y="33" text-anchor="middle" font-size="21" font-weight="800" fill="#3b2314"></text>
+    </g>
+
+    <!-- Bottom Progress Bar -->
+    <rect x="0" y="712" width="1280" height="8" fill="#e6cfa9"/>
+    <rect id="progress-fill" x="0" y="712" width="0" height="8" fill="#f58a1f"/>
+  </svg>
+</div>
+
+<div id="controls">
+  <button id="play-btn">Pause</button>
+  <input id="scrub" type="range" min="0" max="90" step="0.0333" value="0" />
+  <span id="time-label">00.0 / 90.0s</span>
+</div>
+
+<script>
+const DURATION = 90.0;
+const ns = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const norm = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = x => {
+  const c = clamp(x);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+const easeBack = x => {
+  const c = clamp(x), c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+};
+const lerp = (a, b, x) => a + (b - a) * x;
+
+function beatAlpha(t, start, end, fade = 0.45) {
+  if (t < start - 0.05 || t > end + 0.05) return 0;
+  const fin = start === 0 ? 1 : easeInOut(norm(t, start, start + fade));
+  const fout = end >= DURATION ? 1 : 1 - easeInOut(norm(t, end - fade, end));
+  return clamp(Math.min(fin, fout));
+}
+
+function setVis(id, val) {
+  const el = $(id);
+  el.setAttribute('opacity', val.toFixed(4));
+  el.setAttribute('visibility', val <= 0.001 ? 'hidden' : 'visible');
+}
+
+// ===== BUILD BEAT 1 COARSENING TREE =====
+const b1Nodes = [
+  { id: 0, x: 0, y: -74, r: 22, color: '#f58a1f', parent: null, minFrac: 0.0 },
+  { id: 1, x: -94, y: 0, r: 17, color: '#f58a1f', parent: 0, minFrac: 0.0 },
+  { id: 2, x: 94, y: 0, r: 17, color: '#f58a1f', parent: 0, minFrac: 0.0 },
+  { id: 3, x: -168, y: 74, r: 13, color: '#4aa34f', parent: 1, minFrac: 0.50 },
+  { id: 4, x: -94, y: 84, r: 13, color: '#8fd3f4', parent: 1, minFrac: 0.64 },
+  { id: 5, x: -22, y: 74, r: 13, color: '#ffe0b5', parent: 1, minFrac: 0.78 },
+  { id: 6, x: 22, y: 74, r: 13, color: '#ffe0b5', parent: 2, minFrac: 0.78 },
+  { id: 7, x: 94, y: 84, r: 13, color: '#4aa34f', parent: 2, minFrac: 0.64 },
+  { id: 8, x: 168, y: 74, r: 13, color: '#8fd3f4', parent: 2, minFrac: 0.50 },
+];
+const b1EdgeEls = [], b1NodeEls = [], b1Pkts = [];
+b1Nodes.forEach(n => {
+  if (n.parent !== null) {
+    const ln = document.createElementNS(ns, 'line');
+    ln.setAttribute('stroke', '#3b2314'); ln.setAttribute('stroke-width', '4'); ln.setAttribute('stroke-linecap', 'round');
+    $('b1-edges').appendChild(ln);
+    b1EdgeEls.push({ el: ln, node: n, par: b1Nodes[n.parent] });
+  }
+});
+for (let i = 0; i < 3; i++) {
+  const p = document.createElementNS(ns, 'circle');
+  p.setAttribute('r', '5.5'); p.setAttribute('fill', '#ffcb3d'); p.setAttribute('stroke', '#3b2314'); p.setAttribute('stroke-width', '2');
+  $('b1-packets').appendChild(p);
+  b1Pkts.push(p);
+}
+b1Nodes.forEach(n => {
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('fill', n.color); c.setAttribute('stroke', '#3b2314'); c.setAttribute('stroke-width', '3.5');
+  $('b1-nodes').appendChild(c);
+  b1NodeEls.push({ el: c, node: n });
+});
+
+// ===== BUILD BEAT 6 CUT-LINE TREE =====
+const b6Nodes = [
+  { id: 0, x: 247, y: 92, r: 22, color: '#f58a1f', lbl: 'GP', parent: null, cutY: 108 },
+  { id: 1, x: 140, y: 188, r: 19, color: '#f58a1f', lbl: 'P1', parent: 0, cutY: 202 },
+  { id: 2, x: 354, y: 188, r: 19, color: '#f58a1f', lbl: 'P2', parent: 0, cutY: 202 },
+  { id: 3, x: 64, y: 306, r: 16, color: '#4aa34f', lbl: 'T', parent: 1, cutY: 318 },
+  { id: 4, x: 140, y: 306, r: 16, color: '#ffe0b5', lbl: 'C', parent: 1, cutY: 330 },
+  { id: 5, x: 216, y: 306, r: 16, color: '#8fd3f4', lbl: 'R', parent: 1, cutY: 288 },
+  { id: 6, x: 280, y: 306, r: 16, color: '#4aa34f', lbl: 'T', parent: 2, cutY: 274 },
+  { id: 7, x: 354, y: 306, r: 16, color: '#ffe0b5', lbl: 'C', parent: 2, cutY: 334 },
+  { id: 8, x: 430, y: 306, r: 16, color: '#8fd3f4', lbl: 'R', parent: 2, cutY: 260 },
+];
+const b6EdgeEls = [], b6NodeEls = [];
+b6Nodes.forEach(n => {
+  if (n.parent !== null) {
+    const p = b6Nodes[n.parent];
+    const ln = document.createElementNS(ns, 'line');
+    ln.setAttribute('x1', p.x); ln.setAttribute('y1', p.y); ln.setAttribute('x2', n.x); ln.setAttribute('y2', n.y);
+    ln.setAttribute('stroke', '#3b2314'); ln.setAttribute('stroke-width', '4'); ln.setAttribute('stroke-linecap', 'round');
+    $('b6-edges').appendChild(ln);
+    b6EdgeEls.push({ el: ln, node: n });
+  }
+});
+b6Nodes.forEach(n => {
+  const g = document.createElementNS(ns, 'g');
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', n.r);
+  c.setAttribute('fill', n.color); c.setAttribute('stroke', '#3b2314'); c.setAttribute('stroke-width', '3.5');
+  const tx = document.createElementNS(ns, 'text');
+  tx.setAttribute('x', n.x); tx.setAttribute('y', n.y + 5); tx.setAttribute('text-anchor', 'middle');
+  tx.setAttribute('font-size', '13'); tx.setAttribute('font-weight', '900'); tx.setAttribute('fill', '#3b2314');
+  tx.textContent = n.lbl;
+  g.appendChild(c); g.appendChild(tx);
+  $('b6-nodes').appendChild(g);
+  b6NodeEls.push({ g, c, node: n });
+});
+
+function renderAt(t) {
+  t = clamp(t, 0, DURATION);
+  $('progress-fill').setAttribute('width', (1280 * (t / DURATION)).toFixed(1));
+
+  // 9 spacious beats
+  const a1 = beatAlpha(t, 0.0, 7.5);
+  const a2 = beatAlpha(t, 7.2, 16.5);
+  const a3 = beatAlpha(t, 16.2, 25.0);
+  const a4 = beatAlpha(t, 24.7, 34.0);
+  const a5 = beatAlpha(t, 33.7, 49.0);
+  const a6 = beatAlpha(t, 48.7, 59.5);
+  const a7 = beatAlpha(t, 59.2, 70.0);
+  const a8 = beatAlpha(t, 69.7, 80.5);
+  const a9 = beatAlpha(t, 80.2, 90.0);
+
+  setVis('beat1', a1); setVis('beat2', a2); setVis('beat3', a3);
+  setVis('beat4', a4); setVis('beat5', a5); setVis('beat6', a6);
+  setVis('beat7', a7); setVis('beat8', a8); setVis('beat9', a9);
+  setVis('top-chrome', easeInOut(norm(t, 7.2, 7.8)));
+
+  let chap = '', cap = '';
+  if (t < 7.3) {
+    cap = 'Dec 20 Goal: One elastic AI download that shrinks to fit any laptop on the fly.';
+  } else if (t < 16.3) {
+    chap = '02 / 09 · ONE-SIDED GATES';
+    cap = t < 12.0
+      ? 'When a Taxi arrives, the Taxi gate swings OPEN and sends its Write message forward.'
+      : 'When an Ambulance arrives, the Taxi gate snaps SHUT and outputs 0.';
+  } else if (t < 24.8) {
+    chap = '03 / 09 · THE NEURON TREE';
+    cap = t < 20.0
+      ? 'General parent neurons branch into specialized children — twins and rivals.'
+      : 'To shrink the AI, we snip Taxi out. How do the surviving neurons cover its job?';
+  } else if (t < 33.8) {
+    chap = '04 / 09 · CASE 1: TWIN';
+    cap = 'Best case: City Cab fires at Taxi times — so it adds Taxi’s Write while Car stays untouched!';
+  } else if (t < 48.8) {
+    chap = '05 / 09 · CASE 2: RIVAL';
+    if (t < 37.5) cap = 'What if NO twin survived? Car encodes a broader message: Car + Taxi.';
+    else if (t < 42.5) cap = 'Test 1 (Taxi): Ambulance stays OFF (0) — so Car + Taxi passes right through!';
+    else if (t < 45.8) cap = 'Test 2 (Ambulance): Ambulance switches ON — "wait, if I fired, Taxi didn’t!"';
+    else cap = 'Ambulance subtracts −Taxi right back out (POOF!) → leaving a clean Car signal!';
+  } else if (t < 59.3) {
+    chap = '06 / 09 · UNIFIED GRADIENT';
+    cap = 'Real cuts are a mix of all 3 roles — one linear-algebra solve blends them smoothly!';
+  } else if (t < 69.8) {
+    chap = '07 / 09 · 2-PART DISTILLATION';
+    cap = 'Distillation = Part 1 Structure (our weight math) + Part 2 Fitting (volume knobs → overfit).';
+  } else if (t < 80.3) {
+    chap = '08 / 09 · MILESTONE 1 AUDIT';
+    cap = 'Real-photo 3×3 math hits 77–80% with zero training — ~15–19 pts left to match it from weights alone!';
+  } else {
+    chap = '09 / 09 · M1 → M2 → DEC 20';
+    cap = 'Next: Milestone 2 cascades across grandchildren & great-grandchildren into Qwen3.5-2B!';
+  }
+  $('chapter-label').textContent = chap;
+  $('caption-text').textContent = cap;
+
+  // ---------- BEAT 1 ----------
+  if (a1 > 0.001) {
+    let frac = 1.0;
+    if (t < 1.3) frac = 1.0;
+    else if (t < 4.5) frac = lerp(1.0, 0.36, easeInOut(norm(t, 1.3, 4.5)));
+    else if (t < 6.4) frac = lerp(0.36, 0.72, easeInOut(norm(t, 4.5, 6.4)));
+    else frac = 0.72;
+
+    const sw = 462 * frac;
+    $('b1-slider-fill').setAttribute('width', sw.toFixed(1));
+    $('b1-slider-knob').setAttribute('transform', `translate(${(44 + sw).toFixed(1)}, 419)`);
+    $('b1-pct').textContent = `${Math.round(frac * 100)}% SIZE`;
+    $('b1-mode').textContent = frac < 0.54 ? 'Coarse Parents' : (frac < 0.85 ? 'Balanced Tree' : 'Fine Specialists');
+
+    const pos = {};
+    b1Nodes.forEach(n => {
+      if (n.parent === null || n.minFrac === 0) pos[n.id] = { x: n.x, y: n.y, vis: 1 };
+      else {
+        const ext = easeInOut(clamp((frac - (n.minFrac - 0.16)) / 0.22));
+        const p = b1Nodes[n.parent];
+        pos[n.id] = { x: lerp(p.x, n.x, ext), y: lerp(p.y, n.y, ext), vis: ext };
+      }
+    });
+    b1EdgeEls.forEach(e => {
+      const p1 = pos[e.par.id], p2 = pos[e.node.id];
+      e.el.setAttribute('x1', p1.x.toFixed(1)); e.el.setAttribute('y1', p1.y.toFixed(1));
+      e.el.setAttribute('x2', p2.x.toFixed(1)); e.el.setAttribute('y2', p2.y.toFixed(1));
+      e.el.setAttribute('opacity', p2.vis.toFixed(3));
+    });
+    const swell = 1 + (1 - frac) * 0.28;
+    b1NodeEls.forEach(item => {
+      const p = pos[item.node.id];
+      const rad = item.node.minFrac === 0 && item.node.parent !== null ? item.node.r * swell : item.node.r * (0.45 + 0.55 * p.vis);
+      item.el.setAttribute('cx', p.x.toFixed(1)); item.el.setAttribute('cy', p.y.toFixed(1));
+      item.el.setAttribute('r', rad.toFixed(2)); item.el.setAttribute('opacity', p.vis.toFixed(3));
+    });
+    b1Pkts.forEach((pkt, i) => {
+      const u = (t * 0.85 + i * 0.33) % 1;
+      const tgt = i % 2 === 0 ? b1Nodes[1] : b1Nodes[2];
+      pkt.setAttribute('cx', lerp(0, tgt.x, u).toFixed(1));
+      pkt.setAttribute('cy', lerp(-74, tgt.y, u).toFixed(1));
+    });
+
+    $('b1-mascot').setAttribute('transform', `translate(84, ${(466 + Math.sin(t * 3.8) * 4.5).toFixed(1)})`);
+    $('b1-glint').setAttribute('opacity', Math.sin(clamp(norm(t, 2.2, 3.0)) * Math.PI).toFixed(3));
+  }
+
+  // ---------- BEAT 2 ----------
+  if (a2 > 0.001) {
+    const isAmb = t >= 12.0;
+    const sw = easeInOut(norm(t, 11.7, 12.3));
+    const txDrive = easeOut(norm(t, 7.6, 9.2));
+    const ambDrive = easeOut(norm(t, 11.9, 13.4));
+    $('b2-taxi').setAttribute('opacity', (1 - sw).toFixed(3));
+    $('b2-taxi').setAttribute('transform', `translate(${lerp(240, 490, txDrive).toFixed(1)}, 82) scale(1.05)`);
+    $('b2-amb').setAttribute('opacity', sw.toFixed(3));
+    $('b2-amb').setAttribute('transform', `translate(${lerp(240, 490, ambDrive).toFixed(1)}, 82) scale(1.05)`);
+    $('b2-in-lbl').textContent = isAmb ? 'Ambulance' : 'Yellow Taxi!';
+    $('b2-in-pill').setAttribute('fill', isAmb ? '#e2f4fd' : '#ffe0b5');
+
+    const doorAng = lerp(-66, 0, sw);
+    $('b2-door').setAttribute('transform', `translate(433, 240) rotate(${doorAng.toFixed(1)})`);
+    $('b2-door').querySelector('rect').setAttribute('fill', isAmb ? '#e4574f' : '#4aa34f');
+    $('b2-badge').querySelectorAll('rect')[1].setAttribute('fill', isAmb ? '#e4574f' : '#4aa34f');
+    $('b2-badge-txt').textContent = isAmb ? 'SHUT (0)' : 'OPEN ✓';
+
+    const wBounce = isAmb ? 0 : Math.sin(t * 5) * 4;
+    $('b2-write').setAttribute('opacity', (1 - sw).toFixed(3));
+    $('b2-write').setAttribute('transform', `translate(${(560 + wBounce).toFixed(1)}, 220)`);
+    $('b2-zero').setAttribute('opacity', sw.toFixed(3));
+  }
+
+  // ---------- BEAT 3 ----------
+  if (a3 > 0.001) {
+    const ep = easeOut(norm(t, 16.6, 18.0));
+    ['b3-el', 'b3-em', 'b3-er'].forEach(id => {
+      $(id).setAttribute('stroke-dasharray', '420');
+      $(id).setAttribute('stroke-dashoffset', (420 * (1 - ep)).toFixed(1));
+    });
+    const scIn = easeOut(norm(t, 19.1, 19.85));
+    const scOut = 1 - easeInOut(norm(t, 20.6, 21.2));
+    $('b3-scissors').setAttribute('opacity', (scIn * scOut).toFixed(3));
+    $('b3-scissors').setAttribute('transform', `translate(${lerp(520, 608, scIn).toFixed(1)}, 356)`);
+    const jaw = lerp(26, 2, easeInOut(norm(t, 19.85, 20.15)));
+    $('b3-bt').setAttribute('transform', `rotate(${(-jaw).toFixed(1)})`);
+    $('b3-bb').setAttribute('transform', `rotate(${jaw.toFixed(1)})`);
+    $('b3-sparks').setAttribute('opacity', Math.sin(clamp(norm(t, 20.0, 20.65)) * Math.PI).toFixed(3));
+
+    const dead = easeInOut(norm(t, 20.1, 20.8));
+    $('b3-taxi-alive').setAttribute('opacity', (1 - dead).toFixed(3));
+    $('b3-taxi-dead').setAttribute('opacity', dead.toFixed(3));
+    $('b3-em').setAttribute('opacity', (1 - 0.76 * dead).toFixed(3));
+    $('b3-cut-q').setAttribute('opacity', easeOut(norm(t, 20.6, 21.3)).toFixed(3));
+
+    const tags = easeOut(norm(t, 21.4, 22.2));
+    $('b3-tag-l').setAttribute('opacity', tags.toFixed(3));
+    $('b3-tag-r').setAttribute('opacity', tags.toFixed(3));
+  }
+
+  // ---------- BEAT 4 (CASE 1: TWIN — PERSISTENT EQUATION TILES) ----------
+  if (a4 > 0.001) {
+    const dr = easeOut(norm(t, 25.2, 27.6));
+    $('b4-taxi').setAttribute('transform', `translate(${lerp(240, 720, dr).toFixed(1)}, 254) scale(0.95)`);
+
+    // 1. [Car] tile launches from Parent (338, 435) -> Slot 1 (356, 542) and STAYS!
+    const pCar = easeInOut(norm(t, 26.8, 27.8));
+    $('b4-tile-car').setAttribute('opacity', clamp(norm(t, 26.75, 27.0)).toFixed(3));
+    $('b4-tile-car').setAttribute('transform', `translate(${lerp(338, 356, pCar).toFixed(1)}, ${lerp(435, 542, pCar).toFixed(1)})`);
+
+    // 2. [+ City Cab] launches from Twin (760, 435) -> Slot 2 (533, 542) and STAYS!
+    const pCab = easeInOut(norm(t, 27.9, 29.0));
+    $('b4-tile-cab').setAttribute('opacity', clamp(norm(t, 27.85, 28.1)).toFixed(3));
+    $('b4-tile-cab').setAttribute('transform', `translate(${lerp(760, 533, pCab).toFixed(1)}, ${lerp(435, 542, pCab).toFixed(1)})`);
+
+    // 3. [+ Taxi] launches from Twin (920, 435) -> Slot 3 (733, 542) and STAYS!
+    const pTax = easeInOut(norm(t, 28.8, 30.0));
+    $('b4-tile-taxi').setAttribute('opacity', clamp(norm(t, 28.75, 29.0)).toFixed(3));
+    $('b4-tile-taxi').setAttribute('transform', `translate(${lerp(920, 733, pTax).toFixed(1)}, ${lerp(435, 542, pTax).toFixed(1)})`);
+
+    // Checkmark pops once all 3 tiles are locked in
+    $('b4-check').setAttribute('opacity', easeOut(norm(t, 30.0, 30.7)).toFixed(3));
+  }
+
+  // ---------- BEAT 5 (CASE 2: RIVAL — PERSISTENT TILES + IN-PLACE CANCELLATION) ----------
+  if (a5 > 0.001) {
+    if (t < 37.3) {
+      // Phase A: Setup — Parent shows [Car] [+ Taxi] ready; tray empty & waiting
+      $('b5-step-bg').setAttribute('fill', '#ffe0b5');
+      $('b5-step-lbl').textContent = 'SETUP: Car Broadcasts Both';
+      $('b5-ppill').setAttribute('fill', '#e6cfa9');
+      $('b5-ppill-txt').setAttribute('fill', '#3b2314'); $('b5-ppill-txt').textContent = 'READY';
+      $('b5-taxi').setAttribute('opacity', '0');
+      $('b5-amb').setAttribute('opacity', '0');
+      $('b5-rcard').setAttribute('fill', '#f2ece1');
+      $('b5-rpill').setAttribute('fill', '#cbb9a0');
+      $('b5-rpill-txt').setAttribute('fill', '#3b2314'); $('b5-rpill-txt').textContent = 'WAITING...';
+      $('b5-rh').setAttribute('fill', '#8a7660'); $('b5-rh').textContent = 'Stays quiet until triggered';
+      $('b5-rp').setAttribute('opacity', '1'); $('b5-rp').textContent = 'Only fires when an Ambulance arrives.';
+      $('b5-rtiles').setAttribute('opacity', '0');
+      $('b5-aha').setAttribute('opacity', '0');
+      $('b5-t-car').setAttribute('opacity', '0');
+      $('b5-t-ptaxi').setAttribute('opacity', '0');
+      $('b5-t-amb').setAttribute('opacity', '0');
+      $('b5-t-mtaxi').setAttribute('opacity', '0');
+      $('b5-poof').setAttribute('opacity', '0');
+      $('b5-badge').setAttribute('opacity', '0');
+    } else if (t < 42.4) {
+      // Phase B: Test 1 — Yellow Taxi rolls in -> [Car] and [+ Taxi] fly from Parent into Tray and STAY!
+      $('b5-step-bg').setAttribute('fill', '#ffe0b5');
+      $('b5-step-lbl').textContent = 'TEST 1: Input = Yellow Taxi';
+      $('b5-ppill').setAttribute('fill', '#4aa34f');
+      $('b5-ppill-txt').setAttribute('fill', '#fffaf0'); $('b5-ppill-txt').textContent = 'GATE ON';
+      const dr1 = easeOut(norm(t, 37.4, 39.2));
+      $('b5-taxi').setAttribute('opacity', '1');
+      $('b5-taxi').setAttribute('transform', `translate(${lerp(500, 830, dr1).toFixed(1)}, 246) scale(0.92)`);
+      $('b5-amb').setAttribute('opacity', '0');
+
+      $('b5-rcard').setAttribute('fill', '#f2ece1');
+      $('b5-rpill').setAttribute('fill', '#cbb9a0');
+      $('b5-rpill-txt').setAttribute('fill', '#3b2314'); $('b5-rpill-txt').textContent = 'GATE OFF (0)';
+      $('b5-rh').setAttribute('fill', '#8a7660'); $('b5-rh').textContent = 'Quiet (outputs 0)';
+      $('b5-rp').setAttribute('opacity', '1'); $('b5-rp').textContent = 'On a Taxi, Ambulance adds nothing!';
+      $('b5-rtiles').setAttribute('opacity', '0');
+      $('b5-aha').setAttribute('opacity', '0');
+
+      // [Car] & [+ Taxi] fly from Parent's preview tiles -> Output Tray Slots 1 & 2 and STAY!
+      const fCar = easeInOut(norm(t, 38.2, 39.2));
+      const fTax = easeInOut(norm(t, 38.6, 39.6));
+      $('b5-t-car').setAttribute('opacity', clamp(norm(t, 38.15, 38.35)).toFixed(3));
+      $('b5-t-car').setAttribute('transform', `translate(${lerp(220, 347, fCar).toFixed(1)}, ${lerp(416, 539, fCar).toFixed(1)})`);
+      $('b5-t-ptaxi').setAttribute('opacity', clamp(norm(t, 38.55, 38.75)).toFixed(3));
+      $('b5-t-ptaxi').setAttribute('transform', `translate(${lerp(352, 492, fTax).toFixed(1)}, ${lerp(416, 539, fTax).toFixed(1)})`);
+
+      $('b5-t-amb').setAttribute('opacity', '0');
+      $('b5-t-mtaxi').setAttribute('opacity', '0');
+      $('b5-poof').setAttribute('opacity', '0');
+      $('b5-badge').setAttribute('opacity', easeOut(norm(t, 39.7, 40.3)).toFixed(3));
+      $('b5-badge-txt').textContent = '✓ Taxi covered!';
+    } else {
+      // Phase C: Test 2 — Ambulance rolls in!
+      // 42.4-44.2: [Car] & [+ Taxi] land in Slots 1 & 2 and STAY visibly in the tray.
+      // 44.2-45.8: Ambulance turns ON -> [+ Ambulance] lands in Slot 3; [− Taxi] arcs directly ONTO [+ Taxi] in Slot 2!
+      // 45.8: POOF! Right inside Slot 2 — both [+ Taxi] & [− Taxi] vanish!
+      // 46.4-47.2: [+ Ambulance] slides smoothly left into Slot 2 right next to [Car]!
+      $('b5-step-bg').setAttribute('fill', '#8fd3f4');
+      $('b5-step-lbl').textContent = 'TEST 2: Input = Ambulance!';
+      $('b5-ppill').setAttribute('fill', '#4aa34f');
+      $('b5-ppill-txt').setAttribute('fill', '#fffaf0'); $('b5-ppill-txt').textContent = 'GATE ON';
+
+      const dr2 = easeOut(norm(t, 42.5, 44.0));
+      $('b5-taxi').setAttribute('opacity', '0');
+      $('b5-amb').setAttribute('opacity', '1');
+      $('b5-amb').setAttribute('transform', `translate(${lerp(500, 830, dr2).toFixed(1)}, 246) scale(0.92)`);
+      $('b5-beacon').setAttribute('opacity', (0.35 + 0.65 * Math.abs(Math.sin(t * 14))).toFixed(2));
+
+      // Rival lights up at t = 43.7s
+      const rActive = t >= 43.7;
+      $('b5-rcard').setAttribute('fill', rActive ? '#e2f4fd' : '#f2ece1');
+      $('b5-rpill').setAttribute('fill', rActive ? '#247ba0' : '#cbb9a0');
+      $('b5-rpill-txt').setAttribute('fill', rActive ? '#fffaf0' : '#3b2314');
+      $('b5-rpill-txt').textContent = rActive ? 'GATE ON!' : 'GATE OFF (0)';
+      $('b5-rh').setAttribute('fill', rActive ? '#247ba0' : '#8a7660');
+      $('b5-rh').textContent = rActive ? '"If I fired, Taxi didn’t!"' : 'Quiet (outputs 0)';
+      $('b5-rp').setAttribute('opacity', rActive ? '0' : '1');
+      $('b5-rtiles').setAttribute('opacity', easeOut(norm(t, 43.7, 44.1)).toFixed(3));
+      $('b5-aha').setAttribute('opacity', easeOut(norm(t, 43.7, 44.1)).toFixed(3));
+
+      // 1. Parent drops [Car] & [+ Taxi] into Output Tray (42.8 -> 43.8)
+      const fCar2 = easeInOut(norm(t, 42.8, 43.6));
+      const fTax2 = easeInOut(norm(t, 43.0, 43.8));
+      $('b5-t-car').setAttribute('opacity', clamp(norm(t, 42.75, 42.95)).toFixed(3));
+      $('b5-t-car').setAttribute('transform', `translate(${lerp(220, 347, fCar2).toFixed(1)}, ${lerp(416, 539, fCar2).toFixed(1)})`);
+
+      const cancelled = t >= 45.8;
+      if (!cancelled) {
+        $('b5-t-ptaxi').setAttribute('opacity', clamp(norm(t, 42.95, 43.15)).toFixed(3));
+        $('b5-t-ptaxi').setAttribute('transform', `translate(${lerp(352, 492, fTax2).toFixed(1)}, ${lerp(416, 539, fTax2).toFixed(1)})`);
+      } else {
+        $('b5-t-ptaxi').setAttribute('opacity', '0');
+      }
+
+      // 2. Rival drops [+ Ambulance] into Slot 3 (x=680), then after POOF slides smoothly left to x=526!
+      const fAmb = easeInOut(norm(t, 44.1, 45.0));
+      const slideLeft = easeInOut(norm(t, 46.3, 47.1));
+      const ambX = t < 46.3 ? lerp(757, 680, fAmb) : lerp(680, 526, slideLeft);
+      const ambY = lerp(419, 539, fAmb);
+      $('b5-t-amb').setAttribute('opacity', clamp(norm(t, 44.05, 44.25)).toFixed(3));
+      $('b5-t-amb').setAttribute('transform', `translate(${ambX.toFixed(1)}, ${ambY.toFixed(1)})`);
+
+      // 3. Rival arcs [− Taxi] directly ONTO [+ Taxi] sitting in Slot 2 (492, 539)!
+      const fSub = easeInOut(norm(t, 44.5, 45.8));
+      if (!cancelled && t >= 44.45) {
+        const sx = lerp(930, 492, fSub);
+        const arc = Math.sin(fSub * Math.PI) * 18; // gentle swoop through open white gap into Slot 2!
+        const sy = lerp(419, 539, fSub) + arc;
+        $('b5-t-mtaxi').setAttribute('opacity', clamp(norm(t, 44.45, 44.65)).toFixed(3));
+        $('b5-t-mtaxi').setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      } else {
+        $('b5-t-mtaxi').setAttribute('opacity', '0');
+      }
+
+      // 4. In-place POOF right over Slot 2 (492, 539) at t = 45.8s!
+      if (cancelled) {
+        const pf = norm(t, 45.8, 46.8);
+        const pfScale = pf < 0.4 ? easeBack(pf / 0.4) * 0.92 : lerp(0.92, 0.15, (pf - 0.4) / 0.6);
+        const pfOp = pf < 0.72 ? 1 : 1 - (pf - 0.72) / 0.28;
+        $('b5-poof').setAttribute('opacity', clamp(pfOp).toFixed(3));
+        $('b5-poof').setAttribute('transform', `translate(492, 539) scale(${Math.max(0.05, pfScale).toFixed(2)})`);
+      } else {
+        $('b5-poof').setAttribute('opacity', '0');
+      }
+
+      // 5. Clean victory badge pops after [+ Ambulance] slides smoothly into place!
+      $('b5-badge').setAttribute('opacity', easeOut(norm(t, 46.9, 47.4)).toFixed(3));
+      $('b5-badge-txt').textContent = '✓ Clean! No collision!';
+    }
+  }
+
+  // ---------- BEAT 6 (UNIFIED GRADIENT) ----------
+  if (a6 > 0.001) {
+    const cutFrac = lerp(0.10, 0.95, easeInOut(norm(t, 49.8, 58.0)));
+    const cutY = lerp(346, 150, cutFrac);
+    $('b6-line').setAttribute('transform', `translate(0, ${cutY.toFixed(1)})`);
+    $('b6-pct').textContent = `${Math.round(cutFrac * 100)}% CUT`;
+
+    b6NodeEls.forEach(item => {
+      const cut = cutY < item.node.cutY;
+      item.g.setAttribute('opacity', cut ? '0.24' : '1');
+      item.c.setAttribute('stroke-dasharray', cut ? '6 5' : 'none');
+    });
+    b6EdgeEls.forEach(e => e.el.setAttribute('opacity', cutY < e.node.cutY ? '0.2' : '0.9'));
+
+    const twinShare = clamp(Math.pow(1 - cutFrac, 1.45) * 0.85, 0.04, 0.85);
+    const rivalShare = clamp(Math.sin(cutFrac * Math.PI) * 0.36 + 0.06, 0.06, 0.40);
+    const rawPar = Math.max(0.08, 1 - twinShare - rivalShare);
+    const tot = twinShare + rivalShare + rawPar;
+    const s1 = Math.round(100 * twinShare / tot);
+    const s2 = Math.round(100 * rivalShare / tot);
+    const s3 = 100 - s1 - s2;
+
+    $('b6-v1').textContent = `${s1}%`; $('b6-v2').textContent = `${s2}%`; $('b6-v3').textContent = `${s3}%`;
+    $('b6-m1').setAttribute('width', (516 * s1 / 100).toFixed(1));
+    $('b6-m2').setAttribute('width', (516 * s2 / 100).toFixed(1));
+    $('b6-m3').setAttribute('width', (516 * s3 / 100).toFixed(1));
+  }
+
+  // ---------- BEAT 7 (2-PART DISTILLATION) ----------
+  if (a7 > 0.001) {
+    let sp = 0.25;
+    if (t < 63.2) sp = lerp(0.14, 0.88, easeInOut(norm(t, 60.2, 63.2)));
+    else if (t < 65.5) sp = lerp(0.88, 0.28, easeInOut(norm(t, 63.2, 65.5)));
+    else sp = 0.28;
+    $('b7-knob').setAttribute('transform', `translate(${(36 + 458 * sp).toFixed(1)}, 142)`);
+
+    const rp = easeOut(norm(t, 62.5, 67.8));
+    const r1 = lerp(55.0, 79.1, rp), r2 = lerp(2.0, 72.2, rp);
+    $('b7-r1').setAttribute('width', (820 * r1 / 90).toFixed(1));
+    $('b7-r2').setAttribute('width', (820 * r2 / 90).toFixed(1));
+    $('b7-t1').textContent = `${r1.toFixed(0)}%`;
+    $('b7-t2').textContent = `${Math.max(0, r2 - 2).toFixed(0)}%`;
+  }
+
+  // ---------- BEAT 8 (MILESTONE 1 SCOREBOARD) ----------
+  if (a8 > 0.001) {
+    const px = v => (v / 90) * 840;
+    const p1 = easeOut(norm(t, 70.5, 71.5));
+    const p2 = easeOut(norm(t, 71.4, 72.7));
+    const p3 = easeOut(norm(t, 73.0, 74.4));
+    const p4 = easeOut(norm(t, 74.4, 75.6));
+
+    $('b8-b1').setAttribute('width', (px(24.9) * p1).toFixed(1)); $('b8-v1').setAttribute('opacity', p1 > 0.5 ? '1' : '0');
+    $('b8-b2').setAttribute('width', (px(63.0) * p2).toFixed(1)); $('b8-v2').setAttribute('opacity', p2 > 0.5 ? '1' : '0');
+    $('b8-gap').setAttribute('opacity', easeOut(norm(t, 72.8, 73.5)).toFixed(3));
+    $('b8-b3').setAttribute('width', (px(79.0) * p3).toFixed(1)); $('b8-v3').setAttribute('opacity', p3 > 0.5 ? '1' : '0');
+    $('b8-b4').setAttribute('width', (px(84.0) * p4).toFixed(1)); $('b8-v4').setAttribute('opacity', p4 > 0.5 ? '1' : '0');
+    $('b8-fixes').setAttribute('opacity', easeOut(norm(t, 75.8, 76.7)).toFixed(3));
+  }
+
+  // ---------- BEAT 9 (M1 -> M2 -> DEC 20) ----------
+  if (a9 > 0.001) {
+    const c1 = easeOut(norm(t, 80.6, 81.4));
+    const c2 = easeOut(norm(t, 81.4, 82.2));
+    const c3 = easeOut(norm(t, 82.2, 83.0));
+    const out = easeOut(norm(t, 83.0, 83.9));
+
+    $('b9-c1').setAttribute('opacity', c1.toFixed(3)); $('b9-c1').setAttribute('transform', `translate(80, ${(182 + (1 - c1) * 18).toFixed(1)})`);
+    $('b9-c2').setAttribute('opacity', c2.toFixed(3)); $('b9-c2').setAttribute('transform', `translate(448, ${(182 + (1 - c2) * 18).toFixed(1)})`);
+    $('b9-c3').setAttribute('opacity', c3.toFixed(3)); $('b9-c3').setAttribute('transform', `translate(878, ${(182 + (1 - c3) * 18).toFixed(1)})`);
+    $('b9-outro').setAttribute('opacity', out.toFixed(3)); $('b9-outro').setAttribute('transform', `translate(150, ${(448 + (1 - out) * 16).toFixed(1)})`);
+
+    const wave = ((t - 81.0) * 1.4) % 4;
+    const genIds = [['b9-g0'], ['b9-g1a', 'b9-g1b'], ['b9-g2a', 'b9-g2b', 'b9-g2c'], ['b9-g3a', 'b9-g3b', 'b9-g3c']];
+    const baseR = [11, 9.5, 8, 6.5];
+    genIds.forEach((row, idx) => {
+      const bump = Math.max(0, 1 - Math.abs(wave - idx) * 1.2) * 3.5;
+      row.forEach(id => $(id).setAttribute('r', (baseR[idx] + bump).toFixed(1)));
+    });
+
+    $('b9-carrot').setAttribute('transform', `translate(30, ${(19 + Math.sin(t * 4.5) * 2.8).toFixed(1)})`);
+    $('b9-glint').setAttribute('opacity', Math.sin(clamp(norm(t, 85.8, 86.7)) * Math.PI).toFixed(3));
+  }
+}
+
+window.renderAt = renderAt;
+window.DURATION = DURATION;
+
+if (new URLSearchParams(location.search).get('render') === '1') {
+  document.body.classList.add('render-mode');
+  renderAt(0);
+} else {
+  let playing = true, curT = 0, lastTs = performance.now();
+  const playBtn = $('play-btn'), scrub = $('scrub'), timeLabel = $('time-label');
+  playBtn.addEventListener('click', () => {
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; lastTs = performance.now();
+  });
+  scrub.addEventListener('input', () => {
+    curT = parseFloat(scrub.value); renderAt(curT);
+    timeLabel.textContent = `${curT.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+  });
+  function tick(ts) {
+    const dt = (ts - lastTs) / 1000; lastTs = ts;
+    if (playing) { curT = (curT + dt) % DURATION; scrub.value = curT.toFixed(3); }
+    renderAt(curT);
+    timeLabel.textContent = `${curT.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

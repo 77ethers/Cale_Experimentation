@@ -1,1 +1,16 @@
-out/
+# Ignore heavy binary caches, checkpoints, and smoke scratch dirs inside out/,
+# while tracking lightweight JSON evidence outputs for reproducibility.
+out/*
+!out/*/
+out/*/*
+!out/*/*.json
+!out/*/cluster/
+out/*/cluster/*
+!out/*/cluster/*.json
+out/**/smoke*/
+out/**/*_smoke/
+out/**/*_uva/
+*.pt
+*.pth
+*.npy
+*.npz
