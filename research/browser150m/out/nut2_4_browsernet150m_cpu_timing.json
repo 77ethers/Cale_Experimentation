@@ -1,0 +1,22 @@
+{
+  "summary": {
+    "backbone_params": 134515008,
+    "browser_heads_and_loop_params": 1926411,
+    "total_params": 136441419,
+    "est_q4_mb": 73.2,
+    "est_int8_mb": 130.1,
+    "effective_layers_range": "30 -> 66"
+  },
+  "fp32_4cpu": {
+    "L1_30layers_ms": 288.7,
+    "L2_48layers_ms": 321.1,
+    "L3_66layers_ms": 393.9,
+    "micro_writer_6tok_ms": 346.6
+  },
+  "int8_4cpu": {
+    "L1_30layers_ms": 252.2,
+    "L2_48layers_ms": 311.2,
+    "L3_66layers_ms": 368.1,
+    "micro_writer_6tok_ms": 338.2
+  }
+}
