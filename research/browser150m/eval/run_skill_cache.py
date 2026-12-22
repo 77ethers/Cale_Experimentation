@@ -79,7 +79,7 @@ def main() -> None:
                 compiled += 1
     print(f"Compiled {compiled} verified cold traces into SemanticSkillCache ({cache_path})", flush=True)
 
-    base = BrowserNet150Policy(ckpt_path=args.ckpt, n_threads=4, quantize_int8=True)
+    base = BrowserNet150Policy(ckpt_path=args.ckpt, n_threads=4, quantize_int8=False)
     policy = SkillCachedBrowserNetPolicy(base, cache, name=args.tag)
 
     out_json = f"research/browser150m/out/{args.tag}.json"

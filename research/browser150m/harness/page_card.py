@@ -214,8 +214,8 @@ EXTRACT_JS = r"""
   for (const el of document.querySelectorAll(textSelectors)) {
     if (!isVisible(el)) continue;
     if (hasModal && !inDialog(el)) continue;
-    // Nut 3c: Skip outer layout wrappers that hold child cards/columns/tables so each item gets its own crisp line!
-    if (el.tagName === 'DIV' && (el.children.length > 3 || el.querySelector('.card,.kcard,.flight,.col,.box,table,tr'))) continue;
+    // Nut 3c: Skip outer layout wrappers that hold child cards/columns/tables/alerts so each item gets its own crisp line!
+    if (el.tagName === 'DIV' && (el.children.length > 3 || el.querySelector('.card,.kcard,.flight,.col,.box,table,tr,.err,.ok,.toast,[role="alert"]'))) continue;
     if (isInteractive(el)) continue;
     const clone = el.cloneNode(true);
     clone.querySelectorAll('button,select,input,textarea,script,style').forEach(x => x.remove());
@@ -489,6 +489,14 @@ def execute_browser_action(page: Any, card: PageCard, action: Dict[str, Any]) ->
             return True, f"click #{el_id} ({el.label[:32]})"
         if act == "type":
             txt = str(action.get("text", ""))
+            try:
+                inp_type = (loc.get_attribute("type") or "").lower()
+            except Exception:
+                inp_type = ""
+            if inp_type == "number":
+                m_num = re.search(r"-?\d+(?:\.\d+)?", txt.replace(",", ""))
+                if m_num:
+                    txt = m_num.group(0)
             loc.click(timeout=2000)
             loc.fill(txt, timeout=2000)
             loc.dispatch_event("change")

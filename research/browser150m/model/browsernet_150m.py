@@ -54,6 +54,9 @@ class LlamaRMSNorm(nn.Module):
         self.weight = nn.Parameter(torch.ones(dim))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if torch.onnx.is_in_onnx_export():
+            var = x.pow(2).mean(-1, keepdim=True)
+            return x * torch.rsqrt(var + self.eps) * self.weight
         var = x.float().pow(2).mean(-1, keepdim=True)
         return (x.float() * torch.rsqrt(var + self.eps)).to(x.dtype) * self.weight
 
@@ -124,6 +127,14 @@ class LlamaAttention(nn.Module):
             new_kv = (k, v, k.shape[2])
 
         use_causal = is_causal and (kv_cache is None) and (attn_mask is None) and (t > 1)
+        eff_attn_mask = attn_mask
+        if is_causal and (kv_cache is not None) and (attn_mask is None) and (t > 1):
+            k_len = k.shape[2]
+            past_len = k_len - t
+            q_idx = torch.arange(past_len, k_len, device=x.device).unsqueeze(1)
+            k_idx = torch.arange(k_len, device=x.device).unsqueeze(0)
+            eff_attn_mask = (k_idx <= q_idx).unsqueeze(0).unsqueeze(0)  # [1, 1, t, k_len]
+
         if torch.onnx.is_in_onnx_export():
             if self.n_rep > 1:
                 k_exp = k.repeat_interleave(self.n_rep, dim=1)
@@ -134,19 +145,19 @@ class LlamaAttention(nn.Module):
             if use_causal:
                 c_mask = torch.triu(torch.ones((t, k_exp.shape[2]), dtype=torch.bool, device=x.device), diagonal=1)
                 scores = scores.masked_fill(c_mask.unsqueeze(0).unsqueeze(0), -1e4)
-            elif attn_mask is not None:
-                scores = scores.masked_fill(~attn_mask, -1e4)
+            elif eff_attn_mask is not None:
+                scores = scores.masked_fill(~eff_attn_mask, -1e4)
             out = torch.matmul(F.softmax(scores, dim=-1), v_exp)
         elif self.n_rep > 1:
             try:
-                out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, is_causal=use_causal, enable_gqa=True)
+                out = F.scaled_dot_product_attention(q, k, v, attn_mask=eff_attn_mask, is_causal=use_causal, enable_gqa=True)
             except TypeError:
                 out = F.scaled_dot_product_attention(
                     q, k.repeat_interleave(self.n_rep, dim=1), v.repeat_interleave(self.n_rep, dim=1),
-                    attn_mask=attn_mask, is_causal=use_causal
+                    attn_mask=eff_attn_mask, is_causal=use_causal
                 )
         else:
-            out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, is_causal=use_causal)
+            out = F.scaled_dot_product_attention(q, k, v, attn_mask=eff_attn_mask, is_causal=use_causal)
         out = out.transpose(1, 2).contiguous().view(b, t, d)
         return self.o_proj(out), new_kv
 
@@ -425,14 +436,17 @@ class BrowserNet150Surgical(nn.Module):
             vb[:, :, :ln, :] = v0
             cur_kv.append((kb, vb, ln))
         out_tokens: List[int] = []
-        w_lm = self.embed_tokens.weight[shortlist_ids] if shortlist_ids is not None else self.embed_tokens.weight
+        w_lm = None if hasattr(self.embed_tokens, "lm_logits") else (
+            self.embed_tokens.weight[shortlist_ids] if shortlist_ids is not None else self.embed_tokens.weight
+        )
 
         for _ in range(max_new_tokens):
             h = self.embed_tokens(cur_ids)
             for idx, layer in enumerate(self.layers):
                 h, cur_kv[idx] = layer(h, self.rope_cos, self.rope_sin, is_causal=True, kv_cache=cur_kv[idx], pos_offset=cur_pos)
             cur_pos += cur_ids.shape[1]
-            logits = F.linear(self.norm(h[:, -1, :]), w_lm)
+            hn = self.norm(h[:, -1, :])
+            logits = self.embed_tokens.lm_logits(hn, shortlist_ids) if w_lm is None else F.linear(hn, w_lm)
             best_i = int(logits.argmax(dim=-1).item())
             nxt = int(shortlist_ids[best_i].item()) if shortlist_ids is not None else best_i
             if nxt in eos_token_ids:
@@ -440,6 +454,59 @@ class BrowserNet150Surgical(nn.Module):
             out_tokens.append(nxt)
             cur_ids = torch.tensor([[nxt]], dtype=torch.long, device=suffix_ids.device)
         return out_tokens
+
+    @torch.no_grad()
+    def generate_select_option_trie(
+        self,
+        suffix_ids: torch.Tensor,            # [1, S]
+        kv_cache: List[Tuple[torch.Tensor, torch.Tensor]],
+        pos_offset: int,
+        option_token_seqs: List[List[int]],  # tokenized valid <select> options
+    ) -> int:
+        """Nut 4c: Exact Option-Trie Constrained Short-Circuit Decoding for `<select>`.
+        Restricts each decode step strictly to valid option continuations and short-circuits the
+        instant only 1 candidate remains (typically 1 single decode step = ~50ms instead of ~311ms!).
+        """
+        if len(option_token_seqs) <= 1:
+            return 0
+        alive = list(range(len(option_token_seqs)))
+        max_steps = max((len(s) for s in option_token_seqs), default=1)
+        max_total = pos_offset + suffix_ids.shape[1] + max_steps + 2
+        cur_kv = []
+        for k0, v0, ln in kv_cache:
+            kb = torch.empty((k0.shape[0], k0.shape[1], max_total, k0.shape[3]), dtype=k0.dtype, device=k0.device)
+            vb = torch.empty((v0.shape[0], v0.shape[1], max_total, v0.shape[3]), dtype=v0.dtype, device=v0.device)
+            kb[:, :, :ln, :] = k0
+            vb[:, :, :ln, :] = v0
+            cur_kv.append((kb, vb, ln))
+
+        cur_ids = suffix_ids
+        cur_pos = pos_offset
+        for step_i in range(max_steps):
+            cand_toks = sorted({option_token_seqs[idx][step_i] for idx in alive if step_i < len(option_token_seqs[idx])})
+            if not cand_toks:
+                break
+            if len(cand_toks) == 1:
+                chosen_tok = cand_toks[0]
+                next_alive = [idx for idx in alive if step_i < len(option_token_seqs[idx]) and option_token_seqs[idx][step_i] == chosen_tok]
+                if len(next_alive) == 1:
+                    return next_alive[0]
+            h = self.embed_tokens(cur_ids)
+            for idx, layer in enumerate(self.layers):
+                h, cur_kv[idx] = layer(h, self.rope_cos, self.rope_sin, is_causal=True, kv_cache=cur_kv[idx], pos_offset=cur_pos)
+            cur_pos += cur_ids.shape[1]
+            cand_t = torch.tensor(cand_toks, dtype=torch.long, device=suffix_ids.device)
+            hn = self.norm(h[:, -1, :])
+            if hasattr(self.embed_tokens, "lm_logits"):
+                logits = self.embed_tokens.lm_logits(hn, cand_t)
+            else:
+                logits = F.linear(hn, self.embed_tokens.weight[cand_t])
+            chosen_tok = cand_toks[int(logits.argmax(dim=-1).item())]
+            alive = [idx for idx in alive if step_i < len(option_token_seqs[idx]) and option_token_seqs[idx][step_i] == chosen_tok]
+            if len(alive) == 1:
+                return alive[0]
+            cur_ids = torch.tensor([[chosen_tok]], dtype=torch.long, device=suffix_ids.device)
+        return alive[0] if alive else 0
 
     def forward_value_loss(
         self,

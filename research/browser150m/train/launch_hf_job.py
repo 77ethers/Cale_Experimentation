@@ -80,6 +80,8 @@ def main() -> None:
     ap.add_argument("--grad-accum", type=int, default=2)
     ap.add_argument("--lr-backbone", type=float, default=4e-5)
     ap.add_argument("--lr-heads", type=float, default=3e-4)
+    ap.add_argument("--val-weight", type=float, default=1.60)
+    ap.add_argument("--margin-weight", type=float, default=0.35)
     ap.add_argument("--per-fact-ctx", action="store_true")
     ap.add_argument("--init-ckpt", default="")
     ap.add_argument("--timeout", default="45m")
@@ -124,6 +126,7 @@ def main() -> None:
         f"--n-train {args.n_train} --n-val 1500 --epochs {args.epochs} "
         f"--batch-size {args.batch_size} --grad-accum {args.grad_accum} "
         f"--lr-backbone {args.lr_backbone} --lr-heads {args.lr_heads} "
+        f"--val-weight {args.val_weight} --margin-weight {args.margin_weight} "
         f"{pfc_flag} {init_flag} {extra_flag} "
         f"--out-ckpt /tmp/{args.ckpt_name} "
         f"--push-repo {args.repo} --push-filename checkpoints/{args.ckpt_name}"

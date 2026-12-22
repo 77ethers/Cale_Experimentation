@@ -65,11 +65,13 @@ def _bench_ort(onnx_path: str, feed: Dict[str, np.ndarray], n_threads: int = 4, 
     opts.inter_op_num_threads = 1
     opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     sess = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
-    ref_out = sess.run(None, feed)
+    active_inputs = {i.name for i in sess.get_inputs()}
+    used_feed = {k: v for k, v in feed.items() if k in active_inputs}
+    ref_out = sess.run(None, used_feed)
     ts = []
     for _ in range(n_runs):
         t0 = time.perf_counter()
-        _ = sess.run(None, feed)
+        _ = sess.run(None, used_feed)
         ts.append((time.perf_counter() - t0) * 1000.0)
     ts.sort()
     size_mb = os.path.getsize(onnx_path) / (1024 * 1024)

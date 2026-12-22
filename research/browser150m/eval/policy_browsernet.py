@@ -30,7 +30,8 @@ class BrowserNet150Policy:
         self,
         ckpt_path: str,
         n_threads: int = 4,
-        quantize_int8: bool = True,
+        quantize_int8: bool = False,
+        quant_mode: Optional[str] = None,
         halt_threshold: float = 0.80,
         force_loops: Optional[int] = None,
         enable_critic_boost: bool = True,
@@ -44,14 +45,18 @@ class BrowserNet150Policy:
         self.force_loops = force_loops
         self.enable_critic_boost = enable_critic_boost
         self.use_shortlist = use_shortlist
-        qtag = "int8" if quantize_int8 else "fp32"
+        qmode = (quant_mode or ("legacy_int8" if quantize_int8 else "fp32")).lower().strip()
+        self.quant_mode = qmode
         ltag = f"L{force_loops}" if force_loops else "adapt"
-        self.name = name or f"BrowserNet150M_{ltag}_{qtag}_4cpu"
+        self.name = name or f"BrowserNet150M_{ltag}_{qmode}_4cpu"
 
         self.tok = load_smollm2_tokenizer()
         eos_id = self.tok.token_to_id("<|im_end|>")
         nl_id = self.tok.encode("\n").ids[-1]
         self.eos_ids = tuple(x for x in (eos_id, nl_id, 0, 2) if x is not None)
+
+        import gc
+        from research.browser150m.model.quant_cpu import model_footprint_mb, quantize_browsernet
 
         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         cfg_dict = ckpt.get("config", {})
@@ -59,16 +64,17 @@ class BrowserNet150Policy:
         cfg = BrowserNet150Config(**cfg_dict) if cfg_dict else BrowserNet150Config()
         model = BrowserNet150Surgical(cfg)
         model.load_state_dict(ckpt["model_state_dict"], strict=True)
+        del ckpt
         model.eval()
 
-        if quantize_int8:
-            model = torch.ao.quantization.quantize_dynamic(
-                model, {torch.nn.Linear}, dtype=torch.qint8
-            )
+        model = quantize_browsernet(model, mode=qmode, quantize_embed=True)
+        gc.collect()
         self.model = model
+        self.model_weight_mb = model_footprint_mb(model)
         self.last_stats: Dict[str, Any] = {}
         self.loop_counts: List[int] = []
         self._tried_state_actions: set = set()
+        self._last_step_key: Optional[Tuple[str, int]] = None
 
         # Nut 1b: Precompute small base token set (digits, dates, symbols, common short answer words)
         base_str = (
@@ -84,6 +90,7 @@ class BrowserNet150Policy:
     def reset(self, task: ArenaTask) -> None:
         self.last_stats = {}
         self._tried_state_actions = set()
+        self._last_step_key = None
 
     @torch.no_grad()
     def act(
@@ -93,18 +100,29 @@ class BrowserNet150Policy:
         ledger: TaskLedger,
         raw_html: Optional[str] = None,
     ) -> Dict[str, Any]:
+        # Nut 6d: If previous action (click/type/select) produced !NO_CHANGE on the exact same DOM hash, block repeating it!
+        if self.enable_critic_boost and card.no_change_from_prev and self._last_step_key is not None:
+            if self._last_step_key[0] == card.dom_hash:
+                self._tried_state_actions.add(self._last_step_key)
+
         enc = encode_live_card(self.tok, card, ledger, max_seq_len=896, per_fact_ctx=self.per_fact_ctx)
         input_ids = torch.tensor([enc["input_ids"]], dtype=torch.long)
         dec_pos = torch.tensor([enc["dec_pos"]], dtype=torch.long)
         el_pos_list = enc["el_positions"] or [0]
         el_allow_list = list(enc["el_allowed"] or [False])
-        # Nut 6c: Mask exact repeated (dom_hash, click, el_id) dead loops if another control is available
+        el_map = {e.id: e for e in card.elements}
+
+        # Nut 6c/6d: Mask proven repeat dead-loop (dom_hash, eid) pairs while never leaving only a destructive Delete Account button
         if self.enable_critic_boost and enc["el_ids"]:
             filtered = [
                 al and ((card.dom_hash, eid) not in self._tried_state_actions)
                 for eid, al in zip(enc["el_ids"], el_allow_list)
             ]
-            if any(filtered):
+            non_del = [
+                f and ("delete account" not in el_map[eid].label.lower())
+                for f, eid in zip(filtered, enc["el_ids"])
+            ]
+            if any(non_del):
                 el_allow_list = filtered
         if not any(el_allow_list) and enc["el_positions"]:
             el_allow_list = [True] * len(el_allow_list)
@@ -137,43 +155,58 @@ class BrowserNet150Policy:
 
         loops_run = int(out["loops_run"])
         self.loop_counts.append(loops_run)
+        act_logp = torch.log_softmax(out["action_logits"][0], dim=-1)
         act_probs = torch.softmax(out["action_logits"][0], dim=-1)
-        act_idx = int(act_probs.argmax().item())
-        act_name = ACTION_NAMES[act_idx]
 
-        if not enc["el_ids"] and act_name in ("click", "type", "select"):
-            act_name = "done"
+        # Nut 4d: Physically-Valid Joint Action-Element Decoding!
+        # Compare `done` / `scroll` vs interactive elements (`click` on BTN/LNK/CHK/RAD, `type` on INP/TXT, `select` on SEL)
+        p_done = float(act_probs[4].item())
+        p_scroll = float(act_probs[3].item())
+        p_interact = float(act_probs[0].item() + act_probs[1].item() + act_probs[2].item())
 
-        result: Dict[str, Any] = {"action": act_name}
+        result: Dict[str, Any] = {}
         chosen_el_id = None
         chosen_label = ""
         chosen_opts: List[str] = []
 
-        if act_name in ("click", "type", "select") and enc["el_ids"]:
+        if (not enc["el_ids"]) or (p_done >= p_interact and p_done >= p_scroll):
+            act_name = "done"
+            self._last_step_key = None
+        elif p_scroll > p_interact and p_scroll > p_done:
+            act_name = "scroll"
+            self._last_step_key = None
+        else:
             ptr_logits = out["pointer_logits"][0].clone()
-            el_map = {e.id: e for e in card.elements}
-            if act_name == "type":
-                type_mask = torch.tensor(
-                    [el_map[eid].kind in ("INP", "TXT") and al for eid, al in zip(enc["el_ids"], el_allow_list)],
-                    dtype=torch.bool,
-                )
-                if type_mask.any():
-                    ptr_logits = ptr_logits.masked_fill(~type_mask, -1e9)
-            elif act_name == "select":
-                sel_mask = torch.tensor(
-                    [el_map[eid].kind == "SEL" and al for eid, al in zip(enc["el_ids"], el_allow_list)],
-                    dtype=torch.bool,
-                )
-                if sel_mask.any():
-                    ptr_logits = ptr_logits.masked_fill(~sel_mask, -1e9)
-
-            best_slot = int(ptr_logits.argmax().item())
+            ptr_logp = torch.log_softmax(ptr_logits, dim=-1)
+            best_score = -1e18
+            best_slot = 0
+            best_act = "click"
+            for slot_i, (eid, al) in enumerate(zip(enc["el_ids"], el_allow_list)):
+                if not al:
+                    continue
+                k = el_map[eid].kind
+                if k in ("INP", "TXT"):
+                    a_idx, a_nm = 1, "type"
+                elif k == "SEL":
+                    a_idx, a_nm = 2, "select"
+                else:
+                    a_idx, a_nm = 0, "click"
+                # Joint log-prob of physically valid (action_for_kind, element_slot)
+                sc = float(ptr_logp[slot_i].item()) + 0.5 * float(act_logp[a_idx].item())
+                if sc > best_score:
+                    best_score = sc
+                    best_slot = slot_i
+                    best_act = a_nm
+            act_name = best_act
             chosen_el_id = enc["el_ids"][best_slot]
             chosen_label = el_map[chosen_el_id].label
             chosen_opts = enc["el_options"][best_slot]
             result["id"] = chosen_el_id
+            self._last_step_key = (card.dom_hash, chosen_el_id)
             if act_name == "click":
                 self._tried_state_actions.add((card.dom_hash, chosen_el_id))
+
+        result["action"] = act_name
 
         # Nut 4: Zero-token fast exit for click / scroll! Only wake KV-cached Shortlist Micro-Writer for type/select/done!
         if act_name == "scroll":
@@ -184,25 +217,30 @@ class BrowserNet150Policy:
             else:
                 suffix = f" {act_name} #{chosen_el_id} ({chosen_label})\nVALUE: "
             suf_ids = torch.tensor([self.tok.encode(suffix).ids], dtype=torch.long)
-            shortlist = (
-                torch.tensor(sorted(set(enc["input_ids"]) | set(self._base_shortlist)), dtype=torch.long)
-                if self.use_shortlist else None
-            )
-            gen_ids = self.model.generate_value_cached(
-                suffix_ids=suf_ids,
-                kv_cache=out["kv_cache"],
-                pos_offset=int(out["seq_len"]),
-                eos_token_ids=self.eos_ids,
-                max_new_tokens=20 if act_name == "done" else 14,
-                shortlist_ids=shortlist,
-            )
-            val_txt = self.tok.decode(gen_ids).strip().strip('"').strip("'")
             if act_name == "select" and chosen_opts:
-                low = val_txt.lower()
-                exact = next((o for o in chosen_opts if o.lower() == low), None)
-                fuzzy = exact or next((o for o in chosen_opts if low in o.lower() or o.lower() in low), None)
-                val_txt = fuzzy or chosen_opts[0]
-            result["text"] = val_txt
+                opt_seqs = [self.tok.encode(o).ids + [self.eos_ids[0]] for o in chosen_opts]
+                win_i = self.model.generate_select_option_trie(
+                    suffix_ids=suf_ids,
+                    kv_cache=out["kv_cache"],
+                    pos_offset=int(out["seq_len"]),
+                    option_token_seqs=opt_seqs,
+                )
+                result["text"] = chosen_opts[win_i]
+            else:
+                shortlist = (
+                    torch.tensor(sorted(set(enc["input_ids"]) | set(self._base_shortlist)), dtype=torch.long)
+                    if self.use_shortlist else None
+                )
+                gen_ids = self.model.generate_value_cached(
+                    suffix_ids=suf_ids,
+                    kv_cache=out["kv_cache"],
+                    pos_offset=int(out["seq_len"]),
+                    eos_token_ids=self.eos_ids,
+                    max_new_tokens=48 if act_name == "done" else 20,
+                    shortlist_ids=shortlist,
+                )
+                val_txt = self.tok.decode(gen_ids).strip().strip('"').strip("'")
+                result["text"] = val_txt
 
         self.last_stats = {
             "loops": loops_run,

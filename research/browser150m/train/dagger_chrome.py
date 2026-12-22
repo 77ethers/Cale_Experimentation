@@ -40,9 +40,9 @@ def _actions_match(pred: Dict[str, Any], gold: Dict[str, Any]) -> bool:
     if ga == "done":
         pv = str(pred.get("text", "") or "").strip().lower()
         gv = str(gold.get("text", "") or "").strip().lower()
-        # Require key tokens of gold answer to appear in pred answer
+        # Require all key tokens (including trailing dates/codes/prices) of gold answer to appear in pred answer
         tokens = [t for t in gv.replace(",", " ").replace("(", " ").replace(")", " ").split() if len(t) >= 3]
-        if tokens and not all(t in pv for t in tokens[:3]):
+        if tokens and not all(t in pv for t in tokens):
             return False
     return True
 
@@ -53,7 +53,7 @@ def collect_dagger(
     seed: int = 2026,
     out_jsonl: str = "research/browser150m/data/dagger_live_chrome.jsonl",
 ) -> Dict[str, Any]:
-    policy = BrowserNet150Policy(ckpt_path=ckpt_path, n_threads=4, quantize_int8=True)
+    policy = BrowserNet150Policy(ckpt_path=ckpt_path, n_threads=4, quantize_int8=False)
     rng = random.Random(seed)
     dagger_rows: List[Dict[str, Any]] = []
     stats = {"episodes": 0, "steps": 0, "mistakes": 0, "executed_mistakes": 0, "by_family": {}}
@@ -85,7 +85,15 @@ def collect_dagger(
             except Exception:
                 break
             gold = dict(gold)
-            gold.pop("_record", None)
+            record_flag = bool(gold.pop("_record", True))
+
+            if not record_flag:
+                # Deliberate setup mistake (e.g., entering expired code to reach error recovery state) — execute only!
+                if gold.get("action") == "done":
+                    break
+                ok, desc = execute_browser_action(page, card, gold)
+                ledger.record_action(step, card, gold, desc, ok)
+                continue
 
             pred = policy.act(None, card, ledger)  # type: ignore[arg-type]
             stats["steps"] += 1
@@ -123,6 +131,8 @@ def collect_dagger(
         return ep_rows
 
     # Temporarily hook _run_episode so all 10 live Chrome archetypes run under DAgger cleanly
+    out_p = Path(out_jsonl)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
     lsc._run_episode = dagger_run_episode
     try:
         with sync_playwright() as p:
@@ -130,8 +140,14 @@ def collect_dagger(
             page = b.new_page(viewport={"width": 1280, "height": 800})
             for ep in range(n_episodes):
                 fn = lsc.ARCHETYPES[ep % len(lsc.ARCHETYPES)]
-                dagger_rows.extend(fn(page, rng, ep + 1000))
-                if (ep + 1) % 20 == 0:
+                new_rows = fn(page, rng, (ep // len(lsc.ARCHETYPES)) + 1000)
+                if new_rows:
+                    lsc.verify_zero_contamination(new_rows)
+                    dagger_rows.extend(new_rows)
+                if (ep + 1) % 10 == 0 or (ep + 1) == n_episodes:
+                    with out_p.open("w", encoding="utf-8") as f:
+                        for r in dagger_rows:
+                            f.write(json.dumps(r, ensure_ascii=False) + "\n")
                     print(
                         f"  DAgger {ep+1}/{n_episodes}: steps={stats['steps']} mistakes={stats['mistakes']} "
                         f"({100.0*stats['mistakes']/max(stats['steps'],1):.1f}%) collected={len(dagger_rows)}",
@@ -142,11 +158,6 @@ def collect_dagger(
         lsc._run_episode = orig_run_episode
 
     lsc.verify_zero_contamination(dagger_rows)
-    out_p = Path(out_jsonl)
-    out_p.parent.mkdir(parents=True, exist_ok=True)
-    with out_p.open("w", encoding="utf-8") as f:
-        for r in dagger_rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
     stats["collected_rows"] = len(dagger_rows)
     print("DAgger collection complete:", json.dumps(stats, indent=2), flush=True)
     return stats

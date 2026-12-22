@@ -1,0 +1,25 @@
+{
+  "n_loops": 1,
+  "seq_len": 260,
+  "n_elements": 18,
+  "pytorch_fp32_ms": 392.4,
+  "pytorch_int8_ms": 488.5,
+  "ort_fp32": {
+    "median_ms": 458.7,
+    "size_mb": 519.3
+  },
+  "ort_int8": {
+    "median_ms": 444.8,
+    "size_mb": 131.8,
+    "ptr_argmax_match": 1,
+    "act_argmax_match": 1,
+    "ptr_max_diff": 0.0549
+  },
+  "ort_q4_matmul_nbits": {
+    "median_ms": 416.1,
+    "size_mb": 175.4,
+    "ptr_argmax_match": 1,
+    "act_argmax_match": 1,
+    "ptr_max_diff": 0.1318
+  }
+}

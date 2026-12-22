@@ -69,7 +69,7 @@ def encode_dataset_rows(
                 el = r["elements"][ptr_idx]
                 suffix = f" {r['target_action']} #{el['id']} ({el['label']})\nVALUE: "
             suf_toks = tok.encode(suffix).ids
-            tgt_toks = tok.encode(val_txt).ids[:24] + [eos_id]
+            tgt_toks = tok.encode(val_txt).ids[:48] + [eos_id]
             val_ids = enc["input_ids"] + suf_toks + tgt_toks
             val_prefix_len = len(enc["input_ids"]) + len(suf_toks)
 
@@ -184,20 +184,29 @@ def main() -> None:
     val_rows = generate_dataset(args.n_val, seed=9999)
 
     if args.extra_traces:
+        from collections import Counter
         for path_str in [p.strip() for p in args.extra_traces.split(",") if p.strip()]:
             p = Path(path_str)
             if p.is_file():
                 extra = [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
-                if "dagger" in p.name:
-                    upsample = 6
-                elif "live_chrome" in p.name:
-                    upsample = 4
-                elif "suite_a" in p.name:
-                    upsample = 6
+                if "live_chrome" in p.name:
+                    fcounts = Counter(r.get("family", "live") for r in extra)
+                    added = 0
+                    for r in extra:
+                        c = max(1, fcounts[r.get("family", "live")])
+                        rep = min(10, max(3, round(280 / c)))
+                        train_rows.extend([r] * rep)
+                        added += rep
+                    print(f"Loaded {len(extra)} live-Chrome steps from {p.name} (family-balanced -> {added} rows).", flush=True)
                 else:
-                    upsample = 2
-                print(f"Loaded {len(extra)} extra steps from {p.name} (upsampled {upsample}x).", flush=True)
-                train_rows.extend(extra * upsample)
+                    if "dagger" in p.name:
+                        upsample = 8
+                    elif "suite_a" in p.name:
+                        upsample = 8
+                    else:
+                        upsample = 2
+                    print(f"Loaded {len(extra)} extra steps from {p.name} (upsampled {upsample}x).", flush=True)
+                    train_rows.extend(extra * upsample)
 
     train_enc = encode_dataset_rows(train_rows, tok, per_fact_ctx=args.per_fact_ctx)
     val_enc = encode_dataset_rows(val_rows, tok, per_fact_ctx=args.per_fact_ctx)
@@ -370,19 +379,23 @@ def main() -> None:
         metrics = evaluate()
         score = metrics["val_act_acc"] + metrics["val_ptr_L3_acc"]
         print(f"=== Epoch {ep} DONE ({time.time()-t0:.0f}s) | {metrics} ===", flush=True)
+        Path(args.out_ckpt).parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "config": cfg.__dict__,
+            "per_fact_ctx": args.per_fact_ctx,
+            "model_state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
+            "val_metrics": metrics,
+            "epoch": ep,
+        }
+        ep_local = str(Path(args.out_ckpt).with_name(f"{Path(args.out_ckpt).stem}_ep{ep}{Path(args.out_ckpt).suffix}"))
+        torch.save(payload, ep_local)
+        if api is not None:
+            ep_push = Path(args.push_filename).with_name(f"{Path(args.push_filename).stem}_ep{ep}{Path(args.push_filename).suffix}").as_posix()
+            api.upload_file(path_or_fileobj=ep_local, path_in_repo=ep_push, repo_id=args.push_repo)
+            print(f"Uploaded epoch-{ep} -> hf://{args.push_repo}/{ep_push}", flush=True)
         if score >= best_score:
             best_score = score
-            Path(args.out_ckpt).parent.mkdir(parents=True, exist_ok=True)
-            torch.save(
-                {
-                    "config": cfg.__dict__,
-                    "per_fact_ctx": args.per_fact_ctx,
-                    "model_state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
-                    "val_metrics": metrics,
-                    "epoch": ep,
-                },
-                args.out_ckpt,
-            )
+            torch.save(payload, args.out_ckpt)
             print(f"Saved best checkpoint -> {args.out_ckpt}", flush=True)
             if api is not None:
                 api.upload_file(

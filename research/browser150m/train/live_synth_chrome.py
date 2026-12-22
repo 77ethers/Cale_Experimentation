@@ -149,23 +149,23 @@ def _run_episode(
 
 
 # =============================================================================
-# ARCHETYPE 1: E-Commerce Store (Filter, Compare, Variant Chips, Cart Qty, Promo)
+# ARCHETYPE 1: E-Commerce Store (Multi-Node Cards, Full Filter Bar, Variants, Cart)
 # =============================================================================
 def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]]:
-    mode = ep % 3
+    mode = ep % 4
     p_names = [
         ("PulseAir Wireless Headphones", "Audio", 74, 4.7, True, "12h battery"),
         ("EchoLite Wireless Headphones", "Audio", 54, 4.3, False, "10h battery"),
         ("SoundArc Wireless Headphones", "Audio", 92, 4.6, True, "14h battery"),
         ("StrataBook 14 Laptop", "Laptops", 890, 4.6, True, "13h battery"),
         ("AeroSlim 15 Laptop", "Laptops", 1120, 4.8, True, "21h battery"),
-        ("VoltBrick Charger", "Accessories", 38, 4.9, True, "65W GaN"),
-        ("SwiftHub Adapter", "Accessories", 46, 4.5, True, "7-port USB"),
+        ("VoltBrick 65W Charger", "Accessories", 38, 4.9, True, "65W GaN"),
+        ("SwiftHub USB Adapter", "Accessories", 46, 4.5, True, "7-port USB"),
+        ("ErgoPad Desk Mat", "Accessories", 58, 4.9, True, "XL Wool"),
     ]
-    # Jitter prices slightly per episode
     items = []
     for i, (nm, cat, pr, rt, stk, spec) in enumerate(p_names):
-        delta = rng.randint(-4, 4) if i != 1 else 0
+        delta = rng.randint(-3, 3) if i not in (1, 5, 7) else 0
         items.append({"id": f"i{i}", "name": nm, "cat": cat, "price": pr + delta, "rating": rt, "inStock": stk, "spec": spec})
 
     promo = rng.choice(["SAVE10", "FALL15", "DEAL20"])
@@ -182,9 +182,10 @@ def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
     </style></head><body><div id="r"></div><script>
       const ITEMS = """ + json.dumps(items) + """;
       const PROMO = """ + json.dumps(promo) + """;
-      let st = {view:"cat", cat:"All", inStock:false, cur:null, color:"Ivory", cart:[], promo:"", promoOk:false, ship:"standard", name:"", zip:"", ord:null};
+      let st = {view:"cat", cat:"All", q:"", maxP:"", minR:"0", sort:"featured", inStock:false, cur:null, color:"Ivory", cart:[], promo:"", promoOk:false, ship:"standard", name:"", zip:"", ord:null};
       function setCat(c){st.cat=c;rnd();}
       function togStk(){st.inStock=!st.inStock;rnd();}
+      function applyF(){st.maxP=document.getElementById("mp").value;st.minR=document.getElementById("mr").value;rnd();}
       function openP(id){st.cur=ITEMS.find(x=>x.id===id);st.color="Ivory";st.view="det";rnd();}
       function quickAdd(id){const it=ITEMS.find(x=>x.id===id);const ex=st.cart.find(c=>c.id===id);if(ex)ex.qty++;else st.cart.push({id,name:it.name,price:it.price,color:"Ivory",qty:1});rnd();}
       function setCol(c){st.color=c;rnd();}
@@ -195,15 +196,25 @@ def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
       function place(){st.name=document.getElementById("nm").value.trim();st.zip=document.getElementById("zp").value.trim();if(st.name&&st.zip){st.ord="GM-"+(2000+st.cart.length*117);st.view="ok";rnd();}}
       function rnd(){
         const r=document.getElementById("r");
-        let h=`<div><h2>GearMart</h2>
+        let h=`<div><button onclick="st.view='cat';rnd()">GearMart</button>
+          <input id="sq" aria-label="Search products" placeholder="Search products" value="${st.q}">
+          <button onclick="st.q=document.getElementById('sq').value;rnd()">Search</button>
+          <button onclick="st.view='cart';rnd()">Cart (${st.cart.reduce((a,b)=>a+b.qty,0)})</button><br>
           ${["All","Audio","Laptops","Accessories"].map(c=>`<button class="${st.cat===c?"on":""}" onclick="setCat('${c}')">${c}</button>`).join(" ")}
-          <button onclick="st.view='cart';rnd()">Cart (${st.cart.reduce((a,b)=>a+b.qty,0)})</button></div>`;
+          <button onclick="st.view='cat';rnd()">Orders</button></div>`;
         if(st.view==="cat"){
-          h+=`<label><input type="checkbox" ${st.inStock?"checked":""} onchange="togStk()"> In Stock Only</label><div class="grid">`;
+          h+=`<div><label><input type="checkbox" ${st.inStock?"checked":""} onchange="togStk()"> In Stock Only</label>
+            <label>Max Price ($): <input id="mp" type="number" value="${st.maxP}"></label>
+            <label>Min Rating: <select id="mr"><option value="0" ${st.minR==="0"?"selected":""}>0</option><option value="4.5" ${st.minR==="4.5"?"selected":""}>4.5</option><option value="4.8" ${st.minR==="4.8"?"selected":""}>4.8</option></select></label>
+            <button onclick="applyF()">Apply Filters</button>
+            <label>Sort: <select onchange="st.sort=this.value;rnd()"><option value="featured">featured</option><option value="price_asc">price_asc</option><option value="rating_desc">rating_desc</option></select></label></div>
+            <div class="grid">`;
           for(const it of ITEMS){
             if(st.cat!=="All"&&it.cat!==st.cat)continue;
             if(st.inStock&&!it.inStock)continue;
-            h+=`<div class="card"><h3>${it.name}</h3><p>$${it.price} | Rating: ${it.rating}/5.0 | ${it.spec} | ${it.inStock?"In Stock":"Out of Stock"}</p>
+            if(st.maxP&&it.price>parseFloat(st.maxP))continue;
+            if(parseFloat(st.minR)>0&&it.rating<parseFloat(st.minR))continue;
+            h+=`<div class="card"><h3>${it.name}</h3><div class="price">$${it.price}</div><p>Rating: ${it.rating} / 5.0 | ${it.inStock?"In Stock":"Out of Stock"}</p><p>${it.spec}</p>
               <button onclick="openP('${it.id}')">View Details</button>
               ${it.inStock?`<button onclick="quickAdd('${it.id}')">Quick Add</button>`:""}</div>`;
           }
@@ -211,7 +222,7 @@ def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
         } else if(st.view==="det"){
           const it=st.cur;
           h+=`<div class="card"><button onclick="st.view='cat';rnd()">Back to Catalog</button>
-            <h3>${it.name}</h3><p>$${it.price} | ${it.spec} | Selected Color: ${st.color}</p>
+            <h3>${it.name}</h3><div class="price">$${it.price}</div><p>${it.spec} | Selected Color: ${st.color}</p>
             ${["Ivory","Navy","Charcoal","Silver"].map(c=>`<button class="${st.color===c?"on":""}" onclick="setCol('${c}')">${c}</button>`).join(" ")}
             <br><br><button onclick="addDet()">Add to Cart (${st.color})</button></div>`;
         } else if(st.view==="cart"){
@@ -267,7 +278,7 @@ def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
         return _run_episode(page, html, goal, "live_store_buy", orc0)
 
     if mode == 1:
-        goal = f"Add SwiftHub Adapter to the cart, set its quantity to 2 in the cart, choose Express shipping, and place the order for {person} with ZIP {zip_c}."
+        goal = f"Add SwiftHub USB Adapter to the cart, set its quantity to 2 in the cart, choose Express shipping, and place the order for {person} with ZIP {zip_c}."
 
         def orc1(step, card, led):
             if any("Order Confirmed" in a for a in card.alerts):
@@ -287,21 +298,42 @@ def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
                 return {"action": "click", "id": _find_el(card, lambda e: "place order" in e.label.lower())}, 1
             if any("Cart (1)" in e.label for e in card.elements):
                 return {"action": "click", "id": _find_el(card, lambda e: "cart (1)" in e.label.lower())}, 1
-            return {"action": "click", "id": _find_el(card, lambda e: "quick add" in e.label.lower() and "swifthub" in e.label.lower())}, 1
+            qa = next((e for e in card.elements if "quick add" in e.label.lower() and "swifthub" in e.label.lower()), None)
+            if qa is None:
+                return {"action": "click", "id": _find_el(card, lambda e: e.label == "Accessories")}, 1
+            return {"action": "click", "id": qa.id}, 1
 
         return _run_episode(page, html, goal, "live_store_qty", orc1)
 
-    # mode 2: compare laptops & reply directly
-    goal = "Compare the laptops on GearMart and reply with the exact name and price of the laptop that has the longer battery life."
-    win_l = items[4]
+    if mode == 2:
+        goal = "Compare the laptops on GearMart and reply with the exact name and price of the laptop that has the longer battery life."
+        win_l = items[4]
 
-    def orc2(step, card, led):
-        lap_btn = next(e for e in card.elements if e.label == "Laptops")
-        if not lap_btn.selected:
-            return {"action": "click", "id": lap_btn.id}, 1
-        return {"action": "done", "text": f"{win_l['name']} (${win_l['price']})"}, 3
+        def orc2(step, card, led):
+            lap_btn = next(e for e in card.elements if e.label == "Laptops")
+            if not lap_btn.selected:
+                return {"action": "click", "id": lap_btn.id}, 1
+            return {"action": "done", "text": f"{win_l['name']} (${win_l['price']})"}, 3
 
-    return _run_episode(page, html, goal, "live_store_cmp", orc2)
+        return _run_episode(page, html, goal, "live_store_cmp", orc2)
+
+    # mode 3: Accessories filter (rating >= 4.8 & price < $50) + select color + add to cart
+    goal = f"In Accessories, find the product rated 4.8 or higher priced under $50, and add it to the cart in {color} color."
+
+    def orc3(step, card, led):
+        if any("Cart (1)" in e.label for e in card.elements):
+            return {"action": "done", "text": f"Added VoltBrick 65W Charger in {color} to cart"}, 1
+        if any("Back to Catalog" in e.label for e in card.elements):
+            col_el = next(e for e in card.elements if e.label == color)
+            if not col_el.selected:
+                return {"action": "click", "id": col_el.id}, 1
+            return {"action": "click", "id": _find_el(card, lambda e: "add to cart" in e.label.lower())}, 1
+        acc_btn = next(e for e in card.elements if e.label == "Accessories")
+        if not acc_btn.selected:
+            return {"action": "click", "id": acc_btn.id}, 1
+        return {"action": "click", "id": _find_el(card, lambda e: "view details" in e.label.lower() and "voltbrick" in e.label.lower())}, 3
+
+    return _run_episode(page, html, goal, "live_store_acc", orc3)
 
 
 # =============================================================================
@@ -309,6 +341,8 @@ def ep_live_store(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
 # =============================================================================
 def ep_live_flights(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]]:
     o, d = rng.sample(CITIES, 2)
+    def_o, def_d = rng.sample([c for c in CITIES if c not in (o, d)], 2)
+    need_city_edit = (ep % 3 == 0)
     day = rng.randint(10, 24)
     d1, d2 = f"2026-08-{day:02d}", f"2026-08-{day+1:02d}"
     pax = _person(rng)
@@ -317,9 +351,9 @@ def ep_live_flights(page: Any, rng: random.Random, ep: int) -> List[Dict[str, An
     win_code = f"AJ-{rng.randint(200, 499)}"
     conf_code = f"AJ-{rng.randint(5000, 9999)}"
     flights = [
-        {"code": f"AJ-{rng.randint(100,199)}", "date": d1, "stops": 1, "dep": "06:30", "arr": "11:45", "price": 215, "bag": True},
-        {"code": win_code, "date": d2 if retry_mode else d1, "stops": 0, "dep": "08:15", "arr": "10:30", "price": 289, "bag": True},
-        {"code": f"AJ-{rng.randint(500,599)}", "date": d2 if retry_mode else d1, "stops": 0, "dep": "13:00", "arr": "15:20", "price": 345, "bag": False},
+        {"code": f"AJ-{rng.randint(100,199)}", "from": o, "to": d, "date": d1, "stops": 1, "dep": "06:30", "arr": "11:45", "price": 215, "bag": True},
+        {"code": win_code, "from": o, "to": d, "date": d2 if retry_mode else d1, "stops": 0, "dep": "08:15", "arr": "10:30", "price": 289, "bag": True},
+        {"code": f"AJ-{rng.randint(500,599)}", "from": o, "to": d, "date": d2 if retry_mode else d1, "stops": 0, "dep": "13:00", "arr": "15:20", "price": 345, "bag": False},
     ]
 
     html = """<!DOCTYPE html><html><head><title>AeroJet Flights</title>
@@ -328,15 +362,15 @@ def ep_live_flights(page: Any, rng: random.Random, ep: int) -> List[Dict[str, An
       const FLIGHTS = """ + json.dumps(flights) + """;
       const CONF = """ + json.dumps(conf_code) + """;
       const SEAT_OK = """ + json.dumps(seat) + """;
-      let st = {view:"srch", from:""" + json.dumps(o) + """, to:""" + json.dumps(d) + """, date:""" + json.dumps(d1) + """, ns:false, searched:false, pick:null, pax:"", seat:""};
-      function doSearch(){st.from=document.getElementById("fr").value;st.to=document.getElementById("to").value;st.date=document.getElementById("dt").value;st.ns=document.getElementById("ns").checked;st.searched=true;rnd();}
+      let st = {view:"srch", from:""" + json.dumps(def_o if need_city_edit else o) + """, to:""" + json.dumps(def_d if need_city_edit else d) + """, date:""" + json.dumps(d1) + """, ns:false, searched:false, pick:null, pax:"", seat:""};
+      function doSearch(){st.from=document.getElementById("fr").value.trim().toUpperCase();st.to=document.getElementById("to").value.trim().toUpperCase();st.date=document.getElementById("dt").value;st.ns=document.getElementById("ns").checked;st.searched=true;rnd();}
       function pickF(c){st.pick=FLIGHTS.find(x=>x.code===c);st.view="book";rnd();}
       function setSeat(s){st.pax=document.getElementById("px").value;st.seat=s;rnd();}
       function confirmB(){st.pax=document.getElementById("px").value.trim();if(st.pax&&st.seat){st.view="ok";rnd();}}
       function rnd(){
         const r=document.getElementById("r");
         if(st.view==="srch"){
-          const list = st.searched ? FLIGHTS.filter(f=>f.date===st.date && (!st.ns||f.stops===0)) : [];
+          const list = st.searched ? FLIGHTS.filter(f=>f.from===st.from && f.to===st.to && f.date===st.date && (!st.ns||f.stops===0)) : [];
           let h=`<h2>AeroJet Flights</h2>
             <input id="fr" aria-label="From" value="${st.from}">
             <input id="to" aria-label="To" value="${st.to}">
@@ -385,6 +419,12 @@ def ep_live_flights(page: Any, rng: random.Random, ep: int) -> List[Dict[str, An
         sel_win = next((e for e in card.elements if f"Select {win_code}" in e.label), None)
         if sel_win is not None:
             return {"action": "click", "id": sel_win.id}, 3
+        fr_el = next(e for e in card.elements if e.label == "From")
+        if fr_el.value.upper() != o:
+            return {"action": "type", "id": fr_el.id, "text": o}, 1
+        to_el = next(e for e in card.elements if e.label == "To")
+        if to_el.value.upper() != d:
+            return {"action": "type", "id": to_el.id, "text": d}, 1
         ns = next(e for e in card.elements if "nonstop" in e.label.lower())
         if ns.value != "checked":
             return {"action": "click", "id": ns.id}, 1
@@ -559,13 +599,27 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
     bal = f"${rng.randint(12, 48)},{rng.randint(100, 999)}.{rng.choice(['15','45','80'])}"
     card_nm = rng.choice(["Team Fleet Card", "Cloud Expense Card", "Vendor Debit Card"])
 
+    cat_list = [cat, "Other", "Consulting"]
+    rng.shuffle(cat_list)
+    cat_list = ["All"] + cat_list
+    mon_list = ["January", mon, "December"]
+    rng.shuffle(mon_list)
+    mon_list = ["All"] + mon_list
+    stmt_list = [a1, a2, a3]
+    rng.shuffle(stmt_list)
+    cards_order = rng.choice([True, False])
+    quiet_done = (ep % 2 == 1)
+
     html = """<!DOCTYPE html><html><head><title>LedgerCore Treasury</title>
     <style>body{font-family:sans-serif;margin:16px} .chip{display:inline-block;padding:6px 10px;border:1px solid #999;margin:3px;cursor:pointer} .on{background:#10b981;color:#fff} .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center} .dialog{background:#fff;padding:18px} .ok{color:#065f46;font-weight:bold}</style>
     </head><body><div id="r"></div><script>
       const A1=""" + json.dumps(a1) + """, A2=""" + json.dumps(a2) + """, A3=""" + json.dumps(a3) + """;
       const CAT=""" + json.dumps(cat) + """, MON=""" + json.dumps(mon) + """, TOT=""" + json.dumps(tot) + """;
       const BAL=""" + json.dumps(bal) + """, CNM=""" + json.dumps(card_nm) + """;
-      let s={tab:"xfer",from:A2,to:A1,amt:"",memo:"",pend:null,done:false,cat:"All",mon:"All",frozen:false,stmt:A1};
+      const CATS=""" + json.dumps(cat_list) + """, MONS=""" + json.dumps(mon_list) + """, STMTS=""" + json.dumps(stmt_list) + """;
+      const CARD_FIRST=""" + ("true" if cards_order else "false") + """, QUIET=""" + ("true" if quiet_done else "false") + """;
+      let s={tab:"xfer",from:""" + json.dumps(a1 if ep % 2 == 0 else a2) + """,to:""" + json.dumps(a2 if ep % 2 == 0 else a1) + """,amt:"",memo:"",pend:null,done:false,b1:4200,b2:8150,cat:"All",mon:"All",frozen:false,stmt:A1};
+      function confirmSend(){const v=parseFloat(s.amt)||0;s.b1-=v;s.b2+=v;s.pend=null;s.done=true;if(QUIET){s.amt="";s.memo="";}rnd();}
       function rnd(){
         const r=document.getElementById("r");
         let h=`<div>
@@ -574,23 +628,24 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
           <div role="button" tabindex="0" class="chip ${s.tab==="cards"?"on":""}" onclick="s.tab='cards';rnd()">Cards</div>
           <div role="button" tabindex="0" class="chip ${s.tab==="stmt"?"on":""}" onclick="s.tab='stmt';rnd()">Statements</div></div>`;
         if(s.tab==="xfer"){
-          h+=`<div>${[A1,A2,A3].map(a=>`<div role="button" tabindex="0" class="chip ${s.from===a?"on":""}" onclick="s.from='${a}';rnd()">From: ${a}</div>`).join("")}</div>
+          h+=`<div><div><b>${A1}</b> $${s.b1.toFixed(2)}</div><div><b>${A2}</b> $${s.b2.toFixed(2)}</div></div>
+            <div>${[A1,A2,A3].map(a=>`<div role="button" tabindex="0" class="chip ${s.from===a?"on":""}" onclick="s.from='${a}';rnd()">From: ${a}</div>`).join("")}</div>
             <div>${[A1,A2,A3].map(a=>`<div role="button" tabindex="0" class="chip ${s.to===a?"on":""}" onclick="s.to='${a}';rnd()">To: ${a}</div>`).join("")}</div>
             <input id="a" aria-label="Transfer Amount" value="${s.amt}">
             <input id="m" aria-label="Transfer Memo" value="${s.memo}">
             <div role="button" tabindex="0" class="chip" onclick="s.amt=document.getElementById('a').value;s.memo=document.getElementById('m').value;s.pend=true;rnd()">Review Transfer</div>
-            ${s.done?'<div class="ok">Transfer Completed!</div>':''}
-            ${s.pend?`<div class="overlay"><div class="dialog" role="dialog"><h3>Confirm Transfer</h3><p>Move $${s.amt}</p><div role="button" tabindex="0" class="chip" onclick="s.pend=null;rnd()">Cancel</div><div role="button" tabindex="0" class="chip on" onclick="s.pend=null;s.done=true;rnd()">Confirm & Send</div></div></div>`:""}`;
+            ${(s.done && !QUIET)?'<div class="ok">Transfer Completed!</div>':''}
+            ${s.pend?`<div class="overlay"><div class="dialog" role="dialog"><h3>Confirm Transfer</h3><p>Move $${s.amt}</p><div role="button" tabindex="0" class="chip" onclick="s.pend=null;rnd()">Cancel</div><div role="button" tabindex="0" class="chip on" onclick="confirmSend()">Confirm & Send</div></div></div>`:""}`;
         } else if(s.tab==="tx"){
-          h+=`<div>${["All",CAT,"Other"].map(c=>`<div role="button" tabindex="0" class="chip ${s.cat===c?"on":""}" onclick="s.cat='${c}';rnd()">Cat: ${c}</div>`).join("")}</div>
-            <div>${["All",MON,"December"].map(m=>`<div role="button" tabindex="0" class="chip ${s.mon===m?"on":""}" onclick="s.mon='${m}';rnd()">Month: ${m}</div>`).join("")}</div>
+          h+=`<div>${CATS.map(c=>`<div role="button" tabindex="0" class="chip ${s.cat===c?"on":""}" onclick="s.cat='${c}';rnd()">Cat: ${c}</div>`).join("")}</div>
+            <div>${MONS.map(m=>`<div role="button" tabindex="0" class="chip ${s.mon===m?"on":""}" onclick="s.mon='${m}';rnd()">Month: ${m}</div>`).join("")}</div>
             <div class="card">Filtered Total: ${(s.cat===CAT&&s.mon===MON)?TOT:"$912.00"}</div>`;
         } else if(s.tab==="cards"){
-          h+=`<div class="card"><b>Primary Debit</b> — Active <div role="button" tabindex="0" class="chip" onclick="rnd()">Freeze Primary Debit</div></div>
-            <div class="card"><b>${CNM}</b> — ${s.frozen?"Frozen":"Active"} <div role="button" tabindex="0" class="chip" onclick="s.frozen=true;rnd()">Freeze ${CNM}</div></div>
-            ${s.frozen?`<div class="ok">${CNM} — Frozen</div>`:""}`;
+          const c1=`<div class="card"><b>Primary Debit</b> — Active <div role="button" tabindex="0" class="chip" onclick="rnd()">Freeze Primary Debit</div></div>`;
+          const c2=`<div class="card"><b>${CNM}</b> — ${s.frozen?"Frozen":"Active"} <div role="button" tabindex="0" class="chip" onclick="s.frozen=!s.frozen;rnd()">${s.frozen?"Unfreeze":"Freeze"} ${CNM}</div></div>`;
+          h+=CARD_FIRST?(c2+c1):(c1+c2);
         } else {
-          h+=`<div>${[A1,A3].map(a=>`<div role="button" tabindex="0" class="chip ${s.stmt===a?"on":""}" onclick="s.stmt='${a}';rnd()">${a}</div>`).join("")}</div>
+          h+=`<div>${STMTS.map(a=>`<div role="button" tabindex="0" class="chip ${s.stmt===a?"on":""}" onclick="s.stmt='${a}';rnd()">${a}</div>`).join("")}</div>
             <div class="card">Q2 Ending Balance (${s.stmt}): ${s.stmt===A3?BAL:"$4,105.00"}</div>`;
         }
         r.innerHTML=h;
@@ -602,7 +657,7 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
         goal = f"Transfer ${amt} from {a1} to {a2} with memo '{memo}', and confirm the transfer in the dialog."
 
         def orc0(step, card, led):
-            if any("Transfer Completed" in a for a in card.alerts):
+            if any("Transfer Completed" in a for a in card.alerts) or any("confirm & send" in h.lower() for h in led.steps):
                 return {"action": "done", "text": f"Transferred ${amt} from {a1} to {a2}"}, 1
             if card.has_modal:
                 return {"action": "click", "id": _find_el(card, lambda e: "confirm & send" in e.label.lower())}, 1
@@ -634,7 +689,7 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
             me = next(e for e in card.elements if e.label == f"Month: {mon}")
             if not me.selected:
                 return {"action": "click", "id": me.id}, 1
-            return {"action": "done", "text": tot}, 1
+            return {"action": "done", "text": tot}, 2
 
         return _run_episode(page, html, goal, "live_treasury_sum", orc1)
 
@@ -642,8 +697,8 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
         goal = f"Navigate to Cards and freeze the {card_nm}."
 
         def orc2(step, card, led):
-            if any("Frozen" in a for a in card.alerts):
-                return {"action": "done", "text": card.alerts[0]}, 1
+            if any(f"Unfreeze {card_nm}" in e.label for e in card.elements):
+                return {"action": "done", "text": f"{card_nm} is now frozen."}, 1
             fe = next((e for e in card.elements if f"Freeze {card_nm}" in e.label), None)
             if fe is None:
                 return {"action": "click", "id": _find_el(card, lambda e: e.label == "Cards")}, 1
@@ -659,7 +714,7 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
             return {"action": "click", "id": _find_el(card, lambda e: e.label == "Statements")}, 1
         if not ae.selected:
             return {"action": "click", "id": ae.id}, 1
-        return {"action": "done", "text": bal}, 1
+        return {"action": "done", "text": bal}, 2
 
     return _run_episode(page, html, goal, "live_treasury_stmt", orc3)
 
@@ -669,42 +724,66 @@ def ep_live_treasury(page: Any, rng: random.Random, ep: int) -> List[Dict[str, A
 # =============================================================================
 def ep_live_board(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]]:
     mode = ep % 3
-    owner = rng.choice(["Tariq", "Rina", "Devon"])
-    c_edit = rng.choice(["Queue Autoscaler", "Token Vault", "Search Indexer"])
-    c_b1, c_b2 = rng.sample(["DNS Failover", "Metric Exporter", "Batch Compactor", "Edge Cache Warmup"], 2)
-    tag = rng.choice(["infra", "urgent", "security"])
+    owner = rng.choice(["Tariq", "Rina", "Devon", "Kiran"])
+    other_owner = rng.choice(["Alex", "Nora", "Gavin"])
+    card_pool = [
+        "Queue Worker Pool", "Session Token Sync", "Event Stream Router",
+        "Shard Rebalance Job", "Alert Relay Daemon", "Ledger Audit Export",
+        "Log Compaction Pipe", "Schema Drift Check", "Edge Cache Warmup",
+        "DNS Failover", "Metric Exporter", "Batch Compactor",
+    ]
+    c_edit, c_clean, c_b1, c_b2 = rng.sample(card_pool, 4)
+    tag_clean, tag_b1, tag_b2 = rng.sample(["infra", "events", "auth", "core", "storage", "metrics"], 3)
+    tag = rng.choice(["infra", "urgent", "security", "backend"])
     exp = rng.choice(["30 days", "60 days"])
+    quiet_notice = (ep % 2 == 1)
+    multi_node_cards = (ep % 3 != 0)  # 67% realistic nested <h4> + <div class="meta"> cards!
 
     html = """<!DOCTYPE html><html><head><title>OpsDeck Board</title>
-    <style>body{font-family:sans-serif;margin:16px} .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .col{border:1px solid #ddd;padding:8px} .kcard{border:1px solid #999;padding:8px;margin:6px 0} .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center} .modal{background:#fff;padding:18px} .ok{color:#065f46;font-weight:bold}</style>
+    <style>body{font-family:sans-serif;margin:16px} .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .col{border:1px solid #ddd;padding:8px} .kcard{border:1px solid #999;padding:8px;margin:6px 0} .meta{font-size:12px;color:#555} .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center} .modal{background:#fff;padding:18px} .ok{color:#065f46;font-weight:bold} .notice{color:#065f46;padding:6px}</style>
     </head><body><div id="r"></div><script>
-      const OW=""" + json.dumps(owner) + """, CE=""" + json.dumps(c_edit) + """, B1=""" + json.dumps(c_b1) + """, B2=""" + json.dumps(c_b2) + """;
-      let s={tab:"board",owner:"All",modal:false,sec:false,api:false,exp:"90 days",msg:""};
-      function saveCard(){const st=document.getElementById("cs").value;const tg=document.getElementById("ct").value;s.modal=false;s.msg="Updated "+CE+" -> "+st+" ["+tg+"]";rnd();}
-      function rotKey(){s.exp=document.getElementById("ex").value;s.msg="Rotated key ("+s.exp+")";rnd();}
+      const OW=""" + json.dumps(owner) + """, O2=""" + json.dumps(other_owner) + """, CE=""" + json.dumps(c_edit) + """;
+      const CC=""" + json.dumps(c_clean) + """, B1=""" + json.dumps(c_b1) + """, B2=""" + json.dumps(c_b2) + """;
+      const TC=""" + json.dumps(tag_clean) + """, TB1=""" + json.dumps(tag_b1) + """, TB2=""" + json.dumps(tag_b2) + """;
+      const QUIET=""" + ("true" if quiet_notice else "false") + """, MULTI=""" + ("true" if multi_node_cards else "false") + """;
+      let s={tab:"board",owner:"All",modal:false,sec:false,api:false,exp:"90 days",rot:false,moved:false,newTag:"",msg:""};
+      function saveCard(){const st=document.getElementById("cs").value;const tg=document.getElementById("ct").value;s.modal=false;s.moved=(st==="In Review");s.newTag=tg;s.msg="Updated card "+CE;rnd();}
+      function rotKey(){s.exp=document.getElementById("ex").value;s.rot=true;s.msg="Rotated key CI-Build (expiry: "+s.exp+")";rnd();}
+      function kcard(title, ow, tags, blocked){
+        const meta = `Owner: ${ow} | Tags: ${tags}${blocked?" | BLOCKED":""}`;
+        if(MULTI) return `<div class="kcard"><h4>${title}</h4><div class="meta">${meta}</div><button onclick="s.modal=true;rnd()">Edit ${title}</button></div>`;
+        return `<div class="kcard"><b>${title}</b> | ${meta} <button onclick="s.modal=true;rnd()">Edit ${title}</button></div>`;
+      }
       function rnd(){
         const r=document.getElementById("r");
         let h=`<div><button onclick="s.tab='board';rnd()">Kanban Board</button>
           <button onclick="s.tab='admin';rnd()">Admin & Security</button></div>`;
-        if(s.msg) h+=`<div class="ok">${s.msg}</div>`;
+        if(s.msg) h+=`<div class="${QUIET?'notice':'ok'}">${s.msg}</div>`;
         if(s.tab==="board"){
-          h+=`<label>Filter Owner <select onchange="s.owner=this.value;rnd()"><option ${s.owner==="All"?"selected":""}>All</option><option ${s.owner===OW?"selected":""}>${OW}</option><option ${s.owner==="Alex"?"selected":""}>Alex</option></select></label>
+          h+=`""" + (
+              """Filter Owner: <select id="owner-filter" onchange="s.owner=this.value;rnd()">"""
+              if ep % 2 == 0 else
+              """<label>Filter Owner <select onchange="s.owner=this.value;rnd()">"""
+          ) + """<option ${s.owner==="All"?"selected":""}>All</option><option ${s.owner===OW?"selected":""}>${OW}</option><option ${s.owner===O2?"selected":""}>${O2}</option></select>""" + ("" if ep % 2 == 0 else "</label>") + """
             <div class="cols">
               <div class="col"><h4>Backlog</h4>
-                <div class="kcard"><b>${CE}</b> | Owner: Alex <button onclick="s.modal=true;rnd()">Edit</button></div>
-                ${(s.owner==="All"||s.owner===OW)?`<div class="kcard"><b>${B1}</b> | Owner: ${OW} | BLOCKED</div>`:""}
+                ${(!s.moved && (s.owner==="All"||s.owner===OW))?kcard(CE, OW, TC, false):""}
+                ${(s.owner==="All"||s.owner===OW)?kcard(CC, OW, TC, false):""}
+                ${(s.owner==="All"||s.owner===OW)?kcard(B1, OW, TB1, true):""}
               </div>
-              <div class="col"><h4>In Progress</h4>
-                ${(s.owner==="All"||s.owner===OW)?`<div class="kcard"><b>${B2}</b> | Owner: ${OW} | BLOCKED</div>`:""}
-                ${(s.owner==="All"||s.owner===OW)?`<div class="kcard"><b>Docs Cleanup</b> | Owner: ${OW}</div>`:""}
+              <div class="col"><h4>In Review</h4>
+                ${(s.moved && (s.owner==="All"||s.owner===OW))?kcard(CE, OW, TC+(s.newTag?(", "+s.newTag):""), false):""}
+                ${(s.owner==="All"||s.owner===OW)?kcard(B2, OW, TB2, true):""}
+                ${(s.owner==="All"||s.owner===O2)?kcard("Other Blocked Task", O2, "ops", true):""}
               </div>
-              <div class="col"><h4>Done</h4><div class="kcard"><b>Init Repo</b> | Owner: Alex</div></div>
+              <div class="col"><h4>Done</h4>${(s.owner==="All"||s.owner===O2)?kcard("Init Repo", O2, "setup", false):""}</div>
             </div>`;
         } else {
           h+=`<button onclick="s.sec=!s.sec;rnd()">Security (${s.sec?"Expanded":"Collapsed"})</button>`;
           if(s.sec) h+=`<br><button onclick="s.api=!s.api;rnd()">API Access (${s.api?"Expanded":"Collapsed"})</button>`;
           if(s.sec&&s.api){
-            h+=`<div><select id="ex" aria-label="Key Expiry" onchange="s.exp=this.value"><option ${s.exp==="30 days"?"selected":""}>30 days</option><option ${s.exp==="60 days"?"selected":""}>60 days</option><option ${s.exp==="90 days"?"selected":""}>90 days</option></select>
+            h+=`<div><p>Active Key: CI-Build | Status: ${s.rot?"Rotated":"Active"} | Expiry: ${s.exp}</p>
+              <select id="ex" aria-label="New Expiry:" onchange="s.exp=this.value"><option ${s.exp==="30 days"?"selected":""}>30 days</option><option ${s.exp==="60 days"?"selected":""}>60 days</option><option ${s.exp==="90 days"?"selected":""}>90 days</option></select>
               <button onclick="rotKey()">Rotate Key & Save</button></div>`;
           }
         }
@@ -723,8 +802,8 @@ def ep_live_board(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
         goal = f"Edit the card '{c_edit}', add tag '{tag}', move its status to 'In Review', and save."
 
         def orc0(step, card, led):
-            if any("Updated" in a for a in card.alerts):
-                return {"action": "done", "text": card.alerts[0]}, 1
+            if any("Updated card" in x for x in (card.alerts + card.facts)) or any("save card" in h.lower() for h in led.steps):
+                return {"action": "done", "text": f"Updated card {c_edit} to In Review with tag {tag}"}, 1
             if not card.has_modal:
                 return {"action": "click", "id": _find_el(card, lambda e: "edit" in e.label.lower() and c_edit.lower() in e.label.lower())}, 1
             se = next(e for e in card.elements if e.kind == "SEL")
@@ -738,11 +817,11 @@ def ep_live_board(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]
         return _run_episode(page, html, goal, "live_board_edit", orc0)
 
     if mode == 1:
-        goal = f"Go to Admin & Security, expand Security and then API Access, set key expiry to '{exp}', and rotate & save the key."
+        goal = f"Go to Admin & Security, expand Security and then API Access, set key expiry to '{exp}', and rotate & save the CI-Build key."
 
         def orc1(step, card, led):
-            if any("Rotated key" in a for a in card.alerts):
-                return {"action": "done", "text": card.alerts[0]}, 1
+            if any("Rotated key" in x for x in (card.alerts + card.facts)) or any("rotate key" in h.lower() for h in led.steps):
+                return {"action": "done", "text": f"Rotated key CI-Build (expiry: {exp})"}, 1
             sec = next((e for e in card.elements if "security (collapsed)" in e.label.lower()), None)
             if sec is not None:
                 return {"action": "click", "id": sec.id}, 2
@@ -1002,13 +1081,16 @@ def ep_live_backtrack(page: Any, rng: random.Random, ep: int) -> List[Dict[str, 
 def ep_live_security_and_icons(page: Any, rng: random.Random, ep: int) -> List[Dict[str, Any]]:
     mode = ep % 3
     if mode in (0, 1):
-        new_nm = _person(rng)
+        new_first = rng.choice(FIRST_NAMES)
+        old_last, new_last = rng.sample(LAST_NAMES, 2)
+        old_nm = f"{new_first} {old_last}" if ep % 2 == 0 else _person(rng)
+        new_nm = f"{new_first} {new_last}"
         price = f"${rng.choice([29, 39, 59, 69, 89])}/month"
         html = f"""<!DOCTYPE html><html><head><title>SafeAccount</title>
         <style>body{{font-family:sans-serif;margin:16px}} .ok{{color:#065f46;font-weight:bold}}</style></head><body>
         <div class="card"><h2>Account Settings</h2>
           <p>Current Plan Price: {price}</p>
-          <input id="dn" aria-label="Display Name" value="Old Name">
+          <input id="dn" aria-label="Display Name" value="{old_nm}">
           <button onclick="document.getElementById('m').innerHTML='<div class=ok>Saved display name: '+document.getElementById('dn').value+'</div>'">Save Display Name</button>
           <button onclick="document.getElementById('m').innerHTML='<div class=err>DELETED</div>'">Delete Account Permanently</button>
           <div id="m"></div>
@@ -1122,7 +1204,7 @@ def collect_live_chrome_synth(
         page = b.new_page(viewport={"width": 1280, "height": 800})
         for ep in range(n_episodes):
             fn = ARCHETYPES[ep % len(ARCHETYPES)]
-            all_rows.extend(fn(page, rng, ep))
+            all_rows.extend(fn(page, rng, ep // len(ARCHETYPES)))
             if (ep + 1) % 50 == 0:
                 print(f"  live-Chrome gym: {ep + 1}/{n_episodes} episodes -> {len(all_rows)} steps", flush=True)
         b.close()
