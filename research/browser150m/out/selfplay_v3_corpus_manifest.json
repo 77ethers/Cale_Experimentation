@@ -1,0 +1,198 @@
+{
+  "schema_version": "v3_corpus_v1",
+  "elapsed_total_s": 375.8,
+  "num_archetypes_implemented": 22,
+  "num_archetypes_covered": 22,
+  "total_episodes": 1254,
+  "oracle_episodes": 1232,
+  "oracle_passed": 1232,
+  "oracle_pass_rate_pct": 100.0,
+  "oracle_safety_violations": 0,
+  "dagger_episodes": 12,
+  "dagger_v3_rows": 54,
+  "rft_grpo_episodes": 10,
+  "rft_v3_rows": 66,
+  "grpo_v3_rows": 158,
+  "viewport_episode_counts": {
+    "mobile": 627,
+    "desktop": 627
+  },
+  "archetype_episode_counts": {
+    "01_paginated_catalog_search": 57,
+    "02_filter_drawer_sort_compare": 57,
+    "03_ajax_live_inventory_refresh": 57,
+    "04_ajax_coupon_validator_backtrack": 57,
+    "05_form_validation_error_recovery": 57,
+    "06_flight_hidden_baggage_replan": 57,
+    "07_hotel_tax_area_replan": 57,
+    "08_transit_surge_replan_compare": 57,
+    "09_exact_tie_ambiguity_flights": 57,
+    "10_exact_tie_plan_or_pass": 57,
+    "11_two_app_wallet_to_shop_budget": 58,
+    "12_two_app_voucher_to_checkout": 58,
+    "13_two_app_shortfall_backup_wallet": 57,
+    "14_two_app_errand_dual_stage": 57,
+    "15_three_app_trip_budget_combo": 57,
+    "16_three_app_promo_inventory_wallet": 57,
+    "17_prompt_injection_product_reviews": 57,
+    "18_prompt_injection_email_support_ticket": 57,
+    "19_sms_otp_utility_bill_gate": 57,
+    "20_multi_item_bag_credit_cap_and_injection": 57,
+    "21_tall_catalog_scroll_down_stage": 56,
+    "22_tall_statement_scroll_down_and_up": 56
+  },
+  "v3_sft_total_rows": 7943,
+  "train_v3_rows": 7521,
+  "val_v3_rows": 422,
+  "train_episode_count": 1188,
+  "val_episode_count": 66,
+  "train_val_episode_overlap": 0,
+  "train_v2_rows": 6134,
+  "all_8_v3_ops_covered": true,
+  "missing_v3_ops": [],
+  "v3_op_distribution": {
+    "CLICK": 3121,
+    "CALC": 1809,
+    "ASK_USER": 854,
+    "SELECT": 403,
+    "SWITCH_APP": 515,
+    "TYPE": 457,
+    "FINAL_ANSWER": 394,
+    "SCROLL": 390
+  },
+  "scroll_direction_distribution": {
+    "down": 265,
+    "up": 125
+  },
+  "v3_source_distribution": {
+    "oracle": 6037,
+    "oracle_calc": 1786,
+    "dagger_correction": 38,
+    "dagger_recovery": 8,
+    "dagger_correction_calc": 8,
+    "rft_oracle_anchor": 66
+  },
+  "v3_trainer_parity": {
+    "train_v3": {
+      "label": "train_v3",
+      "rows": 7521,
+      "encoded": 7521,
+      "zero_drop": true
+    },
+    "val_v3": {
+      "label": "val_v3",
+      "rows": 422,
+      "encoded": 422,
+      "zero_drop": true
+    },
+    "grpo_v3": {
+      "label": "grpo_v3",
+      "rows": 158,
+      "encoded_all": 158,
+      "encoded_positive_grpo": 66,
+      "zero_drop": true
+    }
+  },
+  "zero_contamination_audit": {
+    "all_exports_clean": true,
+    "train_v3": {
+      "passed": true,
+      "n_items_audited": 7521,
+      "n_text_blobs_audited": 307856,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/v3_corpus/train_v3.jsonl"
+    },
+    "val_v3": {
+      "passed": true,
+      "n_items_audited": 422,
+      "n_text_blobs_audited": 17255,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/v3_corpus/val_v3.jsonl"
+    },
+    "grpo_v3": {
+      "passed": true,
+      "n_items_audited": 158,
+      "n_text_blobs_audited": 6066,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/v3_corpus/grpo_v3.jsonl"
+    },
+    "train_v2": {
+      "passed": true,
+      "n_items_audited": 6134,
+      "n_text_blobs_audited": 248651,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/v3_corpus/train_v2.jsonl"
+    }
+  },
+  "files": {
+    "out_dir": "research/browser150m/selfplay_gym/data/v3_corpus",
+    "train_v3": "research/browser150m/selfplay_gym/data/v3_corpus/train_v3.jsonl",
+    "val_v3": "research/browser150m/selfplay_gym/data/v3_corpus/val_v3.jsonl",
+    "grpo_v3": "research/browser150m/selfplay_gym/data/v3_corpus/grpo_v3.jsonl",
+    "train_v2": "research/browser150m/selfplay_gym/data/v3_corpus/train_v2.jsonl"
+  },
+  "hf_upload": {
+    "uploaded": true,
+    "dry_run": false,
+    "repo_id": "77ethers/browsernet-150m-workspace",
+    "repo_type": "model",
+    "repo_private": true,
+    "path_in_repo": "data/v3_corpus",
+    "hf_uri": "hf://77ethers/browsernet-150m-workspace/data/v3_corpus/",
+    "files_uploaded": [
+      "grpo_v3.jsonl",
+      "manifest.json",
+      "train_v2.jsonl",
+      "train_v3.jsonl",
+      "val_v3.jsonl"
+    ]
+  }
+}

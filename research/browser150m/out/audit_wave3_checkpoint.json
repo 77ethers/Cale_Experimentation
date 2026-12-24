@@ -1,0 +1,52 @@
+{
+  "auditor": "verifier",
+  "wave": "Wave-3_and_3B_PreTraining_Audit",
+  "verdict": "PASS_ALL_3_SIGNED_OFF",
+  "git_diff_clean": true,
+  "combined_forbidden_tokens_checked": 188,
+  "part1_arch_inventor_59": {
+    "verdict": "PASS",
+    "files_audited": [
+      "research/browser150m/model_v3/browser_brain_v3.py",
+      "research/browser150m/model_v3/v3_encoder.py",
+      "research/browser150m/model_v3/train_v3_gpu.py",
+      "research/browser150m/model_v3/launch_v3_hf_job.py",
+      "research/browser150m/model_v3/test_v3_model.py"
+    ],
+    "html_physics_masks_general": true,
+    "zero_app_hardcoding_and_zero_forb_hits": true,
+    "test_v3_model_repro": "3/3 PASS (test_same_app_url, test_html_physics_masks_direct_and_act_step, test_qat_symmetric_and_init_ckpt_roundtrip)"
+  },
+  "part2_selfplay_gym_55_60": {
+    "verdict": "PASS",
+    "files_audited": [
+      "research/browser150m/selfplay_gym/archetypes_scroll.py",
+      "research/browser150m/selfplay_gym/archetypes_c.py",
+      "research/browser150m/out/selfplay_v3_corpus_w3b_manifest.json",
+      "research/browser150m/selfplay_gym/data/v3_corpus_w3b/*.jsonl"
+    ],
+    "raw_file_forb_hits_all_4_jsonls": 0,
+    "code_forb_and_app_hits": 0,
+    "train_v3_rows_encoded": "9790/9790 (28/28 archetypes, 1431 eps, bad_ctrl=0, dis=0, bad_app=0)",
+    "val_v3_rows_encoded": "493/493 (28/28 archetypes, 72 eps, bad_ctrl=0, dis=0, bad_app=0)",
+    "grpo_v3_rows_encoded": "476/476 all, 131/131 positive-advantage gated (bad_ctrl=0, dis=0, bad_app=0)",
+    "train_val_episode_overlap": 0,
+    "val_grpo_episode_overlap": 0,
+    "test_selfplay_gym_repro": "PASS (84 fresh episodes across 28/28 archetypes, 188-token sensitivity)"
+  },
+  "part3_state_architect_56": {
+    "verdict": "PASS",
+    "files_audited": [
+      "research/browser150m/v3_engine/v3_policy.py",
+      "research/browser150m/v3_engine/eval_v3_all_suites.py",
+      "research/browser150m/out/v3_eval_*.json"
+    ],
+    "native_calc_only_strictly_model_equations_only": true,
+    "unsolicited_calc_notes_across_55_native_calc_tasks": 0,
+    "m2_07_native_calc_trace_verified": "PASS via internal_calcs=['1080 - 880 = 200']",
+    "zero_app_hardcoding_and_zero_forb_hits": true,
+    "all_9_v3_eval_jsons_match_reported_scores": true,
+    "test_v3_engine_repro": "8/8 PASS",
+    "minor_advisory": "Log `native_calc_only` inside `v3_runtime_config` in eval_v3_all_suites.py:153-163 for complete JSON config metadata."
+  }
+}

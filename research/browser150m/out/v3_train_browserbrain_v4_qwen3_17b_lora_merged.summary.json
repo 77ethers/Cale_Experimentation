@@ -1,0 +1,42 @@
+{
+  "preset": "qwen3_17b",
+  "hf_repo": "Qwen/Qwen3-1.7B",
+  "lora_r": 32,
+  "lora_alpha": 64.0,
+  "trainable_params": 34865152,
+  "total_params": 1755440128,
+  "qat_w4": true,
+  "qat_symmetric": true,
+  "train_jsonl": "data/v4_corpus/train_v4.jsonl",
+  "val_jsonl": "data/v4_corpus/val_v4.jsonl",
+  "n_train_encoded": 5885,
+  "n_val_encoded": 272,
+  "leak_check_passed": true,
+  "history": [
+    {
+      "val_loss": 0.0912,
+      "val_ppl": 1.095,
+      "epoch": 1,
+      "train_loss": 0.5338,
+      "elapsed_s": 574.5
+    },
+    {
+      "val_loss": 0.0723,
+      "val_ppl": 1.075,
+      "epoch": 2,
+      "train_loss": 0.1026,
+      "elapsed_s": 1191.2
+    },
+    {
+      "val_loss": 0.0715,
+      "val_ppl": 1.074,
+      "epoch": 3,
+      "train_loss": 0.0714,
+      "elapsed_s": 1809.9
+    }
+  ],
+  "best_val_loss": 0.0715,
+  "global_steps": 552,
+  "completed_epoch": 3,
+  "total_epochs": 3
+}

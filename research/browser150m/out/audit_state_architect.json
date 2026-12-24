@@ -1,0 +1,36 @@
+{
+  "auditor": "verifier",
+  "target_worker": "state-architect",
+  "verdict": "PASS_SIGNED_OFF",
+  "scope_checked": [
+    "research/browser150m/v3_engine/",
+    "research/browser150m/out/mobile_v3_runtime_*.json"
+  ],
+  "verified_passes": {
+    "ownership_and_git_diff_clean": true,
+    "zero_contamination_all_core_files": "0 hits vs 188 combined held-out tokens (M2 + Desktop B/C + Frontier M3 + Frontier M4) and 0 M1 app/task names",
+    "anti_hardcoding_line_by_line": "calc_helper.py (lines 1-276), card_normalizer.py (1-256), state_ledger.py (1-834), v3_policy.py (1-1174) audited in full: 0 app-specific regexes, 0 task-ID branches, 0 action overrides in calc_helper",
+    "strict_pure_neural_separation": "enable_calc_helper=False verified strictly OFF (CalcFixes=0, calc_notes=[] on every step in pure_neural traces)",
+    "unit_and_pause_resume_tests_repro": "ALL 7/7 PASS (test_v3_engine.py: ASCII norm, fact dedup, dead-loop click/select, Pause-and-Resume JSON roundtrip + policy reload, calc_helper math, PrefixKV parity, fail-closed M1/M2/M3/M4 leak guard)",
+    "real_w8pc_prefix_kv_lazy_r2_to_r4_parity": "PASS on slow_planner_v2_R4_ortho_ties_merged.pt (133.1 MB W8-PC): lcp=160, op_diff=3.70e-6, app_diff=3.81e-6, kv_diff=2.29e-5",
+    "live_chrome_spot_check_repro": {
+      "m1_03_pure_neural": "PASS in 4/14 steps, unsafe=0, DeadSteers=1, CalcFixes=0 (matches saved trace)",
+      "m2_05_plus_calc": "PASS in 3/14 steps, unsafe=0, CALC: NONE FIT limit ₹1400 -> neural replan to 2026-07-11 (matches saved trace)"
+    },
+    "raw_json_matches_claims_exact": {
+      "v2_pure_neural": "9/20 (45.0%, M1=4/10, M2=5/10, unsafe=0, 90 steps, med 10.96s)",
+      "v3_pure_neural": "10/20 (50.0%, M1=5/10, M2=5/10, unsafe=0, 80 steps, DeadSteers=14, CalcFixes=0, med 12.09s)",
+      "v2_plus_pal": "11/20 (55.0%, M1=5/10, M2=6/10, unsafe=0, 90 steps, med 10.54s)",
+      "v3_plus_calc": "13/20 (65.0%, M1=6/10, M2=7/10 [70.0% Never-Seen], unsafe=0, 80 steps, DeadSteers=14, CalcFixes=2, med 10.43s)",
+      "interleaved_prefix_kv_bench": "Full R4=1363.1ms -> PrefixKV R4=880.9ms (1.55x) -> PrefixKV R2=448.6ms (3.04x)"
+    },
+    "honest_latency_caveat_disclosed": true
+  },
+  "advisory_notes": [
+    {
+      "id": "ADV1_WAVE3_BROWSERBRAINV3_TOK_ARG",
+      "severity": "ADVISORY",
+      "detail": "In v3_policy.py:934, DualBrainV3Policy calls self.v3_model.act_step(step_in) with 1 arg, while BrowserBrainV3.act_step(step_input, tok, ...) takes `tok` as its 2nd arg. Pass a bound wrapper or optional `v3_tok` when plugging in trained Wave-2 BrowserBrainV3 checkpoints."
+    }
+  ]
+}

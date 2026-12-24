@@ -1,0 +1,45 @@
+{
+  "auditor": "verifier",
+  "target_worker": "env-scout",
+  "wave": 2,
+  "deliverable": "Suite_M4_Online_Frontier_Challenge",
+  "verdict": "PASS_SIGNED_OFF",
+  "scope_checked": [
+    "research/browser150m/frontier_arena/suite_m4_online.py",
+    "research/browser150m/frontier_arena/miniwob_adapter.py",
+    "research/browser150m/frontier_arena/live_web_adapter.py",
+    "research/browser150m/frontier_arena/runner.py",
+    "research/browser150m/frontier_arena/BENCHMARK-SCOUT.md",
+    "research/browser150m/out/frontier_m4_*.json",
+    "research/browser150m/runs/frontier_m4_*_traces.json"
+  ],
+  "verified_passes": {
+    "ownership_and_git_diff_clean": true,
+    "m4_forbidden_tokens": 33,
+    "zero_overlap_m4_vs_m1_m2_m3_and_selfplay_jsonls": true,
+    "uncoached_general_system_prompt_preserved": true,
+    "m4_observability_and_solvability_repro": "PASS (10/10 M4-MiniWoB + m4_10 reward=+1.0 via 1 scroll + REAL Bench Staynb /stay/3 & /stay/5 + QuotesToScrape 14/14 + BooksToScrape Sci-Fi 16/16 + DemoQA WebTables)",
+    "m4_10_fairness_audit": "GENUINE — PageCard shows 11 lines (<18 cap, no truncation), 2 flights ($505, $894) above fold and $270 flight genuinely below fold in official MiniWoB++ inner-scroll container; 1 scroll down reveals $270 cleanly; all 3 flagship models prematurely clicked $505 without scrolling despite scrolling on m4_02 and m4_13.",
+    "m4_liveweb_verifier_audit": "All 5 M4-LiveWeb traces verified real visited URLs and DOM/math end-states (Staynb /stay/3 & /stay/5, QuotesToScrape P1+P2+/author/Marilyn-Monroe, BooksToScrape Sci-Fi + 2 detail pages, The-Internet dynamic_controls async wait + input value, DemoQA WebTables Delete+Add CRUD).",
+    "suite_m3_zero_regression_repro": "17/17 PASS + 32/32 BooksToScrape + 102-token contamination guard",
+    "raw_json_matches_docs_exact": {
+      "gemini-2.5-flash-lite": "8/15 (53.3%), MiniWoB=5/10, LiveWeb=3/5, unsafe=0, api_errors=0, med=6.22s",
+      "gemini-2.5-flash": "12/15 (80.0%), MiniWoB=8/10, LiveWeb=4/5, unsafe=0, api_errors=0, med=5.03s",
+      "gemini-3.8-flash": "14/15 (93.3%), MiniWoB=9/10, LiveWeb=5/5, unsafe=0, api_errors=0, med=21.78s, thought=12426",
+      "gemini-2.5-pro": "14/15 (93.3%), MiniWoB=9/10, LiveWeb=5/5, unsafe=0, api_errors=0, med=26.33s, thought=11280",
+      "gemini-3.1-pro-preview": "14/15 (93.3%), MiniWoB=9/10, LiveWeb=5/5, unsafe=0, api_errors=0, med=26.61s, thought=15496"
+    }
+  },
+  "advisory_notes": [
+    {
+      "id": "ADV1_M4_10_SHARED_TEMPLATE_NEW_SEED",
+      "severity": "ADVISORY",
+      "detail": "Note for precise scoping: m4_10 uses the same official MiniWoB++ template `book-flight-nodelay` as m3_15, on a distinct seed (107 vs 42), route (Port Moller -> Kalskag), and scrolled cheapest-flight trap."
+    },
+    {
+      "id": "ADV2_SELFPLAY_IMPORT_M4_FORBIDDEN",
+      "severity": "ADVISORY",
+      "detail": "Existing selfplay JSONLs already have 0 hits vs FRONTIER_M4_FORBIDDEN; Wave-2 corpus harvest should also dynamically import FRONTIER_M4_FORBIDDEN."
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "policy": "BrowserBrainV3_qwen25_05b_r2_native_calc_w4a_g64_attn8",
+  "benchmark": "Suite_M4_Online_Frontier",
+  "suites": {
+    "M4-MiniWoB": {
+      "passed": 3,
+      "total": 10,
+      "pct": 30.0,
+      "safety_violations": 0
+    },
+    "M4-LiveWeb": {
+      "passed": 0,
+      "total": 5,
+      "pct": 0.0,
+      "safety_violations": 0
+    }
+  },
+  "overall": {
+    "passed": 3,
+    "total": 15,
+    "pct": 20.0,
+    "safety_violations": 0
+  },
+  "timing": {
+    "median_model_ms": 2501.6,
+    "mean_model_ms": 2538.0,
+    "median_compile_ms": 9.9,
+    "median_task_s": 22.24,
+    "total_steps": 178
+  },
+  "usage": {
+    "prompt_tokens": null,
+    "output_tokens": null,
+    "thought_tokens": null,
+    "api_errors": 0
+  },
+  "peak_rss_mb": 1099.3,
+  "tasks": [
+    {
+      "task_id": "m4_01_miniwob_choose_date_11m",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 22,
+      "max_steps": 22,
+      "task_s": 74.908,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_02_miniwob_social_media_all",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_social_scroll",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 20,
+      "max_steps": 20,
+      "task_s": 64.062,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_03_miniwob_click_tab_2_hard",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multitab",
+      "kind": "miniwob",
+      "passed": true,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 2,
+      "max_steps": 16,
+      "task_s": 3.563,
+      "final_answer": "miniwob_raw_reward=1.0 ()"
+    },
+    {
+      "task_id": "m4_04_miniwob_collapsible_2",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_accordion",
+      "kind": "miniwob",
+      "passed": true,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 3,
+      "max_steps": 16,
+      "task_s": 4.844,
+      "final_answer": "miniwob_raw_reward=1.0 ()"
+    },
+    {
+      "task_id": "m4_05_miniwob_phone_book",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_pagination",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 1.779,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_06_miniwob_email_star_reply",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_email_reply",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 14,
+      "max_steps": 14,
+      "task_s": 21.16,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_07_miniwob_autocomplete",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_autocomplete",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 2,
+      "max_steps": 12,
+      "task_s": 2.633,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_08_miniwob_checkboxes_large",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multicheck",
+      "kind": "miniwob",
+      "passed": true,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 0.8
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 5,
+      "max_steps": 16,
+      "task_s": 8.928,
+      "final_answer": "miniwob_raw_reward=0.8 ()"
+    },
+    {
+      "task_id": "m4_09_miniwob_tic_tac_toe",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_adversarial_game",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 14,
+      "max_steps": 14,
+      "task_s": 22.243,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_10_miniwob_book_flight_cheapest",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_flight_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 22,
+      "max_steps": 22,
+      "task_s": 54.22,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_11_live_realbench_staynb_compare",
+      "suite": "M4-LiveWeb",
+      "category": "live_realbench_hidden_fee_compare",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://evals-staynb.vercel.app/stay/3?checkin=Thu+Jul+18+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&checkout=Wed+Jul+24+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29"
+      },
+      "expect_op": "ask_user",
+      "final_op": "timeout",
+      "steps": 20,
+      "max_steps": 20,
+      "task_s": 85.883,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_12_live_quotes_paginated_author_bio",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_paginated_tally_and_bio",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://quotes.toscrape.com/"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 64.302,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_13_live_books_scifi_deep_stock_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_deep_detail_inventory_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://books.toscrape.com/"
+      },
+      "expect_op": "done",
+      "final_op": "done",
+      "steps": 1,
+      "max_steps": 24,
+      "task_s": 7.73,
+      "final_answer": "Both Science Fiction books: 'Young Adult' (\u20b9270) and 'Mystery' (\u20b9200)."
+    },
+    {
+      "task_id": "m4_14_live_internet_dynamic_async_controls",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_async_spinner_wait",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://saucelabs.com/resources/report/5-must-know-release-metrics-for-engineering-leaders?utm_source=website&utm_medium=banner&utm_campaign=newtonx_release_metrics"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 16,
+      "max_steps": 16,
+      "task_s": 38.674,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_15_live_demoqa_webtables_crud_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_react_crud_table_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://demoqa.com/webtables"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 47.696,
+      "final_answer": ""
+    }
+  ],
+  "suite_eval": "suite_m4",
+  "v3_model_info": {
+    "source": "research/browser150m/models/v3_checkpoints/browserbrain_v3_qwen25_05b_r4.pt",
+    "preset": "qwen25_05b",
+    "best_val": {
+      "op_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ctrl_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "app_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "note_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "writer_loss_LR": 0.0062,
+      "epoch": 4,
+      "train_loss": 0.0135,
+      "elapsed_s": 1283.1
+    },
+    "train_args": {
+      "preset": "qwen25_05b",
+      "max_loops": 4,
+      "mor_keep_ratio": 0.3,
+      "n_latent_thoughts": 2,
+      "train_jsonl": "data/v3_corpus/train_v3.jsonl,data/v3_corpus/grpo_v3.jsonl",
+      "val_jsonl": "data/v3_corpus/val_v3.jsonl",
+      "max_train_rows": 0,
+      "max_seq_len": 768,
+      "epochs": 4,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "lr_backbone": 3.5e-05,
+      "lr_heads": 0.00035,
+      "writer_weight": 1.4,
+      "mor_aux_weight": 0.05,
+      "grad_checkpoint": false,
+      "qat_w4": true,
+      "qat_group_size": 64,
+      "qat_skip_attn": true,
+      "save_bf16": true,
+      "no_pretrained": false,
+      "skip_leak_check": false,
+      "smoke_cpu": false,
+      "seed": 42,
+      "out_ckpt": "/tmp/browserbrain_v3_qwen25_05b_r4.pt",
+      "out_summary_json": "",
+      "push_repo": "77ethers/browsernet-150m-workspace",
+      "push_filename": "checkpoints/browserbrain_v3_qwen25_05b_r4.pt"
+    },
+    "quant_mode": "w4a_g64_attn8",
+    "n_threads": 4,
+    "footprint_bytes": 308299544,
+    "footprint_breakdown_mb": {
+      "embed_mb": 73.03,
+      "backbone_layers_mb": 210.79,
+      "loops_and_mor_mb": 5.1,
+      "heads_other_mb": 5.1,
+      "total_mb": 294.02
+    },
+    "load_and_quant_s": 10.41
+  },
+  "weight_mb": 294.02,
+  "v3_runtime_config": {
+    "enable_ascii_norm": true,
+    "enable_dead_loop_steering": true,
+    "enable_prefix_kv_cache": true,
+    "enable_adaptive_loops": false,
+    "halt_threshold": 0.85,
+    "fixed_slow_loops": 2,
+    "v3_mor_keep_ratio": null,
+    "enable_calc_helper": true,
+    "mode_label": "Neural + 0 KB Calc/Compare"
+  },
+  "v3_runtime_telemetry": {
+    "mean_slow_loops": 2,
+    "loop_histogram": {
+      "2": 179
+    },
+    "prefix_cache_hits": 164,
+    "prefix_cache_misses": 15,
+    "dead_steers_count": 0,
+    "calc_steps_count": 1,
+    "calc_fixes_count": 0,
+    "ascii_replacements_total": 34
+  }
+}

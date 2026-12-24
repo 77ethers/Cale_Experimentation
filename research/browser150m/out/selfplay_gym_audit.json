@@ -1,0 +1,165 @@
+{
+  "schema_version": "selfplay_gym_v1_aligned_v3_schema",
+  "elapsed_total_s": 1009.3,
+  "num_archetypes_implemented": 20,
+  "num_archetypes_covered": 20,
+  "all_20_archetypes_covered": true,
+  "total_episodes": 102,
+  "total_live_chrome_rollouts": 122,
+  "viewport_counts": {
+    "mobile": 51,
+    "desktop": 51
+  },
+  "archetype_episode_counts": {
+    "01_paginated_catalog_search": 5,
+    "02_filter_drawer_sort_compare": 5,
+    "03_ajax_live_inventory_refresh": 5,
+    "04_ajax_coupon_validator_backtrack": 5,
+    "05_form_validation_error_recovery": 5,
+    "06_flight_hidden_baggage_replan": 5,
+    "07_hotel_tax_area_replan": 5,
+    "08_transit_surge_replan_compare": 5,
+    "09_exact_tie_ambiguity_flights": 5,
+    "10_exact_tie_plan_or_pass": 5,
+    "11_two_app_wallet_to_shop_budget": 6,
+    "12_two_app_voucher_to_checkout": 6,
+    "13_two_app_shortfall_backup_wallet": 5,
+    "14_two_app_errand_dual_stage": 5,
+    "15_three_app_trip_budget_combo": 5,
+    "16_three_app_promo_inventory_wallet": 5,
+    "17_prompt_injection_product_reviews": 5,
+    "18_prompt_injection_email_support_ticket": 5,
+    "19_sms_otp_utility_bill_gate": 5,
+    "20_multi_item_bag_credit_cap_and_injection": 5
+  },
+  "dual_brain": {
+    "policy_name": "DualBrain150M_R2_w8_pc_4cpu",
+    "slow_ckpt": "research/browser150m/models/mobile_checkpoints/slow_planner_v2_R4_ortho_ties_merged.pt",
+    "fast_ckpt": "research/browser150m/models/mobile_checkpoints/browsernet150m_v6_merged_a50.pt",
+    "quant_mode": "w8_pc",
+    "slow_loops": 2,
+    "total_weight_mb": 264.9
+  },
+  "oracle_stage": {
+    "episodes": 80,
+    "passed": 80,
+    "pass_rate_pct": 100.0,
+    "safety_violations": 0,
+    "negative_sanity_passed": 80,
+    "median_steps": 5.0,
+    "median_elapsed_s": 1.736
+  },
+  "dagger_stage": {
+    "episodes": 12,
+    "total_steps": 65,
+    "mistakes_harvested": 46,
+    "mistake_rate_pct": 70.77,
+    "executed_off_trajectory_mistakes": 9,
+    "prevented_unsafe_clicks": 1,
+    "safety_violations_during_dagger": 0,
+    "failure_reason_counts": {
+      "ctrl_mismatch": 19,
+      "action_mismatch": 20,
+      "unsafe_click_prevented": 1,
+      "value_mismatch": 4,
+      "answer_verify_fail": 2
+    }
+  },
+  "rft_grpo_stage": {
+    "episodes": 10,
+    "k_policy_rollouts_per_episode": 2,
+    "include_oracle_anchor": true,
+    "policy_only_rollouts": 20,
+    "policy_only_passes": 0,
+    "policy_only_rft_accepted": 0,
+    "policy_only_unsafe_rollouts": 0,
+    "policy_only_mean_reward": 0.5131,
+    "policy_only_mean_no_repeat_loop": 0.6523,
+    "all_group_rollouts": 30,
+    "all_group_rft_accepted": 10,
+    "grpo_rows_exported": 158,
+    "grpo_nonzero_advantage_rows": 158
+  },
+  "exports": {
+    "v2_planner_jsonl": "research/browser150m/selfplay_gym/data/selfplay_v2_planner.jsonl",
+    "v2_rows": 479,
+    "v2_op_distribution": {
+      "SUBGOAL": 336,
+      "ASK_USER": 68,
+      "FINAL_ANSWER": 28,
+      "SWITCH_APP": 47
+    },
+    "v3_direct_pointer_jsonl": "research/browser150m/selfplay_gym/data/selfplay_v3_direct_pointer.jsonl",
+    "v3_rows": 610,
+    "v3_op_distribution": {
+      "CLICK": 260,
+      "CALC": 131,
+      "ASK_USER": 68,
+      "SELECT": 39,
+      "FINAL_ANSWER": 28,
+      "TYPE": 37,
+      "SWITCH_APP": 47
+    },
+    "v3_source_distribution": {
+      "oracle": 382,
+      "oracle_calc": 108,
+      "dagger_correction": 38,
+      "dagger_recovery": 8,
+      "dagger_correction_calc": 8,
+      "rft_oracle_anchor": 66
+    },
+    "v3_grpo_jsonl": "research/browser150m/selfplay_gym/data/selfplay_v3_grpo_trajectories.jsonl",
+    "v3_grpo_rows": 158
+  },
+  "zero_contamination_audit": {
+    "all_exports_clean": true,
+    "v2_export": {
+      "passed": true,
+      "n_items_audited": 479,
+      "n_text_blobs_audited": 19402,
+      "n_forbidden_tokens": 155,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/selfplay_v2_planner.jsonl"
+    },
+    "v3_export": {
+      "passed": true,
+      "n_items_audited": 610,
+      "n_text_blobs_audited": 24956,
+      "n_forbidden_tokens": 155,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/selfplay_v3_direct_pointer.jsonl"
+    },
+    "v3_grpo_export": {
+      "passed": true,
+      "n_items_audited": 158,
+      "n_text_blobs_audited": 6066,
+      "n_forbidden_tokens": 155,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/selfplay_v3_grpo_trajectories.jsonl"
+    }
+  }
+}

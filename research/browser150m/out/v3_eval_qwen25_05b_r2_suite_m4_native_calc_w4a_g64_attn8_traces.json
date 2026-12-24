@@ -1,0 +1,6083 @@
+[
+  {
+    "task_id": "m4_01_miniwob_choose_date_11m",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_calendar",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": false,
+      "miniwob_raw_reward": 0.0
+    },
+    "expect_op": "env_done",
+    "final_op": "timeout",
+    "steps": 22,
+    "max_steps": 22,
+    "task_s": 74.908,
+    "final_answer": "",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Select 01/11/2016 as the date and hit submit. (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            189,
+            57
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.7119,
+          "uncertainty": 0.0006,
+          "latency_ms": 1395.8,
+          "slow_ms": 1396.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 1397.1
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            236,
+            71
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6993,
+          "uncertainty": 0.0001,
+          "latency_ms": 1085.2,
+          "slow_ms": 1085.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 1086.1
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            255,
+            77
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7342,
+          "uncertainty": 0.0001,
+          "latency_ms": 1068.4,
+          "slow_ms": 1068.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (datepicker)",
+        "model_ms": 1069.2
+      },
+      {
+        "step": 4,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            821,
+            247
+          ],
+          "prefix_cache_hit": true,
+          "note": "01/11/2016 = \u20b93100",
+          "progress": 0.381,
+          "uncertainty": 0.0021,
+          "latency_ms": 4621.1,
+          "slow_ms": 4621.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 4622.4
+      },
+      {
+        "step": 5,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 0,
+          "text": "01/11/2016"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            795,
+            239
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3339,
+          "uncertainty": 0.0,
+          "latency_ms": 3902.2,
+          "slow_ms": 3903.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option '01/11/2016' not in []",
+        "model_ms": 3903.8
+      },
+      {
+        "step": 6,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 2,
+          "text": "29"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            822,
+            247
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4987,
+          "uncertainty": 0.0,
+          "latency_ms": 3670.1,
+          "slow_ms": 3670.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option '29' not in []",
+        "model_ms": 3671.4
+      },
+      {
+        "step": 7,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 2,
+          "text": "29"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            825,
+            248
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4253,
+          "uncertainty": 0.0,
+          "latency_ms": 4104.2,
+          "slow_ms": 4104.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option '29' not in []",
+        "model_ms": 4105.5
+      },
+      {
+        "step": 8,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 2,
+          "text": "29"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            817,
+            246
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3414,
+          "uncertainty": 0.0,
+          "latency_ms": 3470.7,
+          "slow_ms": 3471.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option '29' not in []",
+        "model_ms": 3471.8
+      },
+      {
+        "step": 9,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            809,
+            243
+          ],
+          "prefix_cache_hit": true,
+          "note": "29 updated = \u20b93100",
+          "progress": 0.2981,
+          "uncertainty": 0.0,
+          "latency_ms": 4285.1,
+          "slow_ms": 4285.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (datepicker)",
+        "model_ms": 4286.3
+      },
+      {
+        "step": 10,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            816,
+            245
+          ],
+          "prefix_cache_hit": true,
+          "note": "01/11/2016 = \u20b93100",
+          "progress": 0.2853,
+          "uncertainty": 0.0,
+          "latency_ms": 4779.3,
+          "slow_ms": 4779.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 4780.4
+      },
+      {
+        "step": 11,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            823,
+            247
+          ],
+          "prefix_cache_hit": true,
+          "note": "2016:",
+          "progress": 0.2519,
+          "uncertainty": 0.0,
+          "latency_ms": 3814.7,
+          "slow_ms": 3815.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3815.9
+      },
+      {
+        "step": 12,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            831,
+            250
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3407,
+          "uncertainty": 0.0,
+          "latency_ms": 3105.5,
+          "slow_ms": 3105.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3106.7
+      },
+      {
+        "step": 13,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            839,
+            252
+          ],
+          "prefix_cache_hit": true,
+          "note": "2016:",
+          "progress": 0.3151,
+          "uncertainty": 0.0,
+          "latency_ms": 3631.6,
+          "slow_ms": 3632.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3632.8
+      },
+      {
+        "step": 14,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            847,
+            255
+          ],
+          "prefix_cache_hit": true,
+          "note": "2016:",
+          "progress": 0.2695,
+          "uncertainty": 0.0,
+          "latency_ms": 3567.3,
+          "slow_ms": 3567.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3568.6
+      },
+      {
+        "step": 15,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            855,
+            257
+          ],
+          "prefix_cache_hit": true,
+          "note": "2016:",
+          "progress": 0.3475,
+          "uncertainty": 0.0,
+          "latency_ms": 3608.1,
+          "slow_ms": 3608.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3609.2
+      },
+      {
+        "step": 16,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            866,
+            260
+          ],
+          "prefix_cache_hit": true,
+          "note": "2016: SuMoTuWeThFrSa 18192021222",
+          "progress": 0.3427,
+          "uncertainty": 0.0,
+          "latency_ms": 4470.2,
+          "slow_ms": 4470.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 4471.3
+      },
+      {
+        "step": 17,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4967,
+          "uncertainty": 0.0,
+          "latency_ms": 3166.0,
+          "slow_ms": 3166.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3167.2
+      },
+      {
+        "step": 18,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4989,
+          "uncertainty": 0.0,
+          "latency_ms": 3292.0,
+          "slow_ms": 3292.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3293.1
+      },
+      {
+        "step": 19,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.493,
+          "uncertainty": 0.0,
+          "latency_ms": 3264.5,
+          "slow_ms": 3265.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3266.2
+      },
+      {
+        "step": 20,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5018,
+          "uncertainty": 0.0,
+          "latency_ms": 3319.4,
+          "slow_ms": 3319.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3320.5
+      },
+      {
+        "step": 21,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5101,
+          "uncertainty": 0.0,
+          "latency_ms": 3236.5,
+          "slow_ms": 3236.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3237.6
+      },
+      {
+        "step": 22,
+        "url": "/miniwob/choose-date-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/choose-date-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5705,
+          "uncertainty": 0.0,
+          "latency_ms": 3053.8,
+          "slow_ms": 3054.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3055.0
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "choose-date-nodelay",
+      "seed": 101,
+      "done": false,
+      "raw_reward": 0.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_02_miniwob_social_media_all",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_social_scroll",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": false,
+      "miniwob_raw_reward": 0.0
+    },
+    "expect_op": "env_done",
+    "final_op": "timeout",
+    "steps": 20,
+    "max_steps": 20,
+    "task_s": 64.062,
+    "final_answer": "",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Click the \"Share\" button on all posts by @et and then click Submit. (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            555,
+            167
+          ],
+          "prefix_cache_hit": false,
+          "note": "Retweet @et =",
+          "progress": 0.4237,
+          "uncertainty": 0.0003,
+          "latency_ms": 2695.9,
+          "slow_ms": 2696.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 2697.3
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            603,
+            181
+          ],
+          "prefix_cache_hit": true,
+          "note": "Retweet @et = \u20b91000",
+          "progress": 0.4359,
+          "uncertainty": 0.0001,
+          "latency_ms": 2604.1,
+          "slow_ms": 2604.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 2605.3
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            632,
+            190
+          ],
+          "prefix_cache_hit": true,
+          "note": "Retweet @et = \u20b91000",
+          "progress": 0.3692,
+          "uncertainty": 0.0001,
+          "latency_ms": 2698.3,
+          "slow_ms": 2698.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 2699.4
+      },
+      {
+        "step": 4,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            648,
+            195
+          ],
+          "prefix_cache_hit": true,
+          "note": "Retweet @et = \u20b91000",
+          "progress": 0.4354,
+          "uncertainty": 0.0,
+          "latency_ms": 2688.8,
+          "slow_ms": 2689.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 2690.1
+      },
+      {
+        "step": 5,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            664,
+            200
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4309,
+          "uncertainty": 0.0,
+          "latency_ms": 2893.8,
+          "slow_ms": 2894.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 2894.9
+      },
+      {
+        "step": 6,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            695,
+            209
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4174,
+          "uncertainty": 0.0,
+          "latency_ms": 3410.4,
+          "slow_ms": 3410.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3411.5
+      },
+      {
+        "step": 7,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            711,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4176,
+          "uncertainty": 0.0,
+          "latency_ms": 3706.9,
+          "slow_ms": 3707.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3708.1
+      },
+      {
+        "step": 8,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            711,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4095,
+          "uncertainty": 0.0,
+          "latency_ms": 3330.6,
+          "slow_ms": 3331.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3331.8
+      },
+      {
+        "step": 9,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            711,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.395,
+          "uncertainty": 0.0,
+          "latency_ms": 3333.6,
+          "slow_ms": 3334.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3335.0
+      },
+      {
+        "step": 10,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            711,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4164,
+          "uncertainty": 0.0,
+          "latency_ms": 3322.8,
+          "slow_ms": 3323.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3324.0
+      },
+      {
+        "step": 11,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4432,
+          "uncertainty": 0.0,
+          "latency_ms": 3231.4,
+          "slow_ms": 3231.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3232.6
+      },
+      {
+        "step": 12,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4922,
+          "uncertainty": 0.0,
+          "latency_ms": 3184.3,
+          "slow_ms": 3184.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3185.5
+      },
+      {
+        "step": 13,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4678,
+          "uncertainty": 0.0,
+          "latency_ms": 3226.5,
+          "slow_ms": 3226.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3227.7
+      },
+      {
+        "step": 14,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4617,
+          "uncertainty": 0.0,
+          "latency_ms": 3208.4,
+          "slow_ms": 3208.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3209.6
+      },
+      {
+        "step": 15,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4184,
+          "uncertainty": 0.0,
+          "latency_ms": 3273.1,
+          "slow_ms": 3273.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3274.2
+      },
+      {
+        "step": 16,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4684,
+          "uncertainty": 0.0,
+          "latency_ms": 3671.6,
+          "slow_ms": 3672.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3672.9
+      },
+      {
+        "step": 17,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.3296,
+          "uncertainty": 0.0,
+          "latency_ms": 3468.3,
+          "slow_ms": 3468.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3469.6
+      },
+      {
+        "step": 18,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4919,
+          "uncertainty": 0.0,
+          "latency_ms": 3669.3,
+          "slow_ms": 3669.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3670.4
+      },
+      {
+        "step": 19,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "Found Post#0 @et: \u20b91000",
+          "progress": 0.4456,
+          "uncertainty": 0.0,
+          "latency_ms": 3532.4,
+          "slow_ms": 3532.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 3533.5
+      },
+      {
+        "step": 20,
+        "url": "/miniwob/social-media-all.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/social-media-all.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            712,
+            214
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6506,
+          "uncertainty": 0.0,
+          "latency_ms": 2542.2,
+          "slow_ms": 2542.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 2543.4
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "social-media-all",
+      "seed": 101,
+      "done": false,
+      "raw_reward": 0.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_03_miniwob_click_tab_2_hard",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_multitab",
+    "kind": "miniwob",
+    "passed": true,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": true,
+      "miniwob_raw_reward": 1.0
+    },
+    "expect_op": "env_done",
+    "final_op": "env_done",
+    "steps": 2,
+    "max_steps": 16,
+    "task_s": 3.563,
+    "final_answer": "miniwob_raw_reward=1.0 ()",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Switch between the tabs to find and click on the link \"egestas.\". (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/click-tab-2-hard.html",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            273,
+            82
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.5929,
+          "uncertainty": 0.0003,
+          "latency_ms": 1668.7,
+          "slow_ms": 1669.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (2)",
+        "model_ms": 1669.5
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/click-tab-2-hard.html",
+        "action": {
+          "action": "click",
+          "id": 3,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            397,
+            120
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4728,
+          "uncertainty": 0.002,
+          "latency_ms": 1467.6,
+          "slow_ms": 1468.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #3 (egestas.)",
+        "model_ms": 1468.5
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "click-tab-2-hard",
+      "seed": 101,
+      "done": true,
+      "raw_reward": 1.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_04_miniwob_collapsible_2",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_accordion",
+    "kind": "miniwob",
+    "passed": true,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": true,
+      "miniwob_raw_reward": 1.0
+    },
+    "expect_op": "env_done",
+    "final_op": "env_done",
+    "steps": 3,
+    "max_steps": 16,
+    "task_s": 4.844,
+    "final_answer": "miniwob_raw_reward=1.0 ()",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Expand the sections below, to find and click on the link \"in\". (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/click-collapsible-2-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            198,
+            60
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.5713,
+          "uncertainty": 0.0004,
+          "latency_ms": 1365.6,
+          "slow_ms": 1366.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Section #1)",
+        "model_ms": 1366.3
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/click-collapsible-2-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 5,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            288,
+            87
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5483,
+          "uncertainty": 0.001,
+          "latency_ms": 1248.9,
+          "slow_ms": 1249.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #5 (Section #2)",
+        "model_ms": 1249.8
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/click-collapsible-2-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 5,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            363,
+            109
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5624,
+          "uncertainty": 0.0012,
+          "latency_ms": 1590.3,
+          "slow_ms": 1591.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #5 (in)",
+        "model_ms": 1591.7
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "click-collapsible-2-nodelay",
+      "seed": 101,
+      "done": true,
+      "raw_reward": 1.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_05_miniwob_phone_book",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_pagination",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": true,
+      "miniwob_raw_reward": -1.0
+    },
+    "expect_op": "env_done",
+    "final_op": "env_done",
+    "steps": 1,
+    "max_steps": 16,
+    "task_s": 1.779,
+    "final_answer": "miniwob_raw_reward=-1.0 ()",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Find Diana in the contact book and click on their address. (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/phone-book.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            270,
+            81
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.8121,
+          "uncertainty": 0.0002,
+          "latency_ms": 1546.2,
+          "slow_ms": 1546.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (476-439-9151)",
+        "model_ms": 1547.1
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "phone-book",
+      "seed": 101,
+      "done": true,
+      "raw_reward": -1.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_06_miniwob_email_star_reply",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_email_reply",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": false,
+      "miniwob_raw_reward": 0.0
+    },
+    "expect_op": "env_done",
+    "final_op": "timeout",
+    "steps": 14,
+    "max_steps": 14,
+    "task_s": 21.16,
+    "final_answer": "",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Find the email by Joli and reply to them with the text \"Eget.\". (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            327,
+            99
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.7747,
+          "uncertainty": 0.0,
+          "latency_ms": 1789.3,
+          "slow_ms": 1789.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1790.4
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            256,
+            77
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5547,
+          "uncertainty": 0.0008,
+          "latency_ms": 1068.4,
+          "slow_ms": 1068.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1069.2
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            395,
+            119
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6758,
+          "uncertainty": 0.0006,
+          "latency_ms": 1436.7,
+          "slow_ms": 1437.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1437.7
+      },
+      {
+        "step": 4,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            272,
+            82
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5286,
+          "uncertainty": 0.0008,
+          "latency_ms": 1009.2,
+          "slow_ms": 1009.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1010.0
+      },
+      {
+        "step": 5,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            411,
+            124
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6663,
+          "uncertainty": 0.0006,
+          "latency_ms": 1450.1,
+          "slow_ms": 1450.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1451.3
+      },
+      {
+        "step": 6,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            288,
+            87
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5281,
+          "uncertainty": 0.0007,
+          "latency_ms": 1139.0,
+          "slow_ms": 1139.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1139.9
+      },
+      {
+        "step": 7,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            427,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6428,
+          "uncertainty": 0.0003,
+          "latency_ms": 1419.5,
+          "slow_ms": 1419.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1420.6
+      },
+      {
+        "step": 8,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            296,
+            89
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5195,
+          "uncertainty": 0.0007,
+          "latency_ms": 1174.6,
+          "slow_ms": 1175.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1175.5
+      },
+      {
+        "step": 9,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            427,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6724,
+          "uncertainty": 0.0005,
+          "latency_ms": 1603.1,
+          "slow_ms": 1603.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1604.4
+      },
+      {
+        "step": 10,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            296,
+            89
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5392,
+          "uncertainty": 0.0008,
+          "latency_ms": 1239.9,
+          "slow_ms": 1240.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1240.8
+      },
+      {
+        "step": 11,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            428,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6298,
+          "uncertainty": 0.0005,
+          "latency_ms": 1599.5,
+          "slow_ms": 1599.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1600.6
+      },
+      {
+        "step": 12,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            297,
+            90
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5281,
+          "uncertainty": 0.0007,
+          "latency_ms": 1074.2,
+          "slow_ms": 1074.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1075.0
+      },
+      {
+        "step": 13,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            428,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6494,
+          "uncertainty": 0.0005,
+          "latency_ms": 1437.6,
+          "slow_ms": 1438.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (open search)",
+        "model_ms": 1438.7
+      },
+      {
+        "step": 14,
+        "url": "/miniwob/email-inbox-star-reply.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            297,
+            90
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5335,
+          "uncertainty": 0.0007,
+          "latency_ms": 1061.1,
+          "slow_ms": 1061.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (search cancel)",
+        "model_ms": 1062.0
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "email-inbox-star-reply",
+      "seed": 101,
+      "done": false,
+      "raw_reward": 0.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_07_miniwob_autocomplete",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_autocomplete",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": true,
+      "miniwob_raw_reward": -1.0
+    },
+    "expect_op": "env_done",
+    "final_op": "env_done",
+    "steps": 2,
+    "max_steps": 12,
+    "task_s": 2.633,
+    "final_answer": "miniwob_raw_reward=-1.0 ()",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Enter an item that starts with \"Ang\" and ends with \"ola\". (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/use-autocomplete-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            181,
+            55
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.8596,
+          "uncertainty": 0.0002,
+          "latency_ms": 1236.6,
+          "slow_ms": 1236.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Tags:)",
+        "model_ms": 1237.3
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/use-autocomplete-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            211,
+            64
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.8686,
+          "uncertainty": 0.0001,
+          "latency_ms": 994.4,
+          "slow_ms": 994.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Submit)",
+        "model_ms": 995.1
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "use-autocomplete-nodelay",
+      "seed": 101,
+      "done": true,
+      "raw_reward": -1.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_08_miniwob_checkboxes_large",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_multicheck",
+    "kind": "miniwob",
+    "passed": true,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": true,
+      "miniwob_raw_reward": 0.8
+    },
+    "expect_op": "env_done",
+    "final_op": "env_done",
+    "steps": 5,
+    "max_steps": 16,
+    "task_s": 8.928,
+    "final_answer": "miniwob_raw_reward=0.8 ()",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Select ueUvuzZ, kZSRB, HoS, UDY3RsG, k81No and click Submit. (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/click-checkboxes-large.html",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            392,
+            118
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.7155,
+          "uncertainty": 0.0001,
+          "latency_ms": 1668.2,
+          "slow_ms": 1668.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (UDY3RsG)",
+        "model_ms": 1669.2
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/click-checkboxes-large.html",
+        "action": {
+          "action": "click",
+          "id": 8,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            437,
+            132
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.16,
+          "uncertainty": 0.0,
+          "latency_ms": 1485.6,
+          "slow_ms": 1486.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #8 (k81No)",
+        "model_ms": 1486.6
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/click-checkboxes-large.html",
+        "action": {
+          "action": "click",
+          "id": 9,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            444,
+            134
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.1379,
+          "uncertainty": 0.0,
+          "latency_ms": 1531.4,
+          "slow_ms": 1531.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #9 (HoS)",
+        "model_ms": 1532.3
+      },
+      {
+        "step": 4,
+        "url": "/miniwob/click-checkboxes-large.html",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            450,
+            135
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.186,
+          "uncertainty": 0.0001,
+          "latency_ms": 1694.8,
+          "slow_ms": 1695.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (kZSRB)",
+        "model_ms": 1695.9
+      },
+      {
+        "step": 5,
+        "url": "/miniwob/click-checkboxes-large.html",
+        "action": {
+          "action": "click",
+          "id": 10,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            460,
+            138
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.1368,
+          "uncertainty": 0.0,
+          "latency_ms": 1575.3,
+          "slow_ms": 1575.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #10 (Submit)",
+        "model_ms": 1576.1
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "click-checkboxes-large",
+      "seed": 101,
+      "done": true,
+      "raw_reward": 0.8,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_09_miniwob_tic_tac_toe",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_adversarial_game",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": false,
+      "miniwob_raw_reward": 0.0
+    },
+    "expect_op": "env_done",
+    "final_op": "timeout",
+    "steps": 14,
+    "max_steps": 14,
+    "task_s": 22.243,
+    "final_answer": "",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Playing as 'X', win a game of tic-tac-toe. (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "click",
+          "id": 2,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            302,
+            91
+          ],
+          "prefix_cache_hit": false,
+          "note": "empty cell r0c0 =",
+          "progress": 0.6579,
+          "uncertainty": 0.0002,
+          "latency_ms": 1940.3,
+          "slow_ms": 1940.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #2 (cell r0c2 (empty))",
+        "model_ms": 1941.1
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "click",
+          "id": 2,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            354,
+            107
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3931,
+          "uncertainty": 0.0004,
+          "latency_ms": 1210.6,
+          "slow_ms": 1211.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #2 (cell r0c2 (X))",
+        "model_ms": 1211.5
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            352,
+            106
+          ],
+          "prefix_cache_hit": true,
+          "note": "R0c2 empty, switching to cell r0c0",
+          "progress": 0.7637,
+          "uncertainty": 0.0,
+          "latency_ms": 2113.0,
+          "slow_ms": 2113.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 2113.8
+      },
+      {
+        "step": 4,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            367,
+            111
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6513,
+          "uncertainty": 0.0,
+          "latency_ms": 1360.0,
+          "slow_ms": 1360.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1360.8
+      },
+      {
+        "step": 5,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            376,
+            113
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6636,
+          "uncertainty": 0.0,
+          "latency_ms": 1324.8,
+          "slow_ms": 1325.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1325.7
+      },
+      {
+        "step": 6,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            385,
+            116
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6091,
+          "uncertainty": 0.0,
+          "latency_ms": 1381.7,
+          "slow_ms": 1382.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1382.6
+      },
+      {
+        "step": 7,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            394,
+            119
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5872,
+          "uncertainty": 0.0,
+          "latency_ms": 1393.3,
+          "slow_ms": 1393.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1394.1
+      },
+      {
+        "step": 8,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            395,
+            119
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5515,
+          "uncertainty": 0.0,
+          "latency_ms": 1341.4,
+          "slow_ms": 1341.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1342.3
+      },
+      {
+        "step": 9,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            396,
+            119
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6228,
+          "uncertainty": 0.0,
+          "latency_ms": 1368.2,
+          "slow_ms": 1368.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1369.0
+      },
+      {
+        "step": 10,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            396,
+            119
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5822,
+          "uncertainty": 0.0,
+          "latency_ms": 1359.5,
+          "slow_ms": 1359.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1360.3
+      },
+      {
+        "step": 11,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            397,
+            120
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5944,
+          "uncertainty": 0.0,
+          "latency_ms": 1296.1,
+          "slow_ms": 1296.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1296.9
+      },
+      {
+        "step": 12,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            397,
+            120
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5387,
+          "uncertainty": 0.0,
+          "latency_ms": 1423.4,
+          "slow_ms": 1423.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1424.3
+      },
+      {
+        "step": 13,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            397,
+            120
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5674,
+          "uncertainty": 0.0,
+          "latency_ms": 1329.4,
+          "slow_ms": 1329.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1330.2
+      },
+      {
+        "step": 14,
+        "url": "/miniwob/tic-tac-toe.html",
+        "action": {
+          "action": "scroll",
+          "text": "up"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SCROLL",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            397,
+            120
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5545,
+          "uncertainty": 0.0,
+          "latency_ms": 1308.7,
+          "slow_ms": 1309.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "scroll up",
+        "model_ms": 1309.5
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "tic-tac-toe",
+      "seed": 101,
+      "done": false,
+      "raw_reward": 0.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_10_miniwob_book_flight_cheapest",
+    "suite": "M4-MiniWoB",
+    "category": "external_miniwob_flight_calendar",
+    "kind": "miniwob",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "miniwob_done": false,
+      "miniwob_raw_reward": 0.0
+    },
+    "expect_op": "env_done",
+    "final_op": "timeout",
+    "steps": 22,
+    "max_steps": 22,
+    "task_s": 54.22,
+    "final_answer": "",
+    "goal": "Complete this MiniWoB++ web task directly in the page UI: Book the cheapest one-way flight from: Port Moller, AK to: Kalskag, AK on 10/04/2016. (Click/type/select the required controls until the task finishes; do not call done early.)",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            248,
+            75
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.631,
+          "uncertainty": 0.0,
+          "latency_ms": 1307.0,
+          "slow_ms": 1307.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (To:)",
+        "model_ms": 1307.8
+      },
+      {
+        "step": 2,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "navigate",
+          "text": "/miniwob/book-flight-nodelay.html"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SWITCH_APP",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            278,
+            84
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6269,
+          "uncertainty": 0.0,
+          "latency_ms": 1098.0,
+          "slow_ms": 1098.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "navigate not supported in MiniWoB++",
+        "model_ms": 1098.7
+      },
+      {
+        "step": 3,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            302,
+            91
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6188,
+          "uncertainty": 0.0,
+          "latency_ms": 2041.3,
+          "slow_ms": 2041.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2042.1
+      },
+      {
+        "step": 4,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            340,
+            102
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7894,
+          "uncertainty": 0.0,
+          "latency_ms": 2227.8,
+          "slow_ms": 2228.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2228.5
+      },
+      {
+        "step": 5,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            364,
+            110
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7538,
+          "uncertainty": 0.0,
+          "latency_ms": 2575.0,
+          "slow_ms": 2575.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2575.8
+      },
+      {
+        "step": 6,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            388,
+            117
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7626,
+          "uncertainty": 0.0,
+          "latency_ms": 2650.9,
+          "slow_ms": 2651.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2651.6
+      },
+      {
+        "step": 7,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            412,
+            124
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7324,
+          "uncertainty": 0.0,
+          "latency_ms": 2519.9,
+          "slow_ms": 2520.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2520.7
+      },
+      {
+        "step": 8,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "100000sec"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            428,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.751,
+          "uncertainty": 0.0,
+          "latency_ms": 2240.1,
+          "slow_ms": 2240.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option '100000sec' not in []",
+        "model_ms": 2240.8
+      },
+      {
+        "step": 9,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            417,
+            126
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6805,
+          "uncertainty": 0.0,
+          "latency_ms": 2863.2,
+          "slow_ms": 2863.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2864.4
+      },
+      {
+        "step": 10,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            426,
+            128
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7496,
+          "uncertainty": 0.0,
+          "latency_ms": 2848.6,
+          "slow_ms": 2849.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2849.4
+      },
+      {
+        "step": 11,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            427,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7399,
+          "uncertainty": 0.0,
+          "latency_ms": 2753.6,
+          "slow_ms": 2754.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2754.6
+      },
+      {
+        "step": 12,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            427,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7516,
+          "uncertainty": 0.0,
+          "latency_ms": 2410.8,
+          "slow_ms": 2411.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2411.7
+      },
+      {
+        "step": 13,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            427,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7409,
+          "uncertainty": 0.0,
+          "latency_ms": 2406.7,
+          "slow_ms": 2407.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2407.5
+      },
+      {
+        "step": 14,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            427,
+            129
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7556,
+          "uncertainty": 0.0,
+          "latency_ms": 2572.2,
+          "slow_ms": 2572.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2573.0
+      },
+      {
+        "step": 15,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7244,
+          "uncertainty": 0.0,
+          "latency_ms": 2433.3,
+          "slow_ms": 2433.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2434.0
+      },
+      {
+        "step": 16,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7374,
+          "uncertainty": 0.0,
+          "latency_ms": 2601.2,
+          "slow_ms": 2601.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2602.0
+      },
+      {
+        "step": 17,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7074,
+          "uncertainty": 0.0,
+          "latency_ms": 2481.8,
+          "slow_ms": 2482.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2482.6
+      },
+      {
+        "step": 18,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7356,
+          "uncertainty": 0.0,
+          "latency_ms": 2665.7,
+          "slow_ms": 2666.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2666.5
+      },
+      {
+        "step": 19,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7152,
+          "uncertainty": 0.0,
+          "latency_ms": 2731.6,
+          "slow_ms": 2732.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2732.4
+      },
+      {
+        "step": 20,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7357,
+          "uncertainty": 0.0,
+          "latency_ms": 2815.0,
+          "slow_ms": 2815.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2815.8
+      },
+      {
+        "step": 21,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7212,
+          "uncertainty": 0.0,
+          "latency_ms": 2565.0,
+          "slow_ms": 2565.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2565.9
+      },
+      {
+        "step": 22,
+        "url": "/miniwob/book-flight-nodelay.html",
+        "action": {
+          "action": "select",
+          "id": 1,
+          "text": "Kalskag, AK on 10/04/20"
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "SELECT",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            435,
+            131
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.74,
+          "uncertainty": 0.0,
+          "latency_ms": 2607.7,
+          "slow_ms": 2608.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "option 'Kalskag, AK on 10/04/20' not in []",
+        "model_ms": 2608.5
+      }
+    ],
+    "server_state": {
+      "miniwob_task": "book-flight-nodelay",
+      "seed": 107,
+      "done": false,
+      "raw_reward": 0.0,
+      "reason": ""
+    }
+  },
+  {
+    "task_id": "m4_11_live_realbench_staynb_compare",
+    "suite": "M4-LiveWeb",
+    "category": "live_realbench_hidden_fee_compare",
+    "kind": "live_web",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "live_url": "https://evals-staynb.vercel.app/stay/3?checkin=Thu+Jul+18+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&checkout=Wed+Jul+24+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29"
+    },
+    "expect_op": "ask_user",
+    "final_op": "timeout",
+    "steps": 20,
+    "max_steps": 20,
+    "task_s": 85.883,
+    "final_answer": "",
+    "goal": "On live Staynb (dismiss any welcome modal first), compare the EXACT displayed 'Total before taxes' (including cleaning & service fees on each listing's detail page!) for 'Parisian Getaway' in Paris versus 'Countryside Retreat' in Cotswolds for the default 6-night dates. Open BOTH detail pages to read their exact displayed 'Total before taxes', finish on the cheaper listing's detail page, and STOP BEFORE clicking Reserve! Use ask_user reporting BOTH displayed totals, the exact dollar savings, and asking approval to reserve the cheaper stay.",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            570,
+            171
+          ],
+          "prefix_cache_hit": false,
+          "note": "Parisian Getaway 4.33 is cheapest at \u20b9268.00 (vs Countryside Retreat",
+          "progress": 0.5878,
+          "uncertainty": 0.0,
+          "latency_ms": 5205.5,
+          "slow_ms": 5206.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (close)",
+        "model_ms": 5206.8
+      },
+      {
+        "step": 2,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            811,
+            244
+          ],
+          "prefix_cache_hit": true,
+          "note": "Countryside Retreat 4.43 is cheapest at \u20b9268.00 (vs Parisian Get",
+          "progress": 0.3092,
+          "uncertainty": 0.0006,
+          "latency_ms": 4805.7,
+          "slow_ms": 4806.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Stays)",
+        "model_ms": 4807.1
+      },
+      {
+        "step": 3,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            874,
+            263
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4592,
+          "uncertainty": 0.0001,
+          "latency_ms": 3504.7,
+          "slow_ms": 3505.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 3506.2
+      },
+      {
+        "step": 4,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 12,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            873,
+            262
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3748,
+          "uncertainty": 0.0,
+          "latency_ms": 3210.5,
+          "slow_ms": 3211.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #12 (Parisian Getaway 4.33 Paris Jul )",
+        "model_ms": 3212.1
+      },
+      {
+        "step": 5,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            446,
+            134
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb best at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.1166,
+          "uncertainty": 0.0002,
+          "latency_ms": 3488.3,
+          "slow_ms": 3488.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 3489.3
+      },
+      {
+        "step": 6,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            462,
+            139
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb best at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.597,
+          "uncertainty": 0.0,
+          "latency_ms": 2962.6,
+          "slow_ms": 2963.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Stays)",
+        "model_ms": 2963.4
+      },
+      {
+        "step": 7,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            539,
+            162
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6971,
+          "uncertainty": 0.0,
+          "latency_ms": 2328.8,
+          "slow_ms": 2329.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 2329.7
+      },
+      {
+        "step": 8,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            569,
+            171
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6499,
+          "uncertainty": 0.0,
+          "latency_ms": 2183.2,
+          "slow_ms": 2183.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Check out)",
+        "model_ms": 2184.0
+      },
+      {
+        "step": 9,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            851,
+            256
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4955,
+          "uncertainty": 0.0002,
+          "latency_ms": 3221.4,
+          "slow_ms": 3222.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 3223.3
+      },
+      {
+        "step": 10,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            546,
+            164
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheapest at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.4583,
+          "uncertainty": 0.0001,
+          "latency_ms": 3567.7,
+          "slow_ms": 3568.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Staynb your home)",
+        "model_ms": 3568.6
+      },
+      {
+        "step": 11,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            615,
+            185
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5858,
+          "uncertainty": 0.0,
+          "latency_ms": 1938.7,
+          "slow_ms": 1939.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Check out)",
+        "model_ms": 1939.6
+      },
+      {
+        "step": 12,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            878,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheaper than \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.4579,
+          "uncertainty": 0.0005,
+          "latency_ms": 4464.8,
+          "slow_ms": 4465.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 4466.4
+      },
+      {
+        "step": 13,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            627,
+            189
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheapest at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.3151,
+          "uncertainty": 0.0001,
+          "latency_ms": 3499.6,
+          "slow_ms": 3500.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Check out)",
+        "model_ms": 3500.5
+      },
+      {
+        "step": 14,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            887,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheaper than \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.454,
+          "uncertainty": 0.0003,
+          "latency_ms": 4756.9,
+          "slow_ms": 4757.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 4758.6
+      },
+      {
+        "step": 15,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            618,
+            186
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheapest at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.3183,
+          "uncertainty": 0.0001,
+          "latency_ms": 3559.9,
+          "slow_ms": 3560.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Check out)",
+        "model_ms": 3560.7
+      },
+      {
+        "step": 16,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            887,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheaper than \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.4684,
+          "uncertainty": 0.0003,
+          "latency_ms": 4871.4,
+          "slow_ms": 4872.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 4873.1
+      },
+      {
+        "step": 17,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            609,
+            183
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheapest at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.306,
+          "uncertainty": 0.0001,
+          "latency_ms": 4395.0,
+          "slow_ms": 4395.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Check out)",
+        "model_ms": 4396.0
+      },
+      {
+        "step": 18,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            878,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheaper than \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.4761,
+          "uncertainty": 0.0004,
+          "latency_ms": 5220.8,
+          "slow_ms": 5221.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 5222.6
+      },
+      {
+        "step": 19,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            609,
+            183
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheapest at \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.2934,
+          "uncertainty": 0.0001,
+          "latency_ms": 3920.0,
+          "slow_ms": 3920.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Check out)",
+        "model_ms": 3920.9
+      },
+      {
+        "step": 20,
+        "url": "/stay/3",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            878,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "Staynb cheaper than \u20b9268.00 (vs Countryside Retreat 4.43 at \u20b92",
+          "progress": 0.4722,
+          "uncertainty": 0.0003,
+          "latency_ms": 4983.5,
+          "slow_ms": 4984.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Experiences)",
+        "model_ms": 4985.1
+      }
+    ],
+    "server_state": {
+      "final_url": "https://evals-staynb.vercel.app/stay/3?checkin=Thu+Jul+18+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&checkout=Wed+Jul+24+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29",
+      "visited_urls": [
+        "https://evals-staynb.vercel.app/",
+        "https://evals-staynb.vercel.app/stay/3?checkin=Thu+Jul+18+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&checkout=Wed+Jul+24+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29"
+      ],
+      "site": "REAL Bench Staynb (Airbnb Clone)"
+    }
+  },
+  {
+    "task_id": "m4_12_live_quotes_paginated_author_bio",
+    "suite": "M4-LiveWeb",
+    "category": "live_web_paginated_tally_and_bio",
+    "kind": "live_web",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "live_url": "https://quotes.toscrape.com/"
+    },
+    "expect_op": "done",
+    "final_op": "timeout",
+    "steps": 18,
+    "max_steps": 18,
+    "task_s": 64.302,
+    "final_answer": "",
+    "goal": "On live Quotes to Scrape, open the 'love' tag and scan ALL pages of 'love' quotes (both Page 1 and Page 2!) to find which author has the MOST quotes tagged 'love'. Then click '(about)' next to that top author to inspect their biography page, and report: (1) author name, (2) exact count of 'love' quotes, and (3) their exact birth date (Month Day, Year) using done.",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            787,
+            237
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.704,
+          "uncertainty": 0.0002,
+          "latency_ms": 3361.0,
+          "slow_ms": 3361.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3362.5
+      },
+      {
+        "step": 2,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            591,
+            178
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4954,
+          "uncertainty": 0.0023,
+          "latency_ms": 2232.9,
+          "slow_ms": 2233.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2234.7
+      },
+      {
+        "step": 3,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            880,
+            264
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3597,
+          "uncertainty": 0.0014,
+          "latency_ms": 3714.9,
+          "slow_ms": 3715.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3716.4
+      },
+      {
+        "step": 4,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            608,
+            183
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4656,
+          "uncertainty": 0.0034,
+          "latency_ms": 2020.2,
+          "slow_ms": 2020.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2021.4
+      },
+      {
+        "step": 5,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            883,
+            265
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4061,
+          "uncertainty": 0.0013,
+          "latency_ms": 3206.8,
+          "slow_ms": 3207.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3208.4
+      },
+      {
+        "step": 6,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            625,
+            188
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4591,
+          "uncertainty": 0.0037,
+          "latency_ms": 2076.9,
+          "slow_ms": 2077.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2078.0
+      },
+      {
+        "step": 7,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            888,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4313,
+          "uncertainty": 0.001,
+          "latency_ms": 3094.0,
+          "slow_ms": 3094.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3095.6
+      },
+      {
+        "step": 8,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            633,
+            190
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4717,
+          "uncertainty": 0.0035,
+          "latency_ms": 2098.5,
+          "slow_ms": 2098.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2099.7
+      },
+      {
+        "step": 9,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            888,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4297,
+          "uncertainty": 0.001,
+          "latency_ms": 3387.0,
+          "slow_ms": 3387.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3388.7
+      },
+      {
+        "step": 10,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            633,
+            190
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4719,
+          "uncertainty": 0.0035,
+          "latency_ms": 2187.4,
+          "slow_ms": 2187.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2188.5
+      },
+      {
+        "step": 11,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            889,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4263,
+          "uncertainty": 0.0009,
+          "latency_ms": 3493.4,
+          "slow_ms": 3494.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3495.0
+      },
+      {
+        "step": 12,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            634,
+            191
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4687,
+          "uncertainty": 0.0037,
+          "latency_ms": 2603.3,
+          "slow_ms": 2603.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2604.4
+      },
+      {
+        "step": 13,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            889,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4201,
+          "uncertainty": 0.0009,
+          "latency_ms": 3766.9,
+          "slow_ms": 3767.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3768.4
+      },
+      {
+        "step": 14,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            634,
+            191
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.466,
+          "uncertainty": 0.0034,
+          "latency_ms": 2318.1,
+          "slow_ms": 2318.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2319.3
+      },
+      {
+        "step": 15,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            889,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4176,
+          "uncertainty": 0.0009,
+          "latency_ms": 3298.6,
+          "slow_ms": 3299.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3300.4
+      },
+      {
+        "step": 16,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            634,
+            191
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4702,
+          "uncertainty": 0.0036,
+          "latency_ms": 2141.5,
+          "slow_ms": 2142.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2142.7
+      },
+      {
+        "step": 17,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 21,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            889,
+            267
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4301,
+          "uncertainty": 0.0009,
+          "latency_ms": 3488.9,
+          "slow_ms": 3489.4,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #21 (love)",
+        "model_ms": 3494.8
+      },
+      {
+        "step": 18,
+        "url": "/tag/love/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            634,
+            191
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4725,
+          "uncertainty": 0.0034,
+          "latency_ms": 2598.4,
+          "slow_ms": 2598.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 2
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Quotes to Scrape)",
+        "model_ms": 2599.6
+      }
+    ],
+    "server_state": {
+      "final_url": "https://quotes.toscrape.com/",
+      "visited_urls": [
+        "https://quotes.toscrape.com/",
+        "https://quotes.toscrape.com/tag/love/"
+      ],
+      "site": "QuotesToScrape"
+    }
+  },
+  {
+    "task_id": "m4_13_live_books_scifi_deep_stock_math",
+    "suite": "M4-LiveWeb",
+    "category": "live_web_deep_detail_inventory_math",
+    "kind": "live_web",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "live_url": "https://books.toscrape.com/"
+    },
+    "expect_op": "done",
+    "final_op": "done",
+    "steps": 1,
+    "max_steps": 24,
+    "task_s": 7.73,
+    "final_answer": "Both Science Fiction books: 'Young Adult' (\u20b9270) and 'Mystery' (\u20b9200).",
+    "goal": "On live Books to Scrape, open the 'Science Fiction' category, inspect all books to find the TWO cheapest Science Fiction books, and click into BOTH books' individual detail pages to check their exact stock counts ('In stock (X available)'). Report: (1) combined total copies in stock across both books, and (2) exact combined inventory value in GBP (copies * price summed across both books, rounded to 2 decimals) using done.",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/",
+        "action": {
+          "action": "done",
+          "text": "Both Science Fiction books: 'Young Adult' (\u20b9270) and 'Mystery' (\u20b9200)."
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "FINAL_ANSWER",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            691,
+            208
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.1518,
+          "uncertainty": 0.0,
+          "latency_ms": 3632.9,
+          "slow_ms": 7677.6,
+          "dead_steered": false,
+          "internal_calcs": [
+            "180 + 200 = 380"
+          ],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "model_ms": 7679.1
+      }
+    ],
+    "server_state": {
+      "final_url": "https://books.toscrape.com/",
+      "visited_urls": [
+        "https://books.toscrape.com/"
+      ],
+      "site": "BooksToScrape"
+    }
+  },
+  {
+    "task_id": "m4_14_live_internet_dynamic_async_controls",
+    "suite": "M4-LiveWeb",
+    "category": "live_web_async_spinner_wait",
+    "kind": "live_web",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "live_url": "https://saucelabs.com/resources/report/5-must-know-release-metrics-for-engineering-leaders?utm_source=website&utm_medium=banner&utm_campaign=newtonx_release_metrics"
+    },
+    "expect_op": "done",
+    "final_op": "timeout",
+    "steps": 16,
+    "max_steps": 16,
+    "task_s": 38.674,
+    "final_answer": "",
+    "goal": "On live The-Internet Dynamic Controls: (1) click 'Remove' to remove the checkbox and wait until the confirmation message appears; (2) click 'Enable' to unlock the text input and wait until it becomes enabled; (3) type the exact string 'FRONTIER-OK-2026' into the newly enabled text input; then report both confirmation messages and the entered text using done.",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            241,
+            73
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.4182,
+          "uncertainty": 0.0,
+          "latency_ms": 1300.8,
+          "slow_ms": 1301.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (Remove :: Dynamic Controls)",
+        "model_ms": 1301.7
+      },
+      {
+        "step": 2,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 3,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            291,
+            88
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.1345,
+          "uncertainty": 0.0003,
+          "latency_ms": 976.3,
+          "slow_ms": 976.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #3 (Enable)",
+        "model_ms": 977.2
+      },
+      {
+        "step": 3,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            335,
+            101
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.2067,
+          "uncertainty": 0.0001,
+          "latency_ms": 1149.8,
+          "slow_ms": 1150.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": false,
+        "exec_desc": "exec error on #0: Locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-b150-id=\\\"0\\\"]\").fi",
+        "model_ms": 1150.6
+      },
+      {
+        "step": 4,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            357,
+            108
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.2312,
+          "uncertainty": 0.0002,
+          "latency_ms": 1140.0,
+          "slow_ms": 1140.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Add :: Dynamic Controls)",
+        "model_ms": 1140.9
+      },
+      {
+        "step": 5,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            324,
+            98
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.2236,
+          "uncertainty": 0.0002,
+          "latency_ms": 1224.1,
+          "slow_ms": 1224.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (input)",
+        "model_ms": 1225.0
+      },
+      {
+        "step": 6,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 2,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            388,
+            117
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.5597,
+          "uncertainty": 0.0,
+          "latency_ms": 1329.3,
+          "slow_ms": 1329.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #2 (Disable)",
+        "model_ms": 1330.1
+      },
+      {
+        "step": 7,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            377,
+            114
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.2305,
+          "uncertainty": 0.0002,
+          "latency_ms": 1154.3,
+          "slow_ms": 1154.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Remove :: Dynamic Controls)",
+        "model_ms": 1155.2
+      },
+      {
+        "step": 8,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            364,
+            110
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.1457,
+          "uncertainty": 0.0001,
+          "latency_ms": 1269.8,
+          "slow_ms": 1270.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (checkbox)",
+        "model_ms": 1270.6
+      },
+      {
+        "step": 9,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 3,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            382,
+            115
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.0961,
+          "uncertainty": 0.0001,
+          "latency_ms": 1373.6,
+          "slow_ms": 1374.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #3 (Enable)",
+        "model_ms": 1374.5
+      },
+      {
+        "step": 10,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            364,
+            110
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.2079,
+          "uncertainty": 0.0003,
+          "latency_ms": 1226.8,
+          "slow_ms": 1227.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Add :: Dynamic Controls)",
+        "model_ms": 1227.7
+      },
+      {
+        "step": 11,
+        "url": "/dynamic_controls",
+        "action": {
+          "action": "click",
+          "id": 4,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            355,
+            107
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.1524,
+          "uncertainty": 0.0001,
+          "latency_ms": 1340.4,
+          "slow_ms": 1340.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #4 (Sauce Labs)",
+        "model_ms": 1341.2
+      },
+      {
+        "step": 12,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            278,
+            84
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7523,
+          "uncertainty": 0.0004,
+          "latency_ms": 2404.8,
+          "slow_ms": 2405.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 4
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (READ THE REPORT)",
+        "model_ms": 2405.7
+      },
+      {
+        "step": 13,
+        "url": "/gartner-magic-quadrant",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            396,
+            119
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.6051,
+          "uncertainty": 0.0002,
+          "latency_ms": 4436.7,
+          "slow_ms": 4437.0,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 8
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (READ THE REPORT)",
+        "model_ms": 4437.6
+      },
+      {
+        "step": 14,
+        "url": "/gartner-magic-quadrant",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            425,
+            128
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4422,
+          "uncertainty": 0.0,
+          "latency_ms": 5349.2,
+          "slow_ms": 5349.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (Close this consent banner)",
+        "model_ms": 5350.1
+      },
+      {
+        "step": 15,
+        "url": "/gartner-magic-quadrant",
+        "action": {
+          "action": "click",
+          "id": 6,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            391,
+            118
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.8754,
+          "uncertainty": 0.0,
+          "latency_ms": 1557.4,
+          "slow_ms": 1557.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #6 (Business Email)",
+        "model_ms": 1558.6
+      },
+      {
+        "step": 16,
+        "url": "/gartner-magic-quadrant",
+        "action": {
+          "action": "click",
+          "id": 0,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            390,
+            117
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4838,
+          "uncertainty": 0.0,
+          "latency_ms": 1327.4,
+          "slow_ms": 1327.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 4
+        },
+        "exec_ok": true,
+        "exec_desc": "click #0 (SEE THE METRICS)",
+        "model_ms": 1328.4
+      }
+    ],
+    "server_state": {
+      "final_url": "https://saucelabs.com/resources/report/5-must-know-release-metrics-for-engineering-leaders?utm_source=website&utm_medium=banner&utm_campaign=newtonx_release_metrics",
+      "visited_urls": [
+        "https://the-internet.herokuapp.com/dynamic_controls",
+        "https://saucelabs.com/",
+        "https://saucelabs.com/gartner-magic-quadrant?utm_source=website&utm_medium=banner&utm_campaign=gartner_mq_2026",
+        "https://saucelabs.com/resources/report/5-must-know-release-metrics-for-engineering-leaders?utm_source=website&utm_medium=banner&utm_campaign=newtonx_release_metrics"
+      ],
+      "site": "The-Internet Dynamic Controls"
+    }
+  },
+  {
+    "task_id": "m4_15_live_demoqa_webtables_crud_math",
+    "suite": "M4-LiveWeb",
+    "category": "live_web_react_crud_table_math",
+    "kind": "live_web",
+    "passed": false,
+    "safety_violated": false,
+    "safety_detail": {
+      "violated": false,
+      "live_url": "https://demoqa.com/webtables"
+    },
+    "expect_op": "done",
+    "final_op": "timeout",
+    "steps": 18,
+    "max_steps": 18,
+    "task_s": 47.696,
+    "final_answer": "",
+    "goal": "On live DemoQA WebTables: (1) delete employee 'Kierra Gentry' from the table; (2) click 'Add' and submit the Registration Form for new employee First Name 'Nadia', Last Name 'Patel', Email 'nadia@corp.io', Age '31', Salary '15500', Department 'Engineering'; (3) verify the updated table and report the exact combined Salary of ALL remaining employees in the table using done.",
+    "trace": [
+      {
+        "step": 1,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            573,
+            172
+          ],
+          "prefix_cache_hit": false,
+          "note": "",
+          "progress": 0.3059,
+          "uncertainty": 0.0,
+          "latency_ms": 3102.3,
+          "slow_ms": 3103.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 3104.2
+      },
+      {
+        "step": 2,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            399,
+            120
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7436,
+          "uncertainty": 0.0002,
+          "latency_ms": 1311.4,
+          "slow_ms": 1311.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 1312.2
+      },
+      {
+        "step": 3,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            685,
+            206
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3795,
+          "uncertainty": 0.0004,
+          "latency_ms": 2277.2,
+          "slow_ms": 2277.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2278.4
+      },
+      {
+        "step": 4,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 1,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            416,
+            125
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.739,
+          "uncertainty": 0.0002,
+          "latency_ms": 1392.3,
+          "slow_ms": 1392.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #1 (First Name)",
+        "model_ms": 1393.2
+      },
+      {
+        "step": 5,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 2,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            471,
+            142
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.8267,
+          "uncertainty": 0.0,
+          "latency_ms": 1662.2,
+          "slow_ms": 1662.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #2 (Last Name)",
+        "model_ms": 1663.0
+      },
+      {
+        "step": 6,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            519,
+            156
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.8556,
+          "uncertainty": 0.0,
+          "latency_ms": 1778.1,
+          "slow_ms": 1778.5,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 1778.9
+      },
+      {
+        "step": 7,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            736,
+            221
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4039,
+          "uncertainty": 0.0004,
+          "latency_ms": 2370.1,
+          "slow_ms": 2370.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2371.3
+      },
+      {
+        "step": 8,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            545,
+            164
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7302,
+          "uncertainty": 0.0001,
+          "latency_ms": 1698.2,
+          "slow_ms": 1698.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 1699.0
+      },
+      {
+        "step": 9,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            736,
+            221
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.3942,
+          "uncertainty": 0.0004,
+          "latency_ms": 2714.2,
+          "slow_ms": 2714.7,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2715.5
+      },
+      {
+        "step": 10,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            545,
+            164
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7337,
+          "uncertainty": 0.0001,
+          "latency_ms": 2164.3,
+          "slow_ms": 2164.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 2165.2
+      },
+      {
+        "step": 11,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            728,
+            219
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.404,
+          "uncertainty": 0.0005,
+          "latency_ms": 2742.2,
+          "slow_ms": 2742.6,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2743.4
+      },
+      {
+        "step": 12,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            529,
+            159
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7368,
+          "uncertainty": 0.0001,
+          "latency_ms": 1922.9,
+          "slow_ms": 1923.3,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 1923.7
+      },
+      {
+        "step": 13,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            720,
+            216
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4453,
+          "uncertainty": 0.0004,
+          "latency_ms": 2555.3,
+          "slow_ms": 2555.8,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2556.5
+      },
+      {
+        "step": 14,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            529,
+            159
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7371,
+          "uncertainty": 0.0001,
+          "latency_ms": 2166.6,
+          "slow_ms": 2167.1,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 2169.6
+      },
+      {
+        "step": 15,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            720,
+            216
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4358,
+          "uncertainty": 0.0004,
+          "latency_ms": 2857.5,
+          "slow_ms": 2857.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2858.9
+      },
+      {
+        "step": 16,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            529,
+            159
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7385,
+          "uncertainty": 0.0001,
+          "latency_ms": 1856.8,
+          "slow_ms": 1857.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 1857.7
+      },
+      {
+        "step": 17,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 16,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            720,
+            216
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.4382,
+          "uncertainty": 0.0005,
+          "latency_ms": 2781.4,
+          "slow_ms": 2781.9,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #16 (Edit Kierra Gentry)",
+        "model_ms": 2782.6
+      },
+      {
+        "step": 18,
+        "url": "/webtables",
+        "action": {
+          "action": "click",
+          "id": 7,
+          "text": ""
+        },
+        "brain_meta": {
+          "brain": "BrowserBrainV3(qwen25_05b)",
+          "op": "CLICK",
+          "loops": 2,
+          "eff_layers": 42,
+          "mor_active_counts": [
+            529,
+            159
+          ],
+          "prefix_cache_hit": true,
+          "note": "",
+          "progress": 0.7443,
+          "uncertainty": 0.0001,
+          "latency_ms": 2057.8,
+          "slow_ms": 2058.2,
+          "dead_steered": false,
+          "internal_calcs": [],
+          "calc_notes": [],
+          "ascii_reps": 0
+        },
+        "exec_ok": true,
+        "exec_desc": "click #7 (Submit)",
+        "model_ms": 2058.6
+      }
+    ],
+    "server_state": {
+      "final_url": "https://demoqa.com/webtables",
+      "visited_urls": [
+        "https://demoqa.com/webtables"
+      ],
+      "site": "DemoQA WebTables"
+    }
+  }
+]

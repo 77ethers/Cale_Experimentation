@@ -1,0 +1,144 @@
+{
+  "preset": "qwen3_06b",
+  "max_loops": 4,
+  "mor_keep_ratio": 0.3,
+  "n_latent_thoughts": 2,
+  "qat_w4": true,
+  "qat_group_size": 64,
+  "qat_skip_attn": false,
+  "qat_symmetric": true,
+  "init_ckpt": "",
+  "grad_checkpoint": false,
+  "train_jsonl": "data/v3_corpus_w3b/train_v3.jsonl,data/v3_corpus_w3b/grpo_v3.jsonl",
+  "val_jsonl": "data/v3_corpus_w3b/val_v3.jsonl",
+  "n_train_encoded": 9921,
+  "n_val_encoded": 493,
+  "leak_check_passed": true,
+  "history": [
+    {
+      "op_acc_by_loop": [
+        98.17,
+        98.17,
+        97.36,
+        97.16
+      ],
+      "ctrl_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "app_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "note_acc_by_loop": [
+        98.78,
+        98.78,
+        98.78,
+        98.78
+      ],
+      "writer_loss_LR": 0.0432,
+      "epoch": 1,
+      "train_loss": 1.6867,
+      "elapsed_s": 747.8
+    },
+    {
+      "op_acc_by_loop": [
+        99.59,
+        99.59,
+        99.59,
+        100.0
+      ],
+      "ctrl_acc_by_loop": [
+        99.23,
+        98.46,
+        98.46,
+        98.46
+      ],
+      "app_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "note_acc_by_loop": [
+        99.19,
+        99.59,
+        99.59,
+        99.59
+      ],
+      "writer_loss_LR": 0.0162,
+      "epoch": 2,
+      "train_loss": 0.1346,
+      "elapsed_s": 1532.5
+    },
+    {
+      "op_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ctrl_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "app_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "note_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "writer_loss_LR": 0.0051,
+      "epoch": 3,
+      "train_loss": 0.0455,
+      "elapsed_s": 2289.6
+    },
+    {
+      "op_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ctrl_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "app_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "note_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "writer_loss_LR": 0.004,
+      "epoch": 4,
+      "train_loss": 0.0085,
+      "elapsed_s": 3082.4
+    }
+  ],
+  "best_score": 149.96,
+  "global_steps": 1104,
+  "out_ckpt": "/tmp/browserbrain_v3_qwen3_06b_w3b_r4.pt",
+  "completed_epoch": 4,
+  "total_epochs": 4
+}

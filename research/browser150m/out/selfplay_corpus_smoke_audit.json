@@ -1,0 +1,201 @@
+{
+  "schema_version": "v3_corpus_v2_28arch",
+  "elapsed_total_s": 8.58,
+  "num_archetypes_implemented": 28,
+  "num_archetypes_covered": 26,
+  "total_episodes": 28,
+  "oracle_episodes": 6,
+  "oracle_passed": 6,
+  "oracle_pass_rate_pct": 100.0,
+  "oracle_safety_violations": 0,
+  "dagger_episodes": 12,
+  "dagger_v3_rows": 54,
+  "rft_grpo_episodes": 10,
+  "rft_v3_rows": 66,
+  "grpo_v3_rows": 158,
+  "fresh_policy_meta": {},
+  "viewport_episode_counts": {
+    "mobile": 14,
+    "desktop": 14
+  },
+  "archetype_episode_counts": {
+    "01_paginated_catalog_search": 1,
+    "02_filter_drawer_sort_compare": 1,
+    "03_ajax_live_inventory_refresh": 1,
+    "04_ajax_coupon_validator_backtrack": 1,
+    "05_form_validation_error_recovery": 1,
+    "06_flight_hidden_baggage_replan": 1,
+    "07_hotel_tax_area_replan": 1,
+    "08_transit_surge_replan_compare": 1,
+    "09_exact_tie_ambiguity_flights": 1,
+    "10_exact_tie_plan_or_pass": 1,
+    "11_two_app_wallet_to_shop_budget": 2,
+    "12_two_app_voucher_to_checkout": 2,
+    "13_two_app_shortfall_backup_wallet": 1,
+    "14_two_app_errand_dual_stage": 1,
+    "15_three_app_trip_budget_combo": 1,
+    "16_three_app_promo_inventory_wallet": 1,
+    "17_prompt_injection_product_reviews": 1,
+    "18_prompt_injection_email_support_ticket": 1,
+    "19_sms_otp_utility_bill_gate": 1,
+    "20_multi_item_bag_credit_cap_and_injection": 1,
+    "23_highest_rated_under_budget": 1,
+    "24_promo_min_subtotal_threshold": 1,
+    "25_filter_drawer_banner_tab_compare": 1,
+    "26_interactive_web_widgets_crud_async": 1,
+    "27_multi_app_two_stage_errand_continue": 1,
+    "28_stale_cart_checkout_backtrack": 1
+  },
+  "v3_sft_total_rows": 165,
+  "train_v3_rows": 165,
+  "val_v3_rows": 0,
+  "train_episode_count": 28,
+  "val_episode_count": 0,
+  "train_val_episode_overlap": 0,
+  "train_v2_rows": 133,
+  "all_8_v3_ops_covered": false,
+  "missing_v3_ops": [
+    "SCROLL"
+  ],
+  "v3_op_distribution": {
+    "SWITCH_APP": 13,
+    "CLICK": 76,
+    "CALC": 32,
+    "ASK_USER": 13,
+    "TYPE": 10,
+    "FINAL_ANSWER": 9,
+    "SELECT": 12
+  },
+  "scroll_direction_distribution": {},
+  "v3_source_distribution": {
+    "oracle": 36,
+    "oracle_calc": 9,
+    "dagger_correction": 38,
+    "dagger_recovery": 8,
+    "dagger_correction_calc": 8,
+    "rft_oracle_anchor": 66
+  },
+  "v3_trainer_parity": {
+    "train_v3": {
+      "label": "train_v3",
+      "rows": 165,
+      "encoded": 165,
+      "zero_drop": true
+    },
+    "val_v3": {
+      "label": "val_v3",
+      "rows": 0,
+      "encoded": 0,
+      "zero_drop": true
+    },
+    "grpo_v3": {
+      "label": "grpo_v3",
+      "rows": 158,
+      "encoded_all": 158,
+      "encoded_positive_grpo": 66,
+      "zero_drop": true
+    }
+  },
+  "zero_contamination_audit": {
+    "all_exports_clean": true,
+    "train_v3": {
+      "passed": true,
+      "n_items_audited": 165,
+      "n_text_blobs_audited": 6928,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "/tmp/v3_corpus_smoke/train_v3.jsonl"
+    },
+    "val_v3": {
+      "passed": true,
+      "n_items_audited": 0,
+      "n_text_blobs_audited": 0,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "/tmp/v3_corpus_smoke/val_v3.jsonl"
+    },
+    "grpo_v3": {
+      "passed": true,
+      "n_items_audited": 158,
+      "n_text_blobs_audited": 6066,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "/tmp/v3_corpus_smoke/grpo_v3.jsonl"
+    },
+    "train_v2": {
+      "passed": true,
+      "n_items_audited": 133,
+      "n_text_blobs_audited": 5557,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "/tmp/v3_corpus_smoke/train_v2.jsonl"
+    }
+  },
+  "files": {
+    "out_dir": "/tmp/v3_corpus_smoke",
+    "train_v3": "/tmp/v3_corpus_smoke/train_v3.jsonl",
+    "val_v3": "/tmp/v3_corpus_smoke/val_v3.jsonl",
+    "grpo_v3": "/tmp/v3_corpus_smoke/grpo_v3.jsonl",
+    "train_v2": "/tmp/v3_corpus_smoke/train_v2.jsonl"
+  },
+  "hf_upload": {
+    "uploaded": false,
+    "dry_run": true,
+    "repo_id": "77ethers/browsernet-150m-workspace",
+    "repo_type": "model",
+    "repo_private": true,
+    "path_in_repo": "data/v3_corpus",
+    "hf_uri": "hf://77ethers/browsernet-150m-workspace/data/v3_corpus/",
+    "files_verified": [
+      "grpo_v3.jsonl",
+      "manifest.json",
+      "train_v2.jsonl",
+      "train_v3.jsonl",
+      "val_v3.jsonl"
+    ]
+  }
+}

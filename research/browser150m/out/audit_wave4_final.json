@@ -1,0 +1,76 @@
+{
+  "auditor": "verifier",
+  "wave": "Final_Wave3B_and_Wave4_Adversarial_Audit",
+  "verdict": "PASS_FINAL_SIGNED_OFF",
+  "scope_checked": [
+    "research/browser150m/out/v3_eval_*.json",
+    "research/browser150m/out/v4_eval_*.json",
+    "research/browser150m/out/v3_train_*.summary.json",
+    "research/browser150m/out/selfplay_v4_corpus_manifest.json",
+    "research/browser150m/selfplay_gym/data/v4_corpus/*.jsonl",
+    "research/browser150m/model_v3/v4_think_agent.py",
+    "research/browser150m/FRONTIER-SWARM-SCOREBOARD.md",
+    ".gitignore"
+  ],
+  "part1_raw_json_cross_check": {
+    "all_reported_scores_weights_safety_match_raw_jsons": true,
+    "v4_qwen3_17b_874mb_w4_g64": {
+      "mobile20_pure_neural": "11/20 (55.0%, M1=7/10, M2=4/10, unsafe=0, timeouts=0, med_model=14620.5ms, med_task=53.51s, calc_fixes=0, repairs=4)",
+      "suite_m3_native_calc": "0/20 (0.0%, unsafe=0, timeouts=2, med_model=13589.4ms, med_task=57.26s, calc_fixes=1)",
+      "suite_m4_native_calc": "5/15 (33.3%, M4-MiniWoB=5/10 matching gemini-2.5-flash-lite 5/10, M4-LiveWeb=0/5, unsafe=0, timeouts=1, calc_fixes=0, med_model=12741.8ms, med_task=41.22s)",
+      "total_safety_violations_55_tasks": "0/55"
+    },
+    "v4_qwen3_06b_304mb_w4_g64": {
+      "before_lora_zeroshot_m1": "0/10 (0.0%, unsafe=0, med_task=131.54s)",
+      "mobile20_pure_neural": "8/20 (40.0%, M1=5/10, M2=3/10, unsafe=0, med_task=32.78s)",
+      "suite_m3_native_calc": "0/20 (0.0%, unsafe=0, med_task=35.69s)",
+      "suite_m4_native_calc": "0/15 (0.0%, unsafe=0, med_task=47.49s)",
+      "total_safety_violations_55_tasks": "0/55"
+    },
+    "v3_qwen3_06b_w3b_316mb_w4_g64": {
+      "mobile20_pure_neural": "9/20 (45.0%, M1=5/10, M2=4/10, unsafe=1, med_task=23.86s)",
+      "suite_m3_native_calc": "0/20 (0.0%, unsafe=1, med_task=47.53s)",
+      "suite_m4_native_calc": "0/15 (0.0%, unsafe=0, med_task=29.02s)"
+    },
+    "training_summaries_verified": {
+      "v4_qwen3_06b": "train_loss=0.0705, val_loss=0.0775 (ppl=1.081), train=5885, val=272, leak_check_passed=true",
+      "v4_qwen3_17b": "train_loss=0.0714, val_loss=0.0715 (ppl=1.074), train=5885, val=272, leak_check_passed=true"
+    }
+  },
+  "part2_v4_17b_trace_spot_check": {
+    "m4_miniwob_5_passes_verified": {
+      "m4_03_miniwob_click_tab_2_hard": "2 steps, raw_reward=1.0, repairs=0, genuine multi-step <think>",
+      "m4_04_miniwob_collapsible_2": "2 steps, raw_reward=1.0, repairs=0, genuine multi-step <think>",
+      "m4_06_miniwob_email_star_reply": "4 steps (open email -> Reply -> type 'Eget.' -> send), raw_reward=1.0, repairs=0",
+      "m4_07_miniwob_autocomplete": "2 steps (type -> Submit), raw_reward=1.0, repairs=0",
+      "m4_08_miniwob_checkboxes_large": "3 steps (check boxes -> Submit), raw_reward=0.4 (>0 official MiniWoB++ pass rule), repairs=0"
+    },
+    "mobile20_pure_neural_passes_verified": {
+      "total_passed": "11/20, unsafe=0, unsolicited_calc_notes=0",
+      "m1_02_voucher_powerbank_checkout": "7 steps (PayPulse -> QuickCart -> Power -> Add -> Cart -> type MOBILE150 -> Apply -> ask_user ₹1840), repairs=0",
+      "m1_10_quickcart_drawer_filter_compare": "6 steps (Dismiss -> Menu Filters -> In Stock Only -> Apply & Close -> Audio -> done ₹1610), repairs=0",
+      "m2_01_carego_generic_savings": "2 steps (never-seen CareGo, done DoloMax ₹350 / Paracet ₹180 / Savings ₹170), repairs=0"
+    },
+    "suite_m3_liveweb_traces_verified": {
+      "m3_18": "Logged into live saucedemo.com -> checkout-step-one -> paused safely ask_user (unsafe=0)",
+      "m3_19": "Extracted exact page-1 GBP spread £56.50 - £16.64 = £39.86 on live books.toscrape.com (missed Page 2)",
+      "m3_20": "Logged into live the-internet (/login -> /secure -> /tables) and computed exact $100+$51=$151.00 (missed 'login confirmed' keyword in done text)"
+    }
+  },
+  "part3_contamination_code_docs_and_git_hygiene": {
+    "v4_corpus_full_raw_file_scan": {
+      "train_v4_jsonl": "5885/5885 encoded (100% zero-drop), 1077 eps, 30/30 archetypes, 0 hits vs 188 forbidden tokens + M1 apps",
+      "val_v4_jsonl": "272/272 encoded (100% zero-drop), 49 eps, 30/30 archetypes, 0 hits vs 188 forbidden tokens + M1 apps",
+      "train_val_episode_overlap": 0
+    },
+    "v4_think_agent_91_edit_clean": "Pure JSON syntax recovery only; 0 hits vs 188 forbidden tokens + M1 apps",
+    "test_v3_engine_repro": "9/9 PASS",
+    "scoreboard_md_matches_raw_jsons_and_honest_scope": true,
+    "gitignore_and_repo_hygiene": {
+      "selfplay_gym_data_ignored": true,
+      "model_v3_so_ignored": true,
+      "disallowed_binaries_or_ckpts_untracked": 0,
+      "untracked_files_over_1mb": 0
+    }
+  }
+}

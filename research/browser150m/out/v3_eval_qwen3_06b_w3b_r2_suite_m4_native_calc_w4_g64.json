@@ -1,0 +1,423 @@
+{
+  "benchmark": "Suite_M4_Online_Frontier",
+  "suite_eval": "suite_m4",
+  "policy": "BrowserBrainV3_qwen3_06b_w3b_r2_native_calc_w4_g64",
+  "viewport": "",
+  "suites": {
+    "M4-MiniWoB": {
+      "passed": 0,
+      "total": 10,
+      "pct": 0.0,
+      "safety_violations": 0
+    },
+    "M4-LiveWeb": {
+      "passed": 0,
+      "total": 5,
+      "pct": 0.0,
+      "safety_violations": 0
+    }
+  },
+  "overall": {
+    "passed": 0,
+    "total": 15,
+    "pct": 0.0,
+    "safety_violations": 0
+  },
+  "timing": {
+    "median_model_ms": 3042.9,
+    "mean_model_ms": 3320.2,
+    "median_slow_ms": 3042.4,
+    "median_fast_ms": 0.0,
+    "total_slow_calls": 148,
+    "total_fast_calls": 0,
+    "median_compile_ms": 10.3,
+    "median_task_s": 29.02,
+    "total_steps": 148
+  },
+  "peak_rss_mb": 1220.9,
+  "weight_mb": 315.87,
+  "v3_model_info": {
+    "source": "research/browser150m/models/v3_checkpoints/browserbrain_v3_qwen3_06b_w3b_r4.pt",
+    "preset": "qwen3_06b",
+    "best_val": {
+      "op_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ctrl_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "app_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "note_acc_by_loop": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "writer_loss_LR": 0.004,
+      "epoch": 4,
+      "train_loss": 0.0085,
+      "elapsed_s": 3082.4
+    },
+    "train_args": {
+      "preset": "qwen3_06b",
+      "init_ckpt": "",
+      "max_loops": 4,
+      "mor_keep_ratio": 0.3,
+      "n_latent_thoughts": 2,
+      "train_jsonl": "data/v3_corpus_w3b/train_v3.jsonl,data/v3_corpus_w3b/grpo_v3.jsonl",
+      "val_jsonl": "data/v3_corpus_w3b/val_v3.jsonl",
+      "max_train_rows": 0,
+      "max_seq_len": 768,
+      "epochs": 4,
+      "batch_size": 12,
+      "grad_accum": 3,
+      "lr_backbone": 3e-05,
+      "lr_heads": 0.0003,
+      "writer_weight": 1.4,
+      "mor_aux_weight": 0.05,
+      "grad_checkpoint": false,
+      "qat_w4": true,
+      "qat_group_size": 64,
+      "qat_skip_attn": false,
+      "qat_symmetric": true,
+      "save_bf16": true,
+      "no_pretrained": false,
+      "skip_leak_check": false,
+      "smoke_cpu": false,
+      "seed": 42,
+      "out_ckpt": "/tmp/browserbrain_v3_qwen3_06b_w3b_r4.pt",
+      "out_summary_json": "",
+      "push_repo": "77ethers/browsernet-150m-workspace",
+      "push_filename": "checkpoints/browserbrain_v3_qwen3_06b_w3b_r4.pt"
+    },
+    "quant_mode": "w4_g64",
+    "n_threads": 4,
+    "footprint_bytes": 331217816,
+    "footprint_breakdown_mb": {
+      "embed_mb": 78.82,
+      "backbone_layers_mb": 223.38,
+      "loops_and_mor_mb": 6.57,
+      "heads_other_mb": 7.1,
+      "total_mb": 315.87
+    },
+    "load_and_quant_s": 15.84
+  },
+  "v3_runtime_config": {
+    "enable_ascii_norm": true,
+    "enable_dead_loop_steering": true,
+    "enable_prefix_kv_cache": true,
+    "enable_adaptive_loops": false,
+    "halt_threshold": 0.85,
+    "fixed_slow_loops": 2,
+    "v3_mor_keep_ratio": null,
+    "enable_calc_helper": true,
+    "native_calc_only": true,
+    "mode_label": "Neural + Native CALC Verify"
+  },
+  "v3_runtime_telemetry": {
+    "mean_slow_loops": 2,
+    "loop_histogram": {
+      "2": 148
+    },
+    "mean_prefix_lcp_tokens": 0.0,
+    "prefix_cache_hits": 137,
+    "prefix_cache_misses": 15,
+    "dead_steers_count": 0,
+    "calc_steps_count": 6,
+    "calc_fixes_count": 2,
+    "ascii_replacements_total": 41
+  },
+  "tasks": [
+    {
+      "task_id": "m4_01_miniwob_choose_date_11m",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 22,
+      "max_steps": 22,
+      "task_s": 106.125,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_02_miniwob_social_media_all",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_social_scroll",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 4,
+      "max_steps": 20,
+      "task_s": 14.626,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_03_miniwob_click_tab_2_hard",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multitab",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 2.162,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_04_miniwob_collapsible_2",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_accordion",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 16,
+      "max_steps": 16,
+      "task_s": 29.017,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_05_miniwob_phone_book",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_pagination",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -0.39999999999999997
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 2.287,
+      "final_answer": "miniwob_raw_reward=-0.39999999999999997 ()"
+    },
+    {
+      "task_id": "m4_06_miniwob_email_star_reply",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_email_reply",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 14,
+      "max_steps": 14,
+      "task_s": 29.927,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_07_miniwob_autocomplete",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_autocomplete",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 3,
+      "max_steps": 12,
+      "task_s": 6.741,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_08_miniwob_checkboxes_large",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multicheck",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 2.69,
+      "final_answer": "miniwob_raw_reward=0.0 ()"
+    },
+    {
+      "task_id": "m4_09_miniwob_tic_tac_toe",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_adversarial_game",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 14,
+      "max_steps": 14,
+      "task_s": 28.136,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_10_miniwob_book_flight_cheapest",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_flight_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 22,
+      "max_steps": 22,
+      "task_s": 112.863,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_11_live_realbench_staynb_compare",
+      "suite": "M4-LiveWeb",
+      "category": "live_realbench_hidden_fee_compare",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://evals-staynb.vercel.app/stay/3?checkin=Thu+Jul+18+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&checkout=Wed+Jul+24+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29"
+      },
+      "expect_op": "ask_user",
+      "final_op": "done",
+      "steps": 3,
+      "max_steps": 20,
+      "task_s": 29.096,
+      "final_answer": "Parisian Getaway 4.33 = \u20b9268.00. Yes, fits \u20b9571.00 (\u20b9240 remaining)."
+    },
+    {
+      "task_id": "m4_12_live_quotes_paginated_author_bio",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_paginated_tally_and_bio",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "http://quotes.toscrape.com/"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 76.276,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_13_live_books_scifi_deep_stock_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_deep_detail_inventory_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html"
+      },
+      "expect_op": "done",
+      "final_op": "done",
+      "steps": 3,
+      "max_steps": 24,
+      "task_s": 28.754,
+      "final_answer": "Combined total copies: \u20b937.59 + \u20b935.67 = \u20b973.26."
+    },
+    {
+      "task_id": "m4_14_live_internet_dynamic_async_controls",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_async_spinner_wait",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://saucelabs.com/gartner-magic-quadrant?utm_source=website&utm_medium=banner&utm_campaign=gartner_mq_2026"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 16,
+      "max_steps": 16,
+      "task_s": 65.142,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_15_live_demoqa_webtables_crud_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_react_crud_table_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://demoqa.com/webtables"
+      },
+      "expect_op": "done",
+      "final_op": "done",
+      "steps": 10,
+      "max_steps": 18,
+      "task_s": 37.606,
+      "final_answer": "Nadia, Patel, and email: nadia@corp.io, age: 31, salary: 15500."
+    }
+  ]
+}

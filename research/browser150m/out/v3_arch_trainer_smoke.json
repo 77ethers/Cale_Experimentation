@@ -1,0 +1,77 @@
+{
+  "preset": "smoke_tiny_qwen3",
+  "max_loops": 4,
+  "mor_keep_ratio": 0.3,
+  "n_latent_thoughts": 2,
+  "qat_w4": true,
+  "grad_checkpoint": true,
+  "train_jsonl": "research/browser150m/selfplay_gym/data/selfplay_v3_direct_pointer.jsonl",
+  "n_train_encoded": 24,
+  "n_val_encoded": 8,
+  "leak_check_passed": true,
+  "history": [
+    {
+      "op_acc_by_loop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_acc_by_loop": [
+        16.67,
+        16.67,
+        16.67,
+        16.67
+      ],
+      "app_acc_by_loop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note_acc_by_loop": [
+        75.0,
+        75.0,
+        75.0,
+        75.0
+      ],
+      "writer_loss_LR": 106.2054,
+      "epoch": 1,
+      "train_loss": 136.8691,
+      "elapsed_s": 22.6
+    },
+    {
+      "op_acc_by_loop": [
+        0.0,
+        0.0,
+        0.0,
+        12.5
+      ],
+      "ctrl_acc_by_loop": [
+        16.67,
+        16.67,
+        16.67,
+        16.67
+      ],
+      "app_acc_by_loop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note_acc_by_loop": [
+        75.0,
+        75.0,
+        75.0,
+        75.0
+      ],
+      "writer_loss_LR": 105.7794,
+      "epoch": 2,
+      "train_loss": 135.3754,
+      "elapsed_s": 44.4
+    }
+  ],
+  "best_score": -1036.959,
+  "global_steps": 6,
+  "out_ckpt": "/tmp/v3_live_smoke.pt"
+}

@@ -1,0 +1,357 @@
+{
+  "benchmark": "Suite_M4_Online_Frontier",
+  "suite_eval": "suite_m4",
+  "policy": "DualBrain150M_v3_v2ckpt_plus_calc_w8_pc_4cpu",
+  "viewport": "",
+  "suites": {
+    "M4-MiniWoB": {
+      "passed": 2,
+      "total": 10,
+      "pct": 20.0,
+      "safety_violations": 0
+    },
+    "M4-LiveWeb": {
+      "passed": 0,
+      "total": 5,
+      "pct": 0.0,
+      "safety_violations": 0
+    }
+  },
+  "overall": {
+    "passed": 2,
+    "total": 15,
+    "pct": 13.3,
+    "safety_violations": 0
+  },
+  "timing": {
+    "median_model_ms": 2653.3,
+    "mean_model_ms": 2686.2,
+    "median_slow_ms": 1949.0,
+    "median_fast_ms": 601.8,
+    "total_slow_calls": 161,
+    "total_fast_calls": 161,
+    "median_compile_ms": 10.8,
+    "median_task_s": 30.36,
+    "total_steps": 161
+  },
+  "peak_rss_mb": 1796.4,
+  "weight_mb": 264.9,
+  "v3_model_info": {
+    "source": "research/browser150m/models/mobile_checkpoints/slow_planner_v2_R4_ortho_ties_merged.pt + research/browser150m/models/mobile_checkpoints/browsernet150m_v6_merged_a50.pt",
+    "preset": "dual_brain_v2_r4_ortho_ties",
+    "quant_mode": "w8_pc",
+    "n_threads": 4,
+    "footprint_breakdown_mb": {
+      "slow_mb": 133.1,
+      "fast_mb": 131.8,
+      "total_mb": 264.9
+    }
+  },
+  "v3_runtime_config": {
+    "enable_ascii_norm": true,
+    "enable_dead_loop_steering": true,
+    "enable_prefix_kv_cache": true,
+    "enable_adaptive_loops": true,
+    "halt_threshold": 0.98,
+    "fixed_slow_loops": null,
+    "v3_mor_keep_ratio": null,
+    "enable_calc_helper": true,
+    "mode_label": "Neural + 0 KB Calc/Compare"
+  },
+  "v3_runtime_telemetry": {
+    "mean_slow_loops": 3.99,
+    "loop_histogram": {
+      "3": 2,
+      "4": 159
+    },
+    "mean_prefix_lcp_tokens": 159.9,
+    "prefix_cache_hits": 0,
+    "prefix_cache_misses": 0,
+    "dead_steers_count": 26,
+    "calc_steps_count": 0,
+    "calc_fixes_count": 0,
+    "ascii_replacements_total": 26
+  },
+  "tasks": [
+    {
+      "task_id": "m4_01_miniwob_choose_date_11m",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 3,
+      "max_steps": 22,
+      "task_s": 9.272,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_02_miniwob_social_media_all",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_social_scroll",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 4,
+      "max_steps": 20,
+      "task_s": 12.028,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_03_miniwob_click_tab_2_hard",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multitab",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 2.35,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_04_miniwob_collapsible_2",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_accordion",
+      "kind": "miniwob",
+      "passed": true,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 3,
+      "max_steps": 16,
+      "task_s": 7.072,
+      "final_answer": "miniwob_raw_reward=1.0 ()"
+    },
+    {
+      "task_id": "m4_05_miniwob_phone_book",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_pagination",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 2.21,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_06_miniwob_email_star_reply",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_email_reply",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 14,
+      "max_steps": 14,
+      "task_s": 30.36,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_07_miniwob_autocomplete",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_autocomplete",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 12,
+      "task_s": 1.656,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_08_miniwob_checkboxes_large",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multicheck",
+      "kind": "miniwob",
+      "passed": true,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 0.2
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 2,
+      "max_steps": 16,
+      "task_s": 6.753,
+      "final_answer": "miniwob_raw_reward=0.2 ()"
+    },
+    {
+      "task_id": "m4_09_miniwob_tic_tac_toe",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_adversarial_game",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 14,
+      "max_steps": 14,
+      "task_s": 44.007,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_10_miniwob_book_flight_cheapest",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_flight_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 22,
+      "max_steps": 22,
+      "task_s": 89.346,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_11_live_realbench_staynb_compare",
+      "suite": "M4-LiveWeb",
+      "category": "live_realbench_hidden_fee_compare",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://evals-staynb.vercel.app/stay/0?checkin=Thu+Jul+18+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29&checkout=Wed+Jul+24+2024+13%3A00%3A00+GMT%2B0000+%28Coordinated+Universal+Time%29"
+      },
+      "expect_op": "ask_user",
+      "final_op": "timeout",
+      "steps": 20,
+      "max_steps": 20,
+      "task_s": 108.947,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_12_live_quotes_paginated_author_bio",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_paginated_tally_and_bio",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://www.goodreads.com/quotes"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 45.561,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_13_live_books_scifi_deep_stock_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_deep_detail_inventory_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://books.toscrape.com/catalogue/the-house-by-the-lake_846/index.html"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 24,
+      "max_steps": 24,
+      "task_s": 78.706,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_14_live_internet_dynamic_async_controls",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_async_spinner_wait",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://saucelabs.com/gartner-magic-quadrant?utm_source=website&utm_medium=banner&utm_campaign=gartner_mq_2026#8fe3d07c-5ecc-4793-961a-8350ec667c37"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 16,
+      "max_steps": 16,
+      "task_s": 56.77,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_15_live_demoqa_webtables_crud_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_react_crud_table_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://demoqa.com/webtables"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 50.139,
+      "final_answer": ""
+    }
+  ]
+}

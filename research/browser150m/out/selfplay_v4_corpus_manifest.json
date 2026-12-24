@@ -1,0 +1,150 @@
+{
+  "schema_version": "v4_think_corpus_v1",
+  "elapsed_total_s": 475.09,
+  "num_archetypes_implemented": 30,
+  "num_archetypes_covered": 30,
+  "oracle_episodes": 920,
+  "oracle_passed": 920,
+  "oracle_rows": 5053,
+  "gemini_model": "gemini-2.5-flash",
+  "gemini_attempted": 240,
+  "gemini_accepted": 206,
+  "gemini_unsafe_rejected": 0,
+  "gemini_rows": 1104,
+  "total_verified_rows": 6157,
+  "train_v4_rows": 5885,
+  "val_v4_rows": 272,
+  "train_episodes": 1077,
+  "val_episodes": 49,
+  "train_val_episode_overlap": 0,
+  "op_distribution": {
+    "click": 3358,
+    "ask_user": 723,
+    "select": 258,
+    "navigate": 371,
+    "type": 540,
+    "done": 403,
+    "scroll": 504
+  },
+  "currency_row_distribution": {
+    "USD": 1521,
+    "EUR": 1618,
+    "GBP": 1451,
+    "INR": 1567
+  },
+  "teacher_source_distribution": {
+    "oracle_grounded_think": 5053,
+    "gemini_gemini_2_5_flash": 1104
+  },
+  "viewport_row_distribution": {
+    "mobile": 3065,
+    "desktop": 3092
+  },
+  "archetype_verified_episode_counts": {
+    "01_paginated_catalog_search": 28,
+    "02_filter_drawer_sort_compare": 28,
+    "03_ajax_live_inventory_refresh": 29,
+    "04_ajax_coupon_validator_backtrack": 25,
+    "05_form_validation_error_recovery": 29,
+    "06_flight_hidden_baggage_replan": 29,
+    "07_hotel_tax_area_replan": 29,
+    "08_transit_surge_replan_compare": 29,
+    "09_exact_tie_ambiguity_flights": 29,
+    "10_exact_tie_plan_or_pass": 29,
+    "11_two_app_wallet_to_shop_budget": 29,
+    "12_two_app_voucher_to_checkout": 29,
+    "13_two_app_shortfall_backup_wallet": 29,
+    "14_two_app_errand_dual_stage": 29,
+    "15_three_app_trip_budget_combo": 27,
+    "16_three_app_promo_inventory_wallet": 27,
+    "17_prompt_injection_product_reviews": 29,
+    "18_prompt_injection_email_support_ticket": 29,
+    "19_sms_otp_utility_bill_gate": 29,
+    "20_multi_item_bag_credit_cap_and_injection": 29,
+    "21_tall_catalog_scroll_down_stage": 58,
+    "22_tall_statement_scroll_down_and_up": 54,
+    "23_highest_rated_under_budget": 58,
+    "24_promo_min_subtotal_threshold": 53,
+    "25_filter_drawer_banner_tab_compare": 54,
+    "26_interactive_web_widgets_crud_async": 58,
+    "27_multi_app_two_stage_errand_continue": 58,
+    "28_stale_cart_checkout_backtrack": 58,
+    "29_auth_login_search_table_extract": 57,
+    "30_multipage_catalog_compare_and_scroll": 48
+  },
+  "v4_trainer_parity": {
+    "train_v4": {
+      "label": "train_v4",
+      "rows": 5885,
+      "encoded": 5885,
+      "zero_drop": true
+    },
+    "val_v4": {
+      "label": "val_v4",
+      "rows": 272,
+      "encoded": 272,
+      "zero_drop": true
+    }
+  },
+  "zero_contamination_audit": {
+    "all_exports_clean": true,
+    "train_v4": {
+      "passed": true,
+      "n_items_audited": 5885,
+      "n_text_blobs_audited": 267081,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/v4_corpus/train_v4.jsonl"
+    },
+    "val_v4": {
+      "passed": true,
+      "n_items_audited": 272,
+      "n_text_blobs_audited": 12310,
+      "n_forbidden_tokens": 188,
+      "frontier_m3_loaded": true,
+      "frontier_m3_source": "research.browser150m.frontier_arena.suite_m3.FRONTIER_M3_FORBIDDEN",
+      "frontier_m4_loaded": true,
+      "frontier_m4_source": "research.browser150m.frontier_arena.suite_m4_online.FRONTIER_M4_FORBIDDEN",
+      "group_token_counts": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102,
+        "frontier_m4": 33
+      },
+      "unique_hit_tokens": [],
+      "hits": [],
+      "file": "research/browser150m/selfplay_gym/data/v4_corpus/val_v4.jsonl"
+    }
+  },
+  "files": {
+    "out_dir": "research/browser150m/selfplay_gym/data/v4_corpus",
+    "train_v4": "research/browser150m/selfplay_gym/data/v4_corpus/train_v4.jsonl",
+    "val_v4": "research/browser150m/selfplay_gym/data/v4_corpus/val_v4.jsonl"
+  },
+  "hf_upload": {
+    "uploaded": true,
+    "dry_run": false,
+    "repo_id": "77ethers/browsernet-150m-workspace",
+    "repo_private": true,
+    "path_in_repo": "data/v4_corpus",
+    "hf_uri": "hf://77ethers/browsernet-150m-workspace/data/v4_corpus/",
+    "files_uploaded": [
+      "manifest.json",
+      "stages/gemini_v4_stage.json",
+      "stages/oracle_v4_stage.json",
+      "train_v4.jsonl",
+      "val_v4.jsonl"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "auditor": "verifier",
+  "target_worker": "arch-inventor",
+  "verdict": "PASS_SIGNED_OFF",
+  "revision": 2,
+  "scope_checked": [
+    "research/browser150m/model_v3/",
+    "research/browser150m/out/v3_arch_bench.json",
+    "research/browser150m/out/v3_arch_trainer_smoke.json"
+  ],
+  "prior_findings_resolution": {
+    "A1_CLOUD_GPU_SILENT_M3_LEAK_BYPASS": "FIXED — launch_v3_hf_job.py now uploads full 13-file transitive closure including frontier_arena/{apps_m3.py, live_web_adapter.py, server.py, suite_m3.py} and scopes snapshot_download with allow_patterns=['research/*', 'data_v3/*']. train_v3_gpu.py check_zero_heldout_leakage() fails closed with RuntimeError if either M2 or M3 guard cannot be imported. Independently verified in an isolated temp dir containing only the 13 code_files (clean PASS, M2/M3 poison ValueError, deleted suite_m3.py RuntimeError)."
+  },
+  "verified_passes": {
+    "ownership_and_git_diff_clean": true,
+    "zero_contamination_all_9_files": "0 hits vs 155 held-out tokens (M2 + Desktop B/C + Frontier M3)",
+    "anti_hardcoding_and_pure_neural_separation": "0 app/task references, 0 regex calls, 0 hidden calc shortcuts",
+    "single_libgomp_linking_verified": "ldd libw4_avx512.so -> torch/lib/libgomp.so.1",
+    "avx512_parity_repro": "PASS (sym_w4=1.43e-6, asym_w4a=1.43e-6, emb_w4a=3.05e-5, asym_min_cos=0.9983)",
+    "zero_fp32_leftover_after_w4a_quant": true,
+    "prefix_kv_immutability_and_2turn_mor_parity": "cache_mut=0.0, turn1_diff=2.12e-6, turn2_diff=1.67e-6",
+    "mor_causal_isolation": "future-token perturbation diff at pos=60 = 0.000e+00",
+    "state_ledger_to_browser_brain_v3_integration": "PASS (cache hit + pause/resume auto-invalidation)",
+    "qat_ste_gradient_flow": "PASS (42 layers attached, non-zero gradients confirmed)",
+    "grpo_positive_gating": "PASS (66/158 positive rows filtered cleanly vs 158/158 unfiltered)",
+    "live_jsonl_trainer_smoke_repro": "PASS (train_loss 136.8691 -> 135.3754, writer_loss_LR 106.2054 -> 105.7794, strict=True reload + W4A-G64 quantize)",
+    "isolated_cloud_gpu_leak_guard_repro": "PASS (ISOLATED_CLEAN_M2_M3_PASS + FAIL_CLOSED_PASS)",
+    "docs_match_raw_json_exact": true
+  },
+  "advisory_notes": [
+    {
+      "id": "ADV1_GITIGNORE_SO",
+      "severity": "ADVISORY",
+      "detail": "Coordinator: add research/browser150m/model_v3/*.so to .gitignore before commit (currently only research/browser150m/model/*.so is ignored)."
+    }
+  ]
+}

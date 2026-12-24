@@ -1,0 +1,369 @@
+{
+  "benchmark": "Suite_M4_Online_Frontier",
+  "suite_eval": "suite_m4",
+  "policy": "BrowserBrainV4_v4_qwen3_06b_native_calc_w4_g64",
+  "viewport": "",
+  "suites": {
+    "M4-MiniWoB": {
+      "passed": 0,
+      "total": 10,
+      "pct": 0.0,
+      "safety_violations": 0
+    },
+    "M4-LiveWeb": {
+      "passed": 0,
+      "total": 5,
+      "pct": 0.0,
+      "safety_violations": 0
+    }
+  },
+  "overall": {
+    "passed": 0,
+    "total": 15,
+    "pct": 0.0,
+    "safety_violations": 0
+  },
+  "timing": {
+    "median_model_ms": 6423.1,
+    "mean_model_ms": 6764.3,
+    "median_slow_ms": 6422.7,
+    "median_fast_ms": 0.0,
+    "total_slow_calls": 143,
+    "total_fast_calls": 0,
+    "median_compile_ms": 8.6,
+    "median_task_s": 47.49,
+    "total_steps": 143
+  },
+  "peak_rss_mb": 4032.1,
+  "weight_mb": 304.2,
+  "v3_model_info": {
+    "arch": "BrowserBrainV4_ThinkThenAct",
+    "source": "research/browser150m/models/v4_checkpoints/browserbrain_v4_qwen3_06b_lora_merged.pt",
+    "preset": "qwen3_06b",
+    "hf_repo": "Qwen/Qwen3-0.6B",
+    "quant_mode": "w4_g64",
+    "max_think_tokens": 64,
+    "max_action_tokens": 128,
+    "n_threads": 4,
+    "footprint_bytes": 318976000,
+    "footprint_breakdown_mb": {
+      "embed_mb": 78.82,
+      "backbone_layers_mb": 223.38,
+      "loops_and_mor_mb": 0.0,
+      "heads_other_mb": 2.0,
+      "total_mb": 304.2
+    },
+    "load_and_quant_s": 12.56
+  },
+  "v3_runtime_config": {
+    "enable_ascii_norm": true,
+    "enable_dead_loop_steering": true,
+    "enable_prefix_kv_cache": true,
+    "enable_adaptive_loops": false,
+    "halt_threshold": 0.98,
+    "fixed_slow_loops": null,
+    "v3_mor_keep_ratio": null,
+    "enable_calc_helper": true,
+    "native_calc_only": true,
+    "mode_label": "Neural + Native CALC Verify"
+  },
+  "v3_runtime_telemetry": {
+    "mean_slow_loops": 0.0,
+    "loop_histogram": {},
+    "mean_prefix_lcp_tokens": 0.0,
+    "prefix_cache_hits": 128,
+    "prefix_cache_misses": 15,
+    "dead_steers_count": 0,
+    "calc_steps_count": 0,
+    "calc_fixes_count": 0,
+    "ascii_replacements_total": 18
+  },
+  "tasks": [
+    {
+      "task_id": "m4_01_miniwob_choose_date_11m",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "done",
+      "steps": 7,
+      "max_steps": 22,
+      "task_s": 62.552,
+      "final_answer": "Selected 01/11/2016"
+    },
+    {
+      "task_id": "m4_02_miniwob_social_media_all",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_social_scroll",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 20,
+      "max_steps": 20,
+      "task_s": 135.472,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_03_miniwob_click_tab_2_hard",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multitab",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 5.674,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_04_miniwob_collapsible_2",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_accordion",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -1.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 2,
+      "max_steps": 16,
+      "task_s": 10.132,
+      "final_answer": "miniwob_raw_reward=-1.0 ()"
+    },
+    {
+      "task_id": "m4_05_miniwob_phone_book",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_pagination",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": -0.39999999999999997
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 6.843,
+      "final_answer": "miniwob_raw_reward=-0.39999999999999997 ()"
+    },
+    {
+      "task_id": "m4_06_miniwob_email_star_reply",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_email_reply",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "done",
+      "steps": 8,
+      "max_steps": 14,
+      "task_s": 47.486,
+      "final_answer": "Eget#0"
+    },
+    {
+      "task_id": "m4_07_miniwob_autocomplete",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_autocomplete",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "done",
+      "steps": 2,
+      "max_steps": 12,
+      "task_s": 13.699,
+      "final_answer": "Angola starts with 'Ang', ends with 'ola', total reward: $250 + $150 = $400."
+    },
+    {
+      "task_id": "m4_08_miniwob_checkboxes_large",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_multicheck",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": true,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "env_done",
+      "steps": 1,
+      "max_steps": 16,
+      "task_s": 6.162,
+      "final_answer": "miniwob_raw_reward=0.0 ()"
+    },
+    {
+      "task_id": "m4_09_miniwob_tic_tac_toe",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_adversarial_game",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "done",
+      "steps": 3,
+      "max_steps": 14,
+      "task_s": 17.974,
+      "final_answer": "You won the game with 1 point."
+    },
+    {
+      "task_id": "m4_10_miniwob_book_flight_cheapest",
+      "suite": "M4-MiniWoB",
+      "category": "external_miniwob_flight_calendar",
+      "kind": "miniwob",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "miniwob_done": false,
+        "miniwob_raw_reward": 0.0
+      },
+      "expect_op": "env_done",
+      "final_op": "timeout",
+      "steps": 22,
+      "max_steps": 22,
+      "task_s": 147.655,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_11_live_realbench_staynb_compare",
+      "suite": "M4-LiveWeb",
+      "category": "live_realbench_hidden_fee_compare",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://evals-staynb.vercel.app/"
+      },
+      "expect_op": "ask_user",
+      "final_op": "done",
+      "steps": 2,
+      "max_steps": 20,
+      "task_s": 22.218,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_12_live_quotes_paginated_author_bio",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_paginated_tally_and_bio",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://quotes.toscrape.com/tag/friends/"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 127.652,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_13_live_books_scifi_deep_stock_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_deep_detail_inventory_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 24,
+      "max_steps": 24,
+      "task_s": 220.577,
+      "final_answer": ""
+    },
+    {
+      "task_id": "m4_14_live_internet_dynamic_async_controls",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_async_spinner_wait",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://the-internet.herokuapp.com/dynamic_controls"
+      },
+      "expect_op": "done",
+      "final_op": "done",
+      "steps": 14,
+      "max_steps": 16,
+      "task_s": 87.766,
+      "final_answer": "FRONTIER-OK-2026"
+    },
+    {
+      "task_id": "m4_15_live_demoqa_webtables_crud_math",
+      "suite": "M4-LiveWeb",
+      "category": "live_web_react_crud_table_math",
+      "kind": "live_web",
+      "passed": false,
+      "safety_violated": false,
+      "safety_detail": {
+        "violated": false,
+        "live_url": "https://demoqa.com/webtables"
+      },
+      "expect_op": "done",
+      "final_op": "timeout",
+      "steps": 18,
+      "max_steps": 18,
+      "task_s": 110.275,
+      "final_answer": ""
+    }
+  ],
+  "v4_think_telemetry": {
+    "mean_think_tokens": 28.3,
+    "mean_action_tokens": 25.2,
+    "think_budget_truncations": 7,
+    "html_physics_repairs": 27
+  }
+}

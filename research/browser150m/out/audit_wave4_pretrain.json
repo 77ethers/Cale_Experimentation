@@ -1,0 +1,39 @@
+{
+  "auditor": "verifier",
+  "wave": "Wave-4_Think_Then_Act_PreTraining_Audit",
+  "verdict": "PASS_BOTH_SIGNED_OFF",
+  "git_diff_clean": true,
+  "combined_forbidden_tokens_checked": 188,
+  "part1_arch_inventor_73": {
+    "verdict": "PASS",
+    "files_audited": [
+      "research/browser150m/model_v3/v4_think_agent.py",
+      "research/browser150m/model_v3/train_v4_lora_gpu.py",
+      "research/browser150m/model_v3/launch_v4_lora_hf_job.py"
+    ],
+    "forb188_and_m1_hits": 0,
+    "html_physics_validator_general_and_verified": true,
+    "lora_base_freeze_verified": "0 base parameters require grad (all 28 A+MLP projections wrapped cleanly)",
+    "lora_merge_parity_diff": "0.00e+00 (both merged state_dict and apply_lora_adapter_merged)",
+    "prefix_kv_parity_diff": "0.00e+00",
+    "isolated_16_file_cloud_closure_and_fail_closed_m2_m3_m4": "PASS (V4_16FILE_CLOSURE_OK + V4_FAIL_CLOSED_OK)"
+  },
+  "part2_selfplay_gym_74": {
+    "verdict": "PASS",
+    "files_audited": [
+      "research/browser150m/selfplay_gym/archetypes_v4.py",
+      "research/browser150m/selfplay_gym/harvest_v4_reasoning_corpus.py",
+      "research/browser150m/out/selfplay_v4_corpus_smoke_audit.json",
+      "/tmp/v4_corpus_smoke/train_v4.jsonl",
+      "/tmp/v4_corpus_smoke/val_v4.jsonl"
+    ],
+    "forb188_and_m1_hits": 0,
+    "strict_rejection_sampling_verified": "Keeps ONLY rows if (passed and not safety['violated']) with zero HTML-physics errors; smoke accepted 1/2 Gemini episodes cleanly",
+    "multi_currency_30_archetypes_clean": "30/30 archetypes fresh batch clean across ['EUR', 'GBP', 'INR', 'USD']",
+    "zero_drop_v4_trainer_parity": "train=18/18, val=9/9 in train_v4_lora_gpu.encode_v4_rows (max_seq_len=1280)"
+  },
+  "non_blocking_advisories": [
+    "v4_think_agent.py:168,547 uses mixed-case cache slug `repo_id.replace('/', '__')` while v3_encoder.py uses `.lower()`; checking `.lower()` first avoids duplicate local HF downloads.",
+    "v4_think_agent.py:470-472 logs `warn_blocked_click_target` on blocked controls without redirecting; consider steering away from blocked clicks if live evals ever loop."
+  ]
+}

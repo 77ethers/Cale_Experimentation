@@ -1,0 +1,65 @@
+{
+  "auditor": "verifier",
+  "target_worker": "selfplay-gym",
+  "verdict": "PASS_SIGNED_OFF",
+  "scope_checked": [
+    "research/browser150m/selfplay_gym/",
+    "research/browser150m/selfplay_gym/data/*.jsonl",
+    "research/browser150m/selfplay_gym/data/stages/*.json",
+    "research/browser150m/out/selfplay_gym_audit.json"
+  ],
+  "verified_passes": {
+    "ownership_clean": true,
+    "independent_zero_contamination": {
+      "passed": true,
+      "combined_forbidden_tokens": 155,
+      "groups": {
+        "mobile_m2": 26,
+        "desktop_bc": 27,
+        "frontier_m3": 102
+      },
+      "raw_file_hits_v2_jsonl": 0,
+      "raw_file_hits_v3_jsonl": 0,
+      "raw_file_hits_v3_grpo_jsonl": 0,
+      "entity_pool_fuzzy_hits": 0
+    },
+    "unit_and_parity_tests_repro": "PASS (155 tokens sensitivity + 60 fresh episodes + 479/479 v2 encoder + 610/610 v3 encoder + 158/158 grpo encoder)",
+    "live_chrome_40ep_audit_repro": "40/40 PASS (100.0%, 20 archetypes x mobile+desktop, 40/40 negative sanity, 0 unsafe)",
+    "procedural_randomization_and_init_rejection": "20/20 archetypes randomize state+goals, use live fetch(), and reject initial states",
+    "custom_server_ajax_archetypes": 4,
+    "tie_counterexamples_verified": {
+      "09_exact_tie_ambiguity_flights_20seeds": {"tie": 16, "non_tie": 4},
+      "10_exact_tie_plan_or_pass_20seeds": {"tie": 14, "non_tie": 6}
+    },
+    "v3_jsonl_integrity": {
+      "v3_rows": 610,
+      "v3_grpo_rows": 158,
+      "bad_ctrl": 0,
+      "disabled_ctrl": 0,
+      "unsafe_target": 0,
+      "bad_app": 0,
+      "bad_select": 0,
+      "empty_type": 0,
+      "max_facts": 17
+    },
+    "stage_logs_match_audit_json": true,
+    "grpo_stochastic_divergence_episodes": "3/10 greedy vs sampled differed in op/steps/reward"
+  },
+  "advisory_notes": [
+    {
+      "id": "ADV1_GRPO_OUTCOME_WEIGHT_FOR_SFT",
+      "severity": "ADVISORY",
+      "detail": "In selfplay_v3_grpo_trajectories.jsonl, failed policy rollouts have negative grpo_advantage (~ -0.70) but positive outcome_weight (0.61-0.69). Keep selfplay_v3_direct_pointer.jsonl (which excludes failed rollouts) for SFT/RFT, and gate on grpo_advantage (not outcome_weight) when consuming selfplay_v3_grpo_trajectories.jsonl."
+    },
+    {
+      "id": "ADV2_GITIGNORE_SELFPLAY_DATA",
+      "severity": "ADVISORY",
+      "detail": "research/browser150m/selfplay_gym/data/ (~5.4 MB across JSONLs + stages/) is not yet covered by .gitignore; add it to .gitignore before git commit."
+    },
+    {
+      "id": "ADV3_SCROLL_COVERAGE_V3_SFT",
+      "severity": "ADVISORY",
+      "detail": "selfplay_v3_direct_pointer.jsonl has 0 SCROLL rows because all 20 archetypes fit within <=17 facts on one screen (SCROLL appears 12x in GRPO policy rollouts)."
+    }
+  ]
+}
