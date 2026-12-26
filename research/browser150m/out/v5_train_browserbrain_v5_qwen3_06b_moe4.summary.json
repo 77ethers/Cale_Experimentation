@@ -1,0 +1,67 @@
+{
+  "preset": "qwen3_06b",
+  "hf_repo": "Qwen/Qwen3-0.6B",
+  "moe_experts": 4,
+  "moe_top_k": 2,
+  "qat_bits": 4,
+  "qat_group_size": 64,
+  "lora_r": 32,
+  "lora_alpha": 64.0,
+  "trainable_params": 53329920,
+  "total_params": 649379840,
+  "n_train_encoded": 7968,
+  "n_val_encoded": 376,
+  "leak_check_passed": true,
+  "history": [
+    {
+      "val_loss": 0.0807,
+      "val_ppl": 1.084,
+      "epoch": 1,
+      "train_loss": 0.3212,
+      "elapsed_s": 929.3
+    },
+    {
+      "val_loss": 0.0679,
+      "val_ppl": 1.07,
+      "epoch": 2,
+      "train_loss": 0.0878,
+      "elapsed_s": 1902.2
+    }
+  ],
+  "best_val_loss": 0.0679,
+  "completed_epoch": 2,
+  "total_epochs": 3,
+  "bb4_exports": {
+    "q4_g64": {
+      "out_path": "/tmp/browserbrain_v5_qwen3_06b_moe4_q4_g64.bb4",
+      "file_bytes": 738500416,
+      "file_mb": 704.29,
+      "n_tensors": 590,
+      "n_experts": 4,
+      "top_k": 2,
+      "layer_quant": "q4_g64",
+      "embed_quant": "q4_g64",
+      "bytes_by_qtype_mb": {
+        "q4_g64": 703.57,
+        "f32": 0.69
+      },
+      "export_s": 10.57
+    },
+    "q3_g32": {
+      "out_path": "/tmp/browserbrain_v5_qwen3_06b_moe4_q3_g32.bb4",
+      "file_bytes": 622894912,
+      "file_mb": 594.04,
+      "n_tensors": 590,
+      "n_experts": 4,
+      "top_k": 2,
+      "layer_quant": "q3_g32",
+      "embed_quant": "q4_g64",
+      "bytes_by_qtype_mb": {
+        "q4_g64": 78.82,
+        "f32": 0.69,
+        "q3_g32": 514.5
+      },
+      "export_s": 14.75
+    }
+  }
+}

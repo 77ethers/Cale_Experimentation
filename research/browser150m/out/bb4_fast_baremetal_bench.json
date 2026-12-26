@@ -1,0 +1,86 @@
+{
+  "hardware": "2 physical Xeon Skylake-SP cores @ 2.00 GHz (4 hyperthreads, AVX-512F/BW/DQ/VL, no VNNI)",
+  "threads": 4,
+  "gomp_spincount": 300000,
+  "vocab_mode": "full_151936_vocab_baremetal",
+  "models": [
+    {
+      "name": "V4-0.6B (Q4_G64)",
+      "path": "research/browser150m/models/bb4_exports/v4_qwen3_06b_q4_g64.bb4",
+      "file_mb": 302.21,
+      "load_ms": 60.8,
+      "pp_tokens": 128,
+      "prefill_tok_s": 201.8,
+      "tg_tokens": 63,
+      "decode_tok_s": 33.05,
+      "vm_rss_mb": 367.11,
+      "vm_hwm_mb": 367.51,
+      "max_ctx": 1536
+    },
+    {
+      "name": "V4-1.7B (Q4_G64)",
+      "path": "research/browser150m/models/bb4_exports/v4_qwen3_17b_q4_g64.bb4",
+      "file_mb": 872.14,
+      "load_ms": 51.9,
+      "pp_tokens": 128,
+      "prefill_tok_s": 64.85,
+      "tg_tokens": 63,
+      "decode_tok_s": 13.77,
+      "vm_rss_mb": 941.12,
+      "vm_hwm_mb": 941.93,
+      "max_ctx": 1536
+    },
+    {
+      "name": "V4-1.7B (Q3_G32)",
+      "path": "research/browser150m/models/bb4_exports/v4_qwen3_17b_q3_g32.bb4",
+      "file_mb": 746.14,
+      "load_ms": 62.5,
+      "pp_tokens": 128,
+      "prefill_tok_s": 65.36,
+      "tg_tokens": 63,
+      "decode_tok_s": 8.94,
+      "vm_rss_mb": 815.12,
+      "vm_hwm_mb": 815.89,
+      "max_ctx": 1536
+    },
+    {
+      "name": "V5-0.6B-MoE4 (Q4_G64)",
+      "path": "research/browser150m/models/bb4_exports/browserbrain_v5_qwen3_06b_moe4_q4_g64.bb4",
+      "file_mb": 704.29,
+      "load_ms": 54.4,
+      "pp_tokens": 128,
+      "prefill_tok_s": 97.3,
+      "tg_tokens": 63,
+      "decode_tok_s": 23.01,
+      "vm_rss_mb": 764.26,
+      "vm_hwm_mb": 764.92,
+      "max_ctx": 1536
+    },
+    {
+      "name": "V5-0.6B-MoE4 (Q3_G32)",
+      "path": "research/browser150m/models/bb4_exports/browserbrain_v5_qwen3_06b_moe4_q3_g32.bb4",
+      "file_mb": 594.04,
+      "load_ms": 52.5,
+      "pp_tokens": 128,
+      "prefill_tok_s": 95.96,
+      "tg_tokens": 63,
+      "decode_tok_s": 18.77,
+      "vm_rss_mb": 658.7,
+      "vm_hwm_mb": 659.42,
+      "max_ctx": 1536
+    },
+    {
+      "name": "V5-4B-W3QAT (Q3_G32)",
+      "path": "research/browser150m/models/bb4_exports/browserbrain_v5_qwen3_4b_w3qat_q3_g32.bb4",
+      "file_mb": 1713.76,
+      "load_ms": 67.3,
+      "pp_tokens": 128,
+      "prefill_tok_s": 29.11,
+      "tg_tokens": 63,
+      "decode_tok_s": 4.65,
+      "vm_rss_mb": 1804.18,
+      "vm_hwm_mb": 1805.09,
+      "max_ctx": 1536
+    }
+  ]
+}

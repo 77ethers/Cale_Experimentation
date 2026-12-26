@@ -28,6 +28,7 @@ from research.browser150m.selfplay_gym.archetypes_b import ARCHETYPES_B
 from research.browser150m.selfplay_gym.archetypes_c import ARCHETYPES_C
 from research.browser150m.selfplay_gym.archetypes_scroll import ARCHETYPES_SCROLL
 from research.browser150m.selfplay_gym.archetypes_v4 import ARCHETYPES_V4
+from research.browser150m.selfplay_gym.archetypes_v5 import ARCHETYPES_V5
 from research.browser150m.selfplay_gym.common import (
     V2_PLANNER_OPS,
     V3_DIRECT_OPS,
@@ -51,6 +52,7 @@ ARCHETYPE_LIST: List[Tuple[str, Callable[[random.Random, str, int], ProcEpisode]
     + list(ARCHETYPES_SCROLL)
     + list(ARCHETYPES_C)
     + list(ARCHETYPES_V4)
+    + list(ARCHETYPES_V5)
 )
 ARCHETYPE_REGISTRY: Dict[str, Callable[[random.Random, str, int], ProcEpisode]] = dict(ARCHETYPE_LIST)
 ARCHETYPE_IDS: List[str] = [aid for aid, _ in ARCHETYPE_LIST]

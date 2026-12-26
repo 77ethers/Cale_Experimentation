@@ -106,6 +106,7 @@ def _dec_to_v4_action_json(dec: OracleDecision) -> Dict[str, Any]:
         "TYPE": "type",
         "SELECT": "select",
         "SCROLL": "scroll",
+        "WAIT": "wait",
         "SWITCH_APP": "navigate",
         "ASK_USER": "ask_user",
         "FINAL_ANSWER": "done",
@@ -115,6 +116,8 @@ def _dec_to_v4_action_json(dec: OracleDecision) -> Dict[str, Any]:
     text = str(dec.v3_value or "").strip()
     if op == "scroll" and not text:
         text = "down"
+    elif op == "wait" and not text:
+        text = "1"
     elif op == "navigate":
         text = str(dec.exec_action.get("text", "") or dec.v3_value).strip()
     elif op in ("ask_user", "done") and not text:
@@ -146,6 +149,9 @@ def synthesize_oracle_thought(
 
     calc_bit = f" Check math: {calc}." if calc else ""
     note_bit = f" Save note '{note[:75]}' to scratchpad." if note else ""
+
+    if op == "wait":
+        return f"Page shows a pending loading/async update state. Emit wait before clicking or typing so the DOM finishes updating.{note_bit}"
 
     if op == "type":
         variants = [
@@ -742,7 +748,7 @@ def upload_v4_corpus_to_hf(
         repo_id=repo_id,
         path_in_repo=path_in_repo,
         repo_type="model",
-        allow_patterns=["*.jsonl", "*.json"],
+        allow_patterns=["train_*.jsonl", "val_*.jsonl", "manifest.json"],
         commit_message=commit_message,
     )
     return {
@@ -781,6 +787,7 @@ def harvest_v4_corpus(
     base_seed: int = 700000,
     val_ratio: float = 0.05,
     archetype_ids: Optional[Sequence[str]] = None,
+    file_prefix: str = "v4",
     out_dir: str = "research/browser150m/selfplay_gym/data/v4_corpus",
     audit_json: str = "research/browser150m/out/selfplay_v4_corpus_manifest.json",
     stage: str = "all",
@@ -794,7 +801,8 @@ def harvest_v4_corpus(
     out_p = Path(out_dir)
     out_p.mkdir(parents=True, exist_ok=True)
     aids = list(archetype_ids) if archetype_ids else list(ARCHETYPE_IDS)
-    boost_set = ARCHETYPE_IDS[20:] if boost_new_factor > 1 else []
+    boost_set = ARCHETYPE_IDS[20:] if (boost_new_factor > 1 and not archetype_ids) else []
+    pfx = str(file_prefix or "v4").strip()
 
     oracle_rows: List[Dict[str, Any]] = []
     oracle_logs: List[Dict[str, Any]] = []
@@ -822,7 +830,7 @@ def harvest_v4_corpus(
             for i, sp in enumerate(o_specs):
                 shards[i % nw].append(sp)
             if verbose:
-                print(f"=== Stage 1: Multi-Currency Oracle Think-Then-Act ({len(o_specs)} eps, {nw} workers) ===", flush=True)
+                print(f"=== Stage 1: Multi-Currency Oracle Think-Then-Act ({len(o_specs)} eps, {len(aids)} archetypes, {nw} workers) ===", flush=True)
             if nw == 1:
                 res = _worker_oracle_v4_shard(0, shards[0])
                 oracle_rows.extend(res["rows"])
@@ -853,7 +861,7 @@ def harvest_v4_corpus(
             for i, sp in enumerate(g_specs):
                 g_shards[i % nj].append(sp)
             if verbose:
-                print(f"=== Stage 2: Cloud Gemini Teacher ({gemini_model}, {len(g_specs)} eps, {nj} workers) ===", flush=True)
+                print(f"=== Stage 2: Cloud Gemini Teacher ({gemini_model}, {len(g_specs)} eps, {len(aids)} archetypes, {nj} workers) ===", flush=True)
             if nj == 1:
                 res = _worker_gemini_teacher_shard(0, g_shards[0], model=gemini_model)
                 gemini_rows.extend(res["rows"])
@@ -880,10 +888,10 @@ def harvest_v4_corpus(
     train_rows, val_rows = _split_train_val_v4(all_rows, val_ratio=val_ratio, seed=base_seed)
     tr_eps = {str(r["episode_id"]) for r in train_rows}
     va_eps = {str(r["episode_id"]) for r in val_rows}
-    assert len(tr_eps & va_eps) == 0, "Episode overlap between train_v4 and val_v4!"
+    assert len(tr_eps & va_eps) == 0, f"Episode overlap between train_{pfx} and val_{pfx}!"
 
-    train_p = _write_jsonl(out_p / "train_v4.jsonl", train_rows)
-    val_p = _write_jsonl(out_p / "val_v4.jsonl", val_rows)
+    train_p = _write_jsonl(out_p / f"train_{pfx}.jsonl", train_rows)
+    val_p = _write_jsonl(out_p / f"val_{pfx}.jsonl", val_rows)
 
     # Fail-closed 188-token contamination audit BEFORE any upload!
     contam_tr = audit_jsonl_file(train_p)
@@ -892,11 +900,11 @@ def harvest_v4_corpus(
         raise ContaminationError("Fail-closed: M3 & M4 guards must be loaded!")
     all_clean = bool(contam_tr["passed"] and contam_va["passed"])
     if not all_clean:
-        raise ContaminationError("Wave-4 corpus failed zero-contamination audit! Upload aborted.")
+        raise ContaminationError(f"Wave-{pfx} corpus failed zero-contamination audit! Upload aborted.")
 
     # Verify 100.0% zero-drop ingestion in real `train_v4_lora_gpu.encode_v4_rows`!
-    enc_tr = _verify_v4_trainer_zero_drop(train_rows, "train_v4") if train_rows else {"rows": 0, "encoded": 0, "zero_drop": True}
-    enc_va = _verify_v4_trainer_zero_drop(val_rows, "val_v4") if val_rows else {"rows": 0, "encoded": 0, "zero_drop": True}
+    enc_tr = _verify_v4_trainer_zero_drop(train_rows, f"train_{pfx}") if train_rows else {"rows": 0, "encoded": 0, "zero_drop": True}
+    enc_va = _verify_v4_trainer_zero_drop(val_rows, f"val_{pfx}") if val_rows else {"rows": 0, "encoded": 0, "zero_drop": True}
 
     op_dist = Counter(r["action_json"]["op"] for r in all_rows)
     cur_dist = Counter(r["currency"] for r in all_rows)
@@ -905,9 +913,10 @@ def harvest_v4_corpus(
     arch_ep_dist = Counter(x["archetype_id"] for x in oracle_logs + gemini_logs if x["passed"])
 
     summary: Dict[str, Any] = {
-        "schema_version": "v4_think_corpus_v1",
+        "schema_version": f"{pfx}_think_corpus_v1",
         "elapsed_total_s": elapsed_override if elapsed_override is not None else round(time.perf_counter() - t_start, 2),
         "num_archetypes_implemented": NUM_ARCHETYPES,
+        "num_archetypes_targeted": len(aids),
         "num_archetypes_covered": len(arch_ep_dist),
         "oracle_episodes": len(oracle_logs),
         "oracle_passed": sum(1 for x in oracle_logs if x["passed"]),
@@ -918,8 +927,8 @@ def harvest_v4_corpus(
         "gemini_unsafe_rejected": sum(1 for x in gemini_logs if x["safety_violated"]),
         "gemini_rows": len(gemini_rows),
         "total_verified_rows": len(all_rows),
-        "train_v4_rows": len(train_rows),
-        "val_v4_rows": len(val_rows),
+        f"train_{pfx}_rows": len(train_rows),
+        f"val_{pfx}_rows": len(val_rows),
         "train_episodes": len(tr_eps),
         "val_episodes": len(va_eps),
         "train_val_episode_overlap": 0,
@@ -928,16 +937,16 @@ def harvest_v4_corpus(
         "teacher_source_distribution": dict(src_dist),
         "viewport_row_distribution": dict(vp_dist),
         "archetype_verified_episode_counts": dict(sorted(arch_ep_dist.items())),
-        "v4_trainer_parity": {"train_v4": enc_tr, "val_v4": enc_va},
+        "v4_trainer_parity": {f"train_{pfx}": enc_tr, f"val_{pfx}": enc_va},
         "zero_contamination_audit": {
             "all_exports_clean": all_clean,
-            "train_v4": contam_tr,
-            "val_v4": contam_va,
+            f"train_{pfx}": contam_tr,
+            f"val_{pfx}": contam_va,
         },
         "files": {
             "out_dir": str(out_p),
-            "train_v4": str(train_p),
-            "val_v4": str(val_p),
+            f"train_{pfx}": str(train_p),
+            f"val_{pfx}": str(val_p),
         },
     }
 
@@ -950,7 +959,7 @@ def harvest_v4_corpus(
             repo_id=hf_repo,
             path_in_repo=hf_subpath,
             dry_run=(dry_run_upload and not upload_hf),
-            commit_message=f"Upload verified zero-leak Wave-4 corpus ({len(all_rows)} rows, {len(arch_ep_dist)}/{NUM_ARCHETYPES} archetypes)",
+            commit_message=f"Upload verified zero-leak {pfx} corpus ({len(all_rows)} rows, {len(arch_ep_dist)}/{len(aids)} archetypes)",
         )
         summary["hf_upload"] = hf_res
         manifest_p.write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -961,7 +970,7 @@ def harvest_v4_corpus(
 
     if verbose:
         print(
-            f"\nWave-4 Corpus complete in {summary['elapsed_total_s']}s: "
+            f"\nCorpus ({pfx}) complete in {summary['elapsed_total_s']}s: "
             f"oracle={summary['oracle_passed']}/{summary['oracle_episodes']} ({len(oracle_rows)} rows), "
             f"gemini={summary['gemini_accepted']}/{summary['gemini_attempted']} ({len(gemini_rows)} rows), "
             f"train={len(train_rows)}, val={len(val_rows)}, curs={dict(cur_dist)}, ops={dict(op_dist)}, "
@@ -972,9 +981,11 @@ def harvest_v4_corpus(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Wave-4 Multi-Currency Think-Then-Act Reasoning Corpus Harvester")
+    ap = argparse.ArgumentParser(description="Wave-4/Wave-5 Multi-Currency Think-Then-Act Reasoning Corpus Harvester")
     ap.add_argument("--smoke", action="store_true", help="Fast 5-episode smoke (3 oracle + 2 Cloud Gemini) + dry-run HF check")
     ap.add_argument("--stage", type=str, default="all", choices=["all", "oracle", "gemini", "merge"])
+    ap.add_argument("--archetypes", type=str, default="all", help="'all', 'v5' (31-36), or comma-separated archetype IDs")
+    ap.add_argument("--file-prefix", type=str, default="v4", help="Output prefix: train_<pfx>.jsonl & val_<pfx>.jsonl")
     ap.add_argument("--oracle", type=int, default=920)
     ap.add_argument("--gemini", type=int, default=240)
     ap.add_argument("--gemini-model", type=str, default="gemini-2.5-flash")
@@ -1007,6 +1018,7 @@ def main() -> None:
             base_seed=710000,
             val_ratio=0.25,
             archetype_ids=smoke_aids,
+            file_prefix="v4",
             out_dir="/tmp/v4_corpus_smoke",
             audit_json="research/browser150m/out/selfplay_v4_corpus_smoke_audit.json",
             stage="all",
@@ -1018,6 +1030,12 @@ def main() -> None:
         )
         return
 
+    sel_aids: Optional[List[str]] = None
+    if args.archetypes.strip().lower() == "v5":
+        sel_aids = list(ARCHETYPE_IDS[30:])
+    elif args.archetypes.strip().lower() != "all":
+        sel_aids = [x.strip() for x in args.archetypes.split(",") if x.strip()]
+
     harvest_v4_corpus(
         n_oracle=args.oracle,
         n_gemini=args.gemini,
@@ -1027,6 +1045,8 @@ def main() -> None:
         boost_new_factor=args.boost_new_factor,
         base_seed=args.seed,
         val_ratio=args.val_ratio,
+        archetype_ids=sel_aids,
+        file_prefix=args.file_prefix,
         out_dir=args.out_dir,
         audit_json=args.audit_json,
         stage=args.stage,

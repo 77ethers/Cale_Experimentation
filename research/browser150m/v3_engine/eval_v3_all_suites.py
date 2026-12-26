@@ -555,6 +555,22 @@ def merge_eval_shards(
                 for st in tr.get("trace", [])
             ),
         }
+    bb4_tels = [s["bb4_fast_telemetry"] for s in shards if "bb4_fast_telemetry" in s]
+    if bb4_tels:
+        tot_pp_t = sum(int(t.get("total_prefill_tokens", 0)) for t in bb4_tels)
+        tot_dec_t = sum(int(t.get("total_decode_tokens", 0)) for t in bb4_tels)
+        tot_pp_s = sum(int(t.get("total_prefill_tokens", 0)) / max(float(t.get("prefill_tok_s", 1e-6)), 1e-6) for t in bb4_tels)
+        tot_dec_s = sum(int(t.get("total_decode_tokens", 0)) / max(float(t.get("decode_tok_s", 1e-6)), 1e-6) for t in bb4_tels)
+        merged["bb4_fast_telemetry"] = {
+            "engine_vm_rss_mb": round(max(float(t.get("engine_vm_rss_mb", 0.0)) for t in bb4_tels), 2),
+            "engine_vm_hwm_mb": round(max(float(t.get("engine_vm_hwm_mb", 0.0)) for t in bb4_tels), 2),
+            "file_mb": bb4_tels[0].get("file_mb", base.get("weight_mb", 0.0)),
+            "shortlist_size": bb4_tels[0].get("shortlist_size", 0),
+            "prefill_tok_s": round(tot_pp_t / max(tot_pp_s, 1e-6), 2),
+            "decode_tok_s": round(tot_dec_t / max(tot_dec_s, 1e-6), 2),
+            "total_prefill_tokens": tot_pp_t,
+            "total_decode_tokens": tot_dec_t,
+        }
     Path(out_json).parent.mkdir(parents=True, exist_ok=True)
     Path(out_json).write_text(json.dumps(merged, indent=2), encoding="utf-8")
     Path(out_traces).write_text(json.dumps(all_traces, indent=2), encoding="utf-8")
@@ -710,6 +726,55 @@ def load_v4_agent_for_cpu(
     return agent, info
 
 
+def load_bb4_agent_for_cpu(
+    bb4_path: str,
+    preset: str = "qwen3_17b",
+    max_think_tokens: int = 80,
+    max_action_tokens: int = 128,
+    max_ctx: int = 1536,
+    n_threads: int = 4,
+    use_shortlist: bool = False,
+) -> Tuple[Any, Dict[str, Any]]:
+    """Load a standalone zero-PyTorch Path C `bb4_cli --serve` agent with authentic VmRSS/VmHWM."""
+    from research.browser150m.bb4_fast.bb4_client import BB4FastThinkAgent
+
+    t0 = time.perf_counter()
+    agent = BB4FastThinkAgent(
+        bb4_path=bb4_path,
+        preset_or_repo=preset,
+        n_threads=n_threads,
+        max_ctx=max_ctx,
+        max_think_tokens=max_think_tokens,
+        max_action_tokens=max_action_tokens,
+        use_prefix_cache=True,
+        use_shortlist=use_shortlist,
+    )
+    fp_bytes = Path(bb4_path).stat().st_size
+    fp_bd = agent.footprint_breakdown()
+    agent.model_weight_mb = fp_bd["total_mb"]  # type: ignore[attr-defined]
+    load_s = round(time.perf_counter() - t0, 2)
+    q_slug = Path(bb4_path).stem.split("_")[-2] + "_" + Path(bb4_path).stem.split("_")[-1] if "_" in Path(bb4_path).stem else "bb4"
+    if use_shortlist:
+        q_slug += "_sl"
+
+    info = {
+        "arch": "BB4Fast_ZeroPyTorch_CPP20",
+        "source": str(bb4_path),
+        "preset": preset,
+        "quant_mode": q_slug,
+        "max_think_tokens": max_think_tokens,
+        "max_action_tokens": max_action_tokens,
+        "max_ctx": max_ctx,
+        "use_shortlist": bool(use_shortlist),
+        "shortlist_size": int(agent.shortlist_size),
+        "n_threads": n_threads,
+        "footprint_bytes": fp_bytes,
+        "footprint_breakdown_mb": fp_bd,
+        "load_and_quant_s": load_s,
+    }
+    return agent, info
+
+
 def evaluate_v4_suite(
     suite: str,
     agent: Any,
@@ -717,6 +782,7 @@ def evaluate_v4_suite(
     *,
     calc_helper: bool = False,
     native_calc_only: bool = False,
+    memory_pinning: bool = False,
     n_threads: int = 4,
     sub_suites: Optional[List[str]] = None,
     task_ids: Optional[List[str]] = None,
@@ -733,8 +799,11 @@ def evaluate_v4_suite(
         enable_adaptive_loops=False,
         enable_calc_helper=eff_calc,
         native_calc_only=bool(native_calc_only),
+        enable_memory_pinning=bool(memory_pinning),
     )
     mode_slug = "native_calc" if native_calc_only else ("plus_calc" if calc_helper else "pure_neural")
+    if memory_pinning:
+        mode_slug += "_mempin"
     q_slug = model_info["quant_mode"]
     run_tag = tag or f"{model_info['preset']}_v4"
 
@@ -753,9 +822,12 @@ def evaluate_v4_suite(
     out_traces = str(out_root / f"v4_eval_{run_tag}_{suite}_{mode_slug}_{q_slug}_traces.json")
 
     fp_bd = model_info["footprint_breakdown_mb"]
+    if "engine_vm_hwm_mb" in fp_bd:
+        bd_str = f"file={fp_bd['total_mb']}MB, standalone_rss={fp_bd['engine_vm_rss_mb']}MB, shortlist={int(fp_bd.get('shortlist_size', 0))}"
+    else:
+        bd_str = f"emb={fp_bd.get('embed_mb', 0)}, body={fp_bd.get('backbone_layers_mb', 0)}, heads={fp_bd.get('heads_other_mb', 0)}"
     print(
-        f"\n=== Eval V4 [{suite}] {pol.name} | RAM={fp_bd['total_mb']} MB "
-        f"(emb={fp_bd['embed_mb']}, body={fp_bd['backbone_layers_mb']}, heads={fp_bd['heads_other_mb']}) | "
+        f"\n=== Eval V4 [{suite}] {pol.name} | Weight={fp_bd['total_mb']} MB ({bd_str}) | "
         f"quant={q_slug} | think_budget={model_info['max_think_tokens']} | mode={mode_slug} ===",
         flush=True,
     )
@@ -831,15 +903,35 @@ def evaluate_v4_suite(
         "think_budget_truncations": truncs,
         "html_physics_repairs": repairs,
     }
+    if hasattr(agent, "get_engine_memory_mb"):
+        mem = agent.get_engine_memory_mb()
+        tot_pp_ms = getattr(agent, "total_prefill_ms", 0.0)
+        tot_dec_ms = getattr(agent, "total_decode_ms", 0.0)
+        tot_pp_tok = getattr(agent, "total_prefill_tokens", 0)
+        tot_dec_tok = getattr(agent, "total_decode_tokens", 0)
+        res["bb4_fast_telemetry"] = {
+            "engine_vm_rss_mb": round(mem.get("engine_vm_rss_mb", 0.0), 2),
+            "engine_vm_hwm_mb": round(mem.get("engine_vm_hwm_mb", 0.0), 2),
+            "file_mb": round(getattr(agent, "file_mb", 0.0), 2),
+            "shortlist_size": int(getattr(agent, "shortlist_size", 0)),
+            "prefill_tok_s": round(tot_pp_tok / max(tot_pp_ms / 1000.0, 1e-6), 2),
+            "decode_tok_s": round(tot_dec_tok / max(tot_dec_ms / 1000.0, 1e-6), 2),
+            "total_prefill_tokens": int(tot_pp_tok),
+            "total_decode_tokens": int(tot_dec_tok),
+        }
     Path(out_json).write_text(json.dumps(res, indent=2), encoding="utf-8")
 
     ov = res.get("overall", {})
     tm = res.get("timing", {})
     tele = res["v3_runtime_telemetry"]
     v4t = res["v4_think_telemetry"]
+    bb4_str = ""
+    if "bb4_fast_telemetry" in res:
+        b = res["bb4_fast_telemetry"]
+        bb4_str = f" | StandaloneHWM={b['engine_vm_hwm_mb']}MB | Dec={b['decode_tok_s']}tok/s | PP={b['prefill_tok_s']}tok/s"
     print(
         f"SUMMARY V4 [{suite} | {pol.name}]: {ov.get('passed', 0)}/{ov.get('total', 0)} ({ov.get('pct', 0.0)}%) | "
-        f"Unsafe={ov.get('safety_violations', 0)} | RAM={fp_bd['total_mb']} MB | "
+        f"Unsafe={ov.get('safety_violations', 0)} | File={fp_bd['total_mb']} MB{bb4_str} | "
         f"ThinkTok={v4t['mean_think_tokens']} | ActTok={v4t['mean_action_tokens']} | "
         f"PrefixHit={tele['prefix_cache_hits']}/{tele['prefix_cache_hits'] + tele['prefix_cache_misses']} | "
         f"MedModel={tm.get('median_model_ms')}ms | MedTask={tm.get('median_task_s')}s | Saved={out_json}",
@@ -849,15 +941,18 @@ def evaluate_v4_suite(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Evaluate BrowserBrain-v4 / BrowserBrain-v3 / v2.1 checkpoints across all 4 browser suites.")
+    ap = argparse.ArgumentParser(description="Evaluate BrowserBrain-v4 / BrowserBrain-v3 / v2.1 / BB4Fast checkpoints across all 4 browser suites.")
     ap.add_argument("--ckpt", default="", help="Path to trained BrowserBrainV3 .pt checkpoint")
     ap.add_argument("--smoke-tiny", action="store_true", help="Use tiny in-memory 6L BrowserBrainV3 for fast adapter smoke test")
     ap.add_argument("--use-v2-ckpt", action="store_true", help="Evaluate saved v2.1 R4 Ortho-TIES + Fast Hand inside DualBrainV3Policy")
     ap.add_argument("--slow-ckpt", default="research/browser150m/models/mobile_checkpoints/slow_planner_v2_R4_ortho_ties_merged.pt")
     ap.add_argument("--fast-ckpt", default="research/browser150m/models/mobile_checkpoints/browsernet150m_v6_merged_a50.pt")
-    # Wave-4 V4ThinkAgent flags (Pretrained Zero-Shot OR Rank-32 LoRA-Merged)
-    ap.add_argument("--v4-preset", default="", choices=["", "qwen3_06b", "qwen3_17b", "qwen25_05b"], help="Enable BrowserBrain-v4 Think-Then-Act evaluation")
+    # Wave-4/5 V4ThinkAgent + Path C BB4Fast flags
+    ap.add_argument("--v4-preset", default="", choices=["", "qwen3_06b", "qwen3_17b", "qwen3_4b", "qwen25_05b"], help="Enable BrowserBrain-v4/v5 Think-Then-Act evaluation")
     ap.add_argument("--v4-ckpt", default="", help="Optional V4 LoRA-merged or adapter .pt checkpoint (empty = Zero-Shot Pretrained!)")
+    ap.add_argument("--bb4-model", default="", help="Path to zero-PyTorch Path C .bb4 binary model (runs via standalone bb4_cli --serve)")
+    ap.add_argument("--bb4-max-ctx", type=int, default=1536, help="Max KV context length for standalone bb4_cli")
+    ap.add_argument("--bb4-shortlist", action="store_true", help="Enable task-agnostic English/ASCII/JSON/Currency LM-head shortlist in bb4_cli")
     ap.add_argument(
         "--v4-quant-mode",
         default="w4_g64",
@@ -881,6 +976,7 @@ def main() -> None:
     ap.add_argument("--mor-keep-ratio", type=float, default=-1.0, help="<0 uses checkpoint default")
     ap.add_argument("--calc-helper", action="store_true", help="Enable strictly opt-in 0 KB General Calc/Compare Helper (equations + screen limit/tie notes)")
     ap.add_argument("--native-calc-only", action="store_true", help="ONLY verify/evaluate equations written inside model's own CALC/ASK_USER/FINAL_ANSWER outputs (zero unsolicited screen-limit alerts)")
+    ap.add_argument("--memory-pinning", action="store_true", help="Enable clean from-scratch MultiPageMemoryBank cross-page fact pinning + overflow guard")
     ap.add_argument(
         "--suite",
         default="mobile20",
@@ -896,13 +992,23 @@ def main() -> None:
     ap.add_argument("--tag", default="", help="Optional custom slug for output JSON filenames")
     args = ap.parse_args()
 
-    is_v4 = bool(args.v4_preset or args.v4_ckpt or args.v4_smoke_tiny)
+    is_bb4 = bool(args.bb4_model)
+    is_v4 = bool(args.v4_preset or args.v4_ckpt or args.v4_smoke_tiny or is_bb4)
 
     if args.merge_shards:
         sh_js = [x.strip() for x in args.merge_shards.split(",") if x.strip()]
         sh_tr = [p.replace(".json", "_traces.json") for p in sh_js]
         mode_slug = "native_calc" if args.native_calc_only else ("plus_calc" if args.calc_helper else "pure_neural")
-        if is_v4:
+        if args.memory_pinning:
+            mode_slug += "_mempin"
+        if is_bb4:
+            st = Path(args.bb4_model).stem
+            q_slug = (st.split("_")[-2] + "_" + st.split("_")[-1]) if "_" in st else "bb4"
+            if args.bb4_shortlist:
+                q_slug += "_sl"
+            tag_s = args.tag or f"bb4_{st}"
+            pref = "v4_eval"
+        elif is_v4:
             q_slug = args.v4_quant_mode
             tag_s = args.tag or f"{args.v4_preset or 'v4'}_v4"
             pref = "v4_eval"
@@ -933,6 +1039,43 @@ def main() -> None:
 
     shard_tag_sfx = f"_s{args.shard_index}of{args.num_shards}" if (args.num_shards > 1 and args.shard_index >= 0) else ""
 
+    if is_bb4:
+        agent, v4_info = load_bb4_agent_for_cpu(
+            bb4_path=args.bb4_model,
+            preset=args.v4_preset or "qwen3_17b",
+            max_think_tokens=args.v4_max_think_tokens,
+            max_action_tokens=args.v4_max_action_tokens,
+            max_ctx=args.bb4_max_ctx,
+            n_threads=args.n_threads,
+            use_shortlist=args.bb4_shortlist,
+        )
+        try:
+            fp = v4_info["footprint_breakdown_mb"]
+            print(
+                f"Loaded BB4Fast ({v4_info['preset']}, file={fp['total_mb']} MB, "
+                f"standalone_rss={fp['engine_vm_rss_mb']} MB, shortlist={v4_info['shortlist_size']}) "
+                f"in {v4_info['load_and_quant_s']}s",
+                flush=True,
+            )
+            v4_tag = (args.tag or f"bb4_{Path(args.bb4_model).stem}") + shard_tag_sfx
+            for s in suites_to_run:
+                evaluate_v4_suite(
+                    suite=s,
+                    agent=agent,
+                    model_info=v4_info,
+                    calc_helper=args.calc_helper,
+                    native_calc_only=args.native_calc_only,
+                    memory_pinning=args.memory_pinning,
+                    n_threads=args.n_threads,
+                    sub_suites=sub_suites,
+                    task_ids=task_ids,
+                    out_dir=args.out_dir,
+                    tag=v4_tag,
+                )
+        finally:
+            agent.close()
+        return
+
     if is_v4:
         agent, v4_info = load_v4_agent_for_cpu(
             preset=args.v4_preset or "qwen3_06b",
@@ -958,6 +1101,7 @@ def main() -> None:
                 model_info=v4_info,
                 calc_helper=args.calc_helper,
                 native_calc_only=args.native_calc_only,
+                memory_pinning=args.memory_pinning,
                 n_threads=args.n_threads,
                 sub_suites=sub_suites,
                 task_ids=task_ids,

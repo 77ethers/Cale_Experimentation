@@ -60,6 +60,7 @@ V4_OPS: Tuple[str, ...] = (
 V4_PRESET_HF_REPOS: Dict[str, str] = {
     "qwen3_06b": "Qwen/Qwen3-0.6B",
     "qwen3_17b": "Qwen/Qwen3-1.7B",
+    "qwen3_4b": "Qwen/Qwen3-4B",
     "qwen25_05b": "Qwen/Qwen2.5-0.5B-Instruct",
 }
 
@@ -101,6 +102,10 @@ class V4QwenConfig:
     attn_bias: bool = False
     qk_norm: bool = True
     tie_word_embeddings: bool = True
+    # Optional Sparse MoE (0 = dense MLP; >0 = native top-k expert routing compatible with bb4_fast!)
+    n_experts: int = 0
+    top_k: int = 0
+    moe_intermediate_size: int = 0
 
     @classmethod
     def from_preset(cls, preset: str, max_seq_len: int = 2048) -> "V4QwenConfig":
@@ -132,6 +137,24 @@ class V4QwenConfig:
                 intermediate_size=6144,
                 n_layers=28,
                 n_heads=16,
+                n_kv_heads=8,
+                head_dim=128,
+                rms_norm_eps=1e-6,
+                rope_theta=1_000_000.0,
+                max_seq_len=max_seq_len,
+                attn_bias=False,
+                qk_norm=True,
+                tie_word_embeddings=True,
+            )
+        if p == "qwen3_4b":
+            return cls(
+                preset="qwen3_4b",
+                hf_repo="Qwen/Qwen3-4B",
+                vocab_size=151936,
+                d_model=2560,
+                intermediate_size=9728,
+                n_layers=36,
+                n_heads=32,
                 n_kv_heads=8,
                 head_dim=128,
                 rms_norm_eps=1e-6,

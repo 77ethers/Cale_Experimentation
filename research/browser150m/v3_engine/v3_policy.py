@@ -107,6 +107,7 @@ class V3RuntimeConfig:
     fast_loops: int = 1
     enable_calc_helper: bool = False  # Strictly False for Pure Neural!
     native_calc_only: bool = False    # When True (+ enable_calc_helper), ONLY verify model's own CALC/text equations (zero screen-limit alert injection)
+    enable_memory_pinning: bool = False  # Clean from-scratch MultiPageMemoryBank cross-page fact pinning + overflow guard
     max_seq_len: int = 768
     prefix_cache_max_len: int = 256
 
@@ -994,7 +995,7 @@ class DualBrainV3Policy:
 
             # Allow up to 2 internal CALC scratchpad thoughts before emitting a live browser action
             for _calc_iter in range(3):
-                step_in = st.build_v3_step_input(proc_card)
+                step_in = st.build_v3_step_input(proc_card, include_memory_pins=self.rcfg.enable_memory_pinning)
                 # Keep Pure Neural strictly separated from opt-in 0 KB Calc/Compare helper!
                 calc_conflict = False
                 if self.rcfg.enable_calc_helper and not self.rcfg.native_calc_only:

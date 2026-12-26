@@ -23,8 +23,9 @@ from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 from research.browser150m.harness.ledger import TaskLedger
 from research.browser150m.harness.page_card import PageCard, PageElement
+from research.browser150m.v3_engine.memory_bank import MultiPageMemoryBank
 
-STATE_LEDGER_SCHEMA_VERSION = "v3.0"
+STATE_LEDGER_SCHEMA_VERSION = "v3.1"
 
 
 def canonical_element_sig(el: PageElement) -> str:
@@ -314,12 +315,15 @@ class ResumableStateLedger:
         self._pending_act_kind: str = ""
         self._pending_act_text: str = ""
         self._pending_subgoal: str = ""
+        # Cross-page salience-ranked memory pinning bank + fail-closed overflow guard
+        self.memory_bank: MultiPageMemoryBank = MultiPageMemoryBank()
 
     # ------------------------------------------------------------------
     # Observation & Action Recording
     # ------------------------------------------------------------------
     def record_observation(self, card: PageCard) -> Dict[str, Any]:
         """Record a new live PageCard, compute diff/no-change vs previous action, and update dead ends."""
+        self.memory_bank.observe_card(card, self.current_step)
         self.current_url = card.url
         self.current_dom_hash = card.dom_hash
         if card.url and card.url not in self.visited_urls:
@@ -701,8 +705,8 @@ class ResumableStateLedger:
             "user_profile": self.user_profile.to_dict(),
         }
 
-    def build_v3_step_input(self, card: PageCard) -> Dict[str, Any]:
-        """Build the exact step-input dict expected by `BrowserBrainV3` / `encode_v3_state` (#7)."""
+    def build_v3_step_input(self, card: PageCard, include_memory_pins: bool = False) -> Dict[str, Any]:
+        """Build the exact step-input dict expected by `BrowserBrainV3` / `V4ThinkAgent` / `BB4Fast`."""
         dead_clicks = self.dead_click_sigs_for(card.dom_hash)
         elements = [
             {
@@ -720,16 +724,26 @@ class ResumableStateLedger:
             }
             for e in card.elements
         ]
+        scratch_lines = self.scratchpad_lines(include_profile=True, limit=6)
+        alerts_out = list(card.alerts)
+        if include_memory_pins:
+            pinned = self.memory_bank.render_pinned_lines(limit=4)
+            if pinned:
+                scratch_lines = (pinned + scratch_lines)[-8:]
+            cues = self.memory_bank.structural_dom_cues(card, dead_click_sigs=dead_clicks)
+            for c in cues:
+                if c not in alerts_out:
+                    alerts_out.append(c)
         return {
             "goal": self.effective_goal(),
             "available_apps": list(self.available_apps),
-            "scratchpad": self.scratchpad_lines(include_profile=True, limit=6),
+            "scratchpad": scratch_lines,
             "title": card.title,
             "url": card.url,
             "has_modal": card.has_modal,
             "no_change": bool(card.no_change_from_prev or self.no_change_streak > 0),
             "diff_summary": card.diff_summary,
-            "alerts": list(card.alerts),
+            "alerts": alerts_out,
             "facts": list(card.facts),
             "elements": elements,
             "plan_history": list(self.plan_history[-6:]),
@@ -774,6 +788,7 @@ class ResumableStateLedger:
             "dead_subgoals": {dh: list(v) for dh, v in self.dead_subgoals.items()},
             "no_change_streak": self.no_change_streak,
             "last_fast_report": self.last_fast_report,
+            "memory_bank": self.memory_bank.to_dict(),
         }
 
     @classmethod
@@ -813,6 +828,7 @@ class ResumableStateLedger:
         obj.dead_subgoals = {str(dh): list(v) for dh, v in data.get("dead_subgoals", {}).items()}
         obj.no_change_streak = int(data.get("no_change_streak", 0))
         obj.last_fast_report = str(data.get("last_fast_report", ""))
+        obj.memory_bank = MultiPageMemoryBank.from_dict(data.get("memory_bank"))
         return obj
 
     def to_json(self, indent: int = 2) -> str:
